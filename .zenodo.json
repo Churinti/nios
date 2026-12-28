@@ -1,0 +1,34 @@
+{
+  "title": "NIOS - Neural Interface Operating System",
+  "creators": [
+    {
+      "name": "Gonçalves, Paul",
+      "affiliation": "Independent Researcher",
+      "orcid": ""
+    }
+  ],
+  "description": "NIOS is an open-source Neural Interface Operating System (BCI) providing a neural API, Riemannian Euclidean Alignment, quality gate, and scientific validation. Version 3.x adds a distributed, multi-subject, network-partition-tolerant architecture with Rust core, PyO3 bindings, Protobuf v3 transport, vector clocks, hyperscanning, RFC 6962 Merkle custody, and Ed25519 veto. Features tri-modal neural decoding (Motor Imagery, SSVEP, P300/ERP), hardware profiles for OpenBCI, Muse, Emotiv EPOC+, and Neurosity Crown, EEG-BIDS support, AES-256-GCM Neural Vault, Neural Firewall, tamper-evident audit log, and deterministic Flight Recorder. MIT license.",
+  "keywords": [
+    "brain-computer interface",
+    "neural interface",
+    "BCI",
+    "cognitive OS",
+    "OpenBCI",
+    "ONNX",
+    "Riemannian geometry",
+    "Euclidean alignment",
+    "hyperscanning",
+    "Merkle",
+    "Ed25519"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Churinti/nios",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
