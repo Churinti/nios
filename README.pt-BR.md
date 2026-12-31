@@ -2,9 +2,9 @@
   <img src="logo.png" alt="Logo do NIOS — Neural Interface Operating System" width="420">
 </p>
 
-# 🧠 NIOS v3.2.1 — Neural Interface Operating System
+# 🧠 NIOS v3.2.2 — Neural Interface Operating System
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667127-blue.svg)](https://doi.org/10.5281/zenodo.25667127)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667126-blue.svg)](https://doi.org/10.5281/zenodo.25667126)
 
 [![Python Version](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)

@@ -19,7 +19,7 @@ from nios.digital_twin.generator import (
     _make_spd,
     mean_preserving_factor,
 )
-from nios.digital_twin.metrics import log_euclidean_distance
+from nios.digital_twin.metrics import _mean_cov, log_euclidean_distance, spd_jitter
 from nios.digital_twin.profile import DigitalTwinProfile
 from nios.neurorights import ConsentManager
 
@@ -194,3 +194,48 @@ def test_provenance_synthetic() -> None:
     assert twin.profile.contains_raw_signal is False
     rep = twin_evaluation_report(_epochs(4), _epochs(4), _epochs(4))
     assert rep["evidence_class"] == "synthetic"
+
+
+def test_spd_jitter_degenerate() -> None:
+    assert spd_jitter(np.array([1.0, 2.0, 3.0])) == 1e-15
+    assert spd_jitter(np.zeros((0, 0))) == 1e-15
+
+
+def test_mean_cov_non3d() -> None:
+    out = _mean_cov(np.eye(2))
+    np.testing.assert_array_equal(out, np.eye(2))
+
+
+def test_log_euclid_linalg_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(*_a, **_k):
+        raise np.linalg.LinAlgError("boom")
+
+    monkeypatch.setattr(np.linalg, "eigh", boom)
+    a = np.eye(3)
+    b = np.eye(3) * 2
+    d = log_euclidean_distance(a, b)
+    assert np.isfinite(d)
+
+
+def test_profile_numpy_and_json() -> None:
+    prof = DigitalTwinProfile(channels=["C3", "C4"], sampling_rate=250.0)
+    prof.class_band_covariances = {"left": [np.array([[1.0, 0.0], [0.0, 1.0]])]}
+    prof.class_band_dispersion = {"left": [np.float64(0.5)]}
+    prof.bands_hz = [[np.int64(8), np.int64(13)], [np.int64(13), np.int64(30)]]
+    prof.n_trials_fit = np.int64(3)
+    prof.sampling_rate = np.float64(250.0)
+    d = prof.to_dict()
+    assert d["sampling_rate"] == 250.0
+    assert d["class_band_covariances"]["left"][0] == [[1.0, 0.0], [0.0, 1.0]]
+    loaded = DigitalTwinProfile.from_dict({"class_means": {"x": [1, 2]}})
+    assert loaded.class_means == {"x": [1, 2]}
+    assert isinstance(prof.to_json(), str)
+
+
+def test_generate_trials_wrapper() -> None:
+    epochs = _epochs()
+    labels = ["left", "right"] * 3
+    channels = ["C3", "C4", "Cz", "FC3"]
+    twin = DigitalTwin.fit(epochs, labels, channels, 250.0)
+    out = twin.generate_trials(2, "left", seed=4)
+    assert out.shape[0] == 2

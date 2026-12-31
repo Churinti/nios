@@ -51,9 +51,21 @@ def _eigh(matrix: Array) -> tuple[Array, Array]:
 
 
 def _eigh_spd(matrix: Array) -> tuple[Array, Array]:
-    """Eigendecomposition with eigenvalues clipped: only for SPD matrices."""
+    """Eigendecomposition with eigenvalues clipped: only for SPD matrices.
+
+    The floor is relative to the largest eigenvalue so the operator stays
+    scale-invariant (V, mV or µV). A relative floor alone is used: an
+    absolute floor (e.g. 1e-12 or 1e-15) dominates small-scale covariances
+    and breaks Euclidean alignment. A null (zero) matrix is rejected
+    explicitly instead of being silently regularised.
+    """
     values, vectors = _eigh(matrix)
-    return np.clip(values, 1e-12, None), vectors
+    largest = float(values[-1]) if values.size else 0.0
+    if not np.isfinite(largest) or largest <= 0.0:
+        msg = "_eigh_spd requires a positive-definite matrix; got a null matrix"
+        raise ValueError(msg)
+    floor = largest * 1e-12
+    return np.clip(values, floor, None), vectors
 
 
 def _sqrtm(matrix: Array) -> Array:

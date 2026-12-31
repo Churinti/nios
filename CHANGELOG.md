@@ -12,6 +12,25 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.2.2] — 2026-12-31
+
+### Corrigido
+
+- `_eigh_spd` (src/nios/data/decoders.py): piso apenas relativo ao maior
+  autovalor (1e-12), sem piso absoluto (1e-15). Matriz nula levanta ValueError
+  explícito. Operador agora invariante à escala em V, mV e µV, inclusive para
+  matrizes mal condicionadas e de posto incompleto (referência média).
+- Testes de escala (tests/test_inv_sqrtm_scale.py): casos mal condicionados e
+  de posto incompleto adicionados.
+
+### Documentação
+
+- docs/p1_protocol.md e docs/p1_spike_term.md: protocolo P1 ajustado (CBraMod
+  com hash completo, ordem fixa dos 7 canais, EA com/sem como braços separados,
+  endpoint +6 pp kappa, não-inferioridade em k=40 com Holm, poder ~56 sujeitos).
+- Badge DOI no README usa concept DOI (10.5281/zenodo.25667126); CITATION.cff
+  cita o DOI da versão.
+
 ## [3.2.1] — 2026-12-31
 
 ### Congelado (sem re-ajuste)

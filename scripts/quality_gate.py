@@ -39,7 +39,8 @@ MODULE_COVERAGE_FLOORS: dict[str, float] = {
     "src/nios/coadaptation/guardrails.py": 95.0,
     "src/nios/coadaptation/engine.py": 95.0,
     "src/nios/digital_twin/generator.py": 90.0,
-    "src/nios/digital_twin/profile.py": 90.0,
+    "src/nios/digital_twin/metrics.py": 95.0,
+    "src/nios/digital_twin/profile.py": 95.0,
 }
 
 
