@@ -1,0 +1,491 @@
+{
+  "subjects": [
+    {
+      "subject": 1,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 2.1799,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0039,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.5556,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0218,
+        0.014
+      ],
+      "dispersion_twin_v12": [
+        0.023,
+        0.0117
+      ],
+      "dispersion_test": [
+        0.0196,
+        0.01
+      ],
+      "dispersion_ratio_v12": 1.0581,
+      "ratio_distance_v11": 1.0161,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3576,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0096,
+        0.0029
+      ],
+      "ratio_distance_v10": 1.0002,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.559,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0095,
+        0.0028
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.559,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 2,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 1.7256,
+      "passes_inv03_v12": false,
+      "own_closer_v12": false,
+      "d_own_v12": 0.1943,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.3611,
+      "p_twin_real_v12": 1.8e-05,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0255,
+        0.018
+      ],
+      "dispersion_twin_v12": [
+        0.0228,
+        0.0156
+      ],
+      "dispersion_test": [
+        0.0301,
+        0.021
+      ],
+      "dispersion_ratio_v12": 0.8939,
+      "ratio_distance_v11": 0.9769,
+      "passes_inv03_v11": true,
+      "own_closer_v11": false,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.2778,
+      "twin_beats_chance_v11": false,
+      "dispersion_twin_v11": [
+        0.0033,
+        0.0019
+      ],
+      "ratio_distance_v10": 0.9997,
+      "passes_inv03_v10": true,
+      "own_closer_v10": false,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.309,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0027,
+        0.0008
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.3646,
+      "p_real_real": 1.1e-05,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 3,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 2.0971,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0418,
+      "lat_twin_v12": 1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.5903,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0435,
+        0.0246
+      ],
+      "dispersion_twin_v12": [
+        0.0455,
+        0.0256
+      ],
+      "dispersion_test": [
+        0.0459,
+        0.0256
+      ],
+      "dispersion_ratio_v12": 1.0462,
+      "ratio_distance_v11": 0.9981,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3333,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.026,
+        0.0112
+      ],
+      "ratio_distance_v10": 0.9999,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.5243,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0255,
+        0.0105
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": 1,
+      "lat_test_real": 1,
+      "acc_real_real": 0.6042,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 4,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 0.3151,
+      "passes_inv03_v12": true,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0027,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.4931,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.013,
+        0.0079
+      ],
+      "dispersion_twin_v12": [
+        0.0129,
+        0.0069
+      ],
+      "dispersion_test": [
+        0.0168,
+        0.0106
+      ],
+      "dispersion_ratio_v12": 0.9939,
+      "ratio_distance_v11": 1.0011,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3611,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0035,
+        0.0007
+      ],
+      "ratio_distance_v10": 0.9997,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.4757,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0035,
+        0.0005
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.5104,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 5,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 1.7957,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0281,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.2951,
+      "p_twin_real_v12": 0.046317,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0082,
+        0.006
+      ],
+      "dispersion_twin_v12": [
+        0.0078,
+        0.0048
+      ],
+      "dispersion_test": [
+        0.0069,
+        0.0049
+      ],
+      "dispersion_ratio_v12": 0.9432,
+      "ratio_distance_v11": 0.991,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3056,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0011,
+        0.0002
+      ],
+      "ratio_distance_v10": 0.999,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.3021,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.001,
+        0.0002
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.2812,
+      "p_real_real": 0.12439,
+      "real_beats_chance": false
+    },
+    {
+      "subject": 6,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 2.6611,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0376,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.3472,
+      "p_twin_real_v12": 0.000147,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0523,
+        0.0287
+      ],
+      "dispersion_twin_v12": [
+        0.0538,
+        0.0256
+      ],
+      "dispersion_test": [
+        0.0514,
+        0.0284
+      ],
+      "dispersion_ratio_v12": 1.0301,
+      "ratio_distance_v11": 1.0025,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3264,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0132,
+        0.0056
+      ],
+      "ratio_distance_v10": 1.0002,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.3472,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0116,
+        0.0034
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.4062,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 7,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 0.7021,
+      "passes_inv03_v12": true,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0198,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.5938,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0142,
+        0.0098
+      ],
+      "dispersion_twin_v12": [
+        0.0127,
+        0.007
+      ],
+      "dispersion_test": [
+        0.0203,
+        0.0128
+      ],
+      "dispersion_ratio_v12": 0.8945,
+      "ratio_distance_v11": 0.9973,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3854,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0035,
+        0.0021
+      ],
+      "ratio_distance_v10": 0.9999,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.5278,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0034,
+        0.002
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.5938,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 8,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 1.5237,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.0622,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.4688,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0694,
+        0.0375
+      ],
+      "dispersion_twin_v12": [
+        0.0691,
+        0.0362
+      ],
+      "dispersion_test": [
+        0.0589,
+        0.0306
+      ],
+      "dispersion_ratio_v12": 0.9951,
+      "ratio_distance_v11": 1.0163,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.3889,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0304,
+        0.0146
+      ],
+      "ratio_distance_v10": 1.0,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.4097,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0279,
+        0.0114
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.5278,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    },
+    {
+      "subject": 9,
+      "chance_level": 0.25,
+      "ratio_distance_v12": 1.8259,
+      "passes_inv03_v12": false,
+      "own_closer_v12": true,
+      "d_own_v12": 0.04,
+      "lat_twin_v12": -1,
+      "lat_match_v12": true,
+      "acc_twin_real_v12": 0.4583,
+      "p_twin_real_v12": 0.0,
+      "twin_beats_chance_v12": true,
+      "dispersion_train": [
+        0.0986,
+        0.04
+      ],
+      "dispersion_twin_v12": [
+        0.1064,
+        0.0444
+      ],
+      "dispersion_test": [
+        0.1153,
+        0.0466
+      ],
+      "dispersion_ratio_v12": 1.0792,
+      "ratio_distance_v11": 0.993,
+      "passes_inv03_v11": true,
+      "own_closer_v11": true,
+      "lat_match_v11": true,
+      "acc_twin_real_v11": 0.4028,
+      "twin_beats_chance_v11": true,
+      "dispersion_twin_v11": [
+        0.0458,
+        0.0214
+      ],
+      "ratio_distance_v10": 0.9999,
+      "passes_inv03_v10": true,
+      "own_closer_v10": true,
+      "lat_match_v10": true,
+      "acc_twin_real_v10": 0.4826,
+      "twin_beats_chance_v10": true,
+      "dispersion_twin_v10": [
+        0.0399,
+        0.0181
+      ],
+      "lat_train_test_agree": true,
+      "lat_train": -1,
+      "lat_test_real": -1,
+      "acc_real_real": 0.5278,
+      "p_real_real": 0.0,
+      "real_beats_chance": true
+    }
+  ],
+  "summary": {
+    "n_subjects": 9,
+    "chance_level": 0.25,
+    "inv03_pass_v12": 2,
+    "inv03_pass_v11": 9,
+    "inv03_pass_v10": 9,
+    "inv04_pass_v12": 8,
+    "inv04_pass_v11": 8,
+    "inv04_pass_v10": 8,
+    "inv05_pass_v12": 9,
+    "inv05_pass_v11": 9,
+    "inv05_pass_v10": 9,
+    "inv06_real_beat": 8,
+    "inv06_twin_beat_v12": 9,
+    "inv06_twin_beat_v11": 8,
+    "inv06_twin_beat_v10": 9,
+    "lat_train_test_agree": 9,
+    "dispersion_ratio_median_v12": 0.9951
+  }
+}

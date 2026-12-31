@@ -81,8 +81,8 @@ def test_session_evaluator_separates_signal_channels() -> None:
     )
     signal_subset = evaluator.evaluate(("C0", "C1"), [1])
     noise_subset = evaluator.evaluate(("C2", "C3"), [1])
-    assert signal_subset["kappa"] > 0.5  # noqa: PLR2004
-    assert signal_subset["accuracy"] > 0.7  # noqa: PLR2004
+    assert signal_subset["kappa"] > 0.5
+    assert signal_subset["accuracy"] > 0.7
     assert noise_subset["kappa"] < signal_subset["kappa"]
     assert set(signal_subset["per_subject"]) == {"1"}
     with pytest.raises(ValueError, match="two sessions"):
@@ -109,9 +109,9 @@ def test_greedy_forward_uses_pair_seed_and_improves_kappa() -> None:
     )
     assert greedy["pair_seed"] == ["C0", "C1"]
     assert greedy["selected_channels"][:2] == ["C0", "C1"]
-    assert len(greedy["selected_channels"]) == 3  # noqa: PLR2004
+    assert len(greedy["selected_channels"]) == 3
     assert [entry["step"] for entry in greedy["history"]] == [2, 3]
-    assert greedy["history"][0]["kappa_select"] > 0.5  # noqa: PLR2004
+    assert greedy["history"][0]["kappa_select"] > 0.5
     with pytest.raises(ValueError, match="at least 2"):
         module.greedy_forward_kappa(
             evaluator,
@@ -175,6 +175,6 @@ def test_select_channels_lee2019_rejects_bad_arguments(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     module = _load_script()
-    assert module.main(["--target-size", "1"]) == 2  # noqa: PLR2004
-    assert module.main(["--subjects", "1", "--select-subjects", "9"]) == 2  # noqa: PLR2004
+    assert module.main(["--target-size", "1"]) == 2
+    assert module.main(["--subjects", "1", "--select-subjects", "9"]) == 2
     assert "-ERROR-" in capsys.readouterr().out

@@ -118,7 +118,7 @@ def test_layer_a_online_updates_every_window_and_gates_quality() -> None:
     whitened = api._online_ea_whiten(window)
     assert whitened.shape == window.shape
     assert api.online_covariance_updates == 1
-    assert api._ea_reference_count == 11  # noqa: PLR2004
+    assert api._ea_reference_count == 11
 
     # Qualidade baixa congela a atualização da referência.
     reference = np.array(api._calibrated_ea_reference, copy=True)
@@ -143,14 +143,14 @@ def test_layer_a_gate_rejects_spike_and_reseeds_on_persistent_drift() -> None:
     np.testing.assert_allclose(api._calibrated_ea_reference, reference)
     api._update_session_ea(spike)
     assert api.online_covariance_updates == 0
-    assert api._online_drift_streak == 2  # noqa: PLR2004
+    assert api._online_drift_streak == 2
 
     # Persistente: re-semeia a referência em vez de ficar travada para sempre.
     api._update_session_ea(spike)
     assert api.online_covariance_updates == 1
     assert api._online_drift_streak == 0
     assert api._ea_reference_count == 1
-    assert float(np.trace(api._calibrated_ea_reference)) > 100.0  # noqa: PLR2004
+    assert float(np.trace(api._calibrated_ea_reference)) > 100.0
 
     # Um pico isolado não deixa o streak contaminar a próxima janela boa.
     api._calibrated_ea_reference = np.eye(2)
@@ -175,9 +175,9 @@ def test_layer_a_legacy_cadence_still_waits_eight_windows() -> None:
     window = _window(np.eye(2), seed=6)
     for _ in range(7):
         api._align_window(window, model)  # type: ignore[arg-type]
-    assert api._ea_reference_count == 10  # noqa: PLR2004
+    assert api._ea_reference_count == 10
     api._align_window(window, model)  # type: ignore[arg-type]
-    assert api._ea_reference_count == 11  # noqa: PLR2004
+    assert api._ea_reference_count == 11
     assert api.online_covariance_updates == 0
 
 
@@ -206,15 +206,15 @@ def test_passive_adaptation_blocks_polarized_prediction_history() -> None:
     left = _cov(2.0, 1.0, 0.2)
     for _ in range(3):
         api._maybe_adapt_online("left_hand", left, 0.99)
-    assert api.online_centroid_updates == 3  # noqa: PLR2004
+    assert api.online_centroid_updates == 3
     snapshot = np.array(api._calibrated_centroids["left_hand"], copy=True)
     # Quarto acerto seguido da mesma classe: histórico polarizado -> bloqueia.
     api._maybe_adapt_online("left_hand", left, 0.99)
-    assert api.online_centroid_updates == 3  # noqa: PLR2004
+    assert api.online_centroid_updates == 3
     np.testing.assert_allclose(api._calibrated_centroids["left_hand"], snapshot)
     # Entra outra classe: fração 3/4 = 0.75 <= 0.8 -> volta a aceitar.
     api._maybe_adapt_online("right_hand", left, 0.99)
-    assert api.online_centroid_updates == 4  # noqa: PLR2004
+    assert api.online_centroid_updates == 4
 
 
 def test_passive_adaptation_respects_quality_and_deadline_degradation() -> None:
@@ -324,7 +324,7 @@ def test_replay_disables_online_adaptation_and_restores() -> None:
         key: value.copy() for key, value in api._calibrated_centroids.items()
     }
     report = replay_through_api(recording, api)
-    assert report.total == 8  # noqa: PLR2004
+    assert report.total == 8
     assert api.config.online_adaptation_enabled is True
     assert api.online_centroid_updates == 0
     assert api.online_covariance_updates == 0
@@ -384,11 +384,11 @@ def test_online_adaptation_script_synthetic_session() -> None:
         calibration_trials=8,
         drift_strength=0.3,
     )
-    assert result["trials"] == 16  # noqa: PLR2004
+    assert result["trials"] == 16
     assert result["online_adaptation"]["online"] is True
     assert result["online_adaptation"]["online_covariance_updates"] > 0
     assert result["baseline_no_adaptation"]["online_covariance_updates"] == 0
-    assert len(result["online_adaptation"]["blocks"]) == 4  # noqa: PLR2004
+    assert len(result["online_adaptation"]["blocks"]) == 4
     stress = result["anti_collapse_stress"]
     assert stress["low_margin_unchanged"] is True
     assert stress["low_margin_centroid_updates"] == 0
@@ -425,4 +425,4 @@ def test_online_adaptation_script_main_writes_report(
     assert payload["subjects"] == [1]
     assert payload["summary"]["anti_collapse_safe"] is True
     assert payload["per_subject"][0]["subject"] == 1
-    assert payload["protocol"]["trials"] == 12  # noqa: PLR2004
+    assert payload["protocol"]["trials"] == 12

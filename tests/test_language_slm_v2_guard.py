@@ -51,7 +51,7 @@ def test_artifact_v2_io_shape() -> None:
 
     model = onnx.load(str(MODEL_V2))
     input_type = model.graph.input[0].type.tensor_type
-    assert input_type.elem_type == 8  # STRING  # noqa: PLR2004
+    assert input_type.elem_type == 8  # STRING
     output_dims = [o.type.tensor_type.shape.dim[-1].dim_value for o in model.graph.output]
-    assert 15 in output_dims  # noqa: PLR2004
+    assert 15 in output_dims
 

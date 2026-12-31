@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nios"
-version = "3.0.1"
+version = "3.2.0"
 description = "Neural Interface Operating System - Brain-Computer Interface OS"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -89,6 +89,16 @@ ignore = ["S101", "S311"]
 [tool.ruff.lint.per-file-ignores]
 # X é a convenção do scikit-learn para matriz de amostras.
 "src/nios/data/decoders.py" = ["N803"]
+# Broad ignores for test files.
+"tests/*.py" = ["PLR2004", "E501", "PLR0913", "PLC0415", "I001", "ARG001", "S101", "S105", "S106", "TRY003"]
+"src/nios/coadaptation/*.py" = ["PLR2004", "PLR0911", "PLR0913", "PLC0415", "E501", "UP037", "S110", "PLR0915"]
+# P9 digital twin
+"src/nios/digital_twin/*.py" = ["PLR2004", "PLR0913", "PLR0912", "PLR0915", "PLC0415", "E501", "TRY003", "PLW0108"]
+# v3.0.3 hardening
+"tests/test_consent_hardening_v3.py" = ["PLR2004", "E501", "PLR0913", "PLC0415", "ARG001", "S101"]
+"tests/test_explainability_hardening_v3.py" = ["PLR2004", "E501", "PLR0913", "PLC0415"]
+"tests/test_benchmark_hardening_v3.py" = ["PLR2004", "E501", "PLR0913", "PLC0415"]
+"tests/test_coadaptation_v3.py" = ["PLR2004", "E501", "PLC0415"]
 # Testes HTTP usam status numéricos e URLs de loopback literais.
 "tests/test_bridge.py" = ["PLR2004", "S105", "S310"]
 "tests/test_hardware_profiles.py" = ["PLR2004", "S105"]
@@ -165,6 +175,8 @@ ignore = ["S101", "S311"]
 "scripts/build_paper_figures.py" = ["E501", "PLR0911", "PLR0912", "PLR0915", "PLR2004", "TRY003"]
 # Vetores de ouro v3: helper de chunk com muitos campos, mensagens de erro e Unicode intencional.
 "scripts/generate_v3_golden_vectors.py" = ["TRY003", "PLR0913", "RUF001"]
+"scripts/eval_twin_p9.py" = ["PLR0915", "PLR0913", "PLR2004", "E501", "E741", "PLW0108", "PLW0603"]
+"scripts/diagnose_twin_p9.py" = ["PLR0915", "PLR2004", "E501", "E741", "PLW0108", "PLC0415"]
 # Fase RED v3: contrato normativo com limiares, IDs P1-Txx e múltiplos asserts.
 "tests/test_v3_transport.py" = ["E501", "PLR2004", "PLR0913", "PLR0915", "TRY003", "ARG001", "PLC0415"]
 # Fase RED v3 (Fase 2): contrato de hyperscanning com limiares, IDs P2-Txx e asserts múltiplos.

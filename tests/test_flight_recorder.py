@@ -21,7 +21,7 @@ from nios.security.vault import (
     VaultError,
 )
 
-PASSWORD = "flight-secret"  # noqa: S105 - test fixture, not a real credential
+PASSWORD = "flight-secret"
 ITERATIONS = 1000
 SAMPLING_RATE = 250.0
 CHANNELS = 8
@@ -129,7 +129,7 @@ def test_encrypted_roundtrip_requires_password(tmp_path: Path) -> None:
     with pytest.raises(VaultError, match="password"):
         SessionRecording.load(path)
     with pytest.raises(VaultAuthenticationError):
-        SessionRecording.load(path, password="wrong", vault=vault)  # noqa: S106 - negative test
+        SessionRecording.load(path, password="wrong", vault=vault)
 
     loaded = SessionRecording.load(path, password=PASSWORD, vault=vault)
     assert loaded.frames == recording.frames

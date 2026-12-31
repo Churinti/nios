@@ -44,9 +44,9 @@ def test_list_and_clear_user() -> None:
     mgr.grant("u1", "a", ConsentLevel.READ_ONLY)
     mgr.grant("u1", "b", ConsentLevel.FULL)
     mgr.grant("u2", "a", ConsentLevel.READ_ONLY)
-    assert len(mgr.list_consents("u1")) == 2  # noqa: PLR2004
+    assert len(mgr.list_consents("u1")) == 2
     removed = mgr.clear_user("u1")
-    assert removed == 2  # noqa: PLR2004
+    assert removed == 2
     assert mgr.list_consents("u1") == []
 
 
@@ -68,7 +68,7 @@ def test_forget_user_shreds(tmp_path) -> None:
     assert result["records_removed"] == 1
     assert result["shredded"] is True
     assert not data.exists()
-    assert len(log) == 2  # noqa: PLR2004  # grant + forget
+    assert len(log) == 2  # grant + forget
 
 
 def test_audit_log_property_and_revoke_with_log() -> None:
@@ -77,7 +77,7 @@ def test_audit_log_property_and_revoke_with_log() -> None:
     assert mgr.audit_log is log
     mgr.grant("u1", "session", ConsentLevel.FULL)
     assert mgr.revoke("u1", "session") is True
-    assert len(log) == 2  # noqa: PLR2004
+    assert len(log) == 2
 
 
 def test_redact_short() -> None:

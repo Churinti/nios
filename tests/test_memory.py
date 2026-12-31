@@ -80,4 +80,4 @@ def test_uninitialized_raises() -> None:
         ), "u")
     except RuntimeError:
         return
-    raise AssertionError("Should have raised RuntimeError")  # noqa: TRY003
+    raise AssertionError("Should have raised RuntimeError")

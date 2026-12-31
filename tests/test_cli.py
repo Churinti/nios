@@ -16,7 +16,7 @@ from nios.security.vault import NeuralVault
 
 EXPECTED_DIRS = ("data/memory", "data/marketplace", "models", "logs")
 ITERATIONS = 1000
-PASSWORD = "replay-secret"  # noqa: S105 - test fixture, not a real credential
+PASSWORD = "replay-secret"
 FRAMES = 3
 MIN_ACCURACY = 0.5
 AUDIT_RECORDS = 2

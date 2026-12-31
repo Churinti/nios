@@ -12,6 +12,46 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.2.0] — 2026-12-31
+
+### Adicionado — P9 gêmeo digital (digital twin)
+
+- `src/nios/digital_twin/`: perfil, gerador, vault criptografado, métricas.
+- Schema 1.1 com `class_band_dispersion`; schema 1.2 adiciona `class_band_tangent_dispersion` (anisotrópico).
+- Avaliação real em BNCI2014_001, 9 sujeitos, 0train→1test: INVs 03–06.
+- `scripts/eval_twin_p9.py`: relatório v1.0/v1.1/v1.2 lado a lado.
+- `scripts/diagnose_twin_p9.py`: diagnóstico de deslocamento de média (Passo 0).
+
+### Corrigido — bug de escala no gerador (v3.2.0)
+
+- O gerador usava a covariância de banda como covariância de domínio do tempo e re-filtrava, gerando dispersão ~30–40× menor que a real e deslocando a média. Corrigido com coloração banda-limitada. Primeiro relatório fica marcado como "contaminado por bug de escala".
+- Após a correção: INV-03 9/9 (v1.0/v1.1), INV-04 8/9, INV-05 9/9, INV-06 real 8/9 e gêmeo 9/9.
+
+### Limitações registradas
+
+- v1.0/v1.1: subdispersão (~0,04×).
+- v1.2: dispersão anisotrópica passa 9/9 na faixa 0,8–1,25 (mediana 0,995), mas INV-03 falha (2/9). O teste de n (n ∈ {144, 1440, 14400}, pré-registrado em docs/p9_eval_protocol.md) mostra que d_gen_tr NÃO cai com n (mediana ~0,011 em todos os n): não é ruído de Monte Carlo. É viés real, consistente com não-comutatividade de exp/log na variedade (recentragem tangente). Causa não totalmente determinada; hipótese registrada.
+- INV-03 passa nos modos sem dispersão realista (trivialmente, por ausência de ruído de amostragem); no modo anisotrópico falha.
+- Calibração in-sample: fator Wishart 0,7 ajustado nos mesmos 9 sujeitos; mediana de dispersão 0,995.
+- Gêmeo proibido como evidência científica e como augmentation. Permanece no banco de testes.
+- `class_band_tangent_dispersion` adicionado ao perfil; perfis 1.0/1.1 continuam carregando.
+
+### Corrigido — P1 spike term
+
+- Contaminação: depende do pré-treino do checkpoint candidato, não do MDM v2.
+- Canais: "7 canais a 250 Hz" vale para o checkpoint candidato.
+
+## [3.0.3] — 2026-12-31
+
+### Patch — Hardening da Wave 1 (consent, explainability, benchmark)
+
+- Corrigida queda silenciosa de cobertura: 93,47% → 94% global.
+- `ConsentManager`: thread-safety, TOCTOU (expiração entre grant e evaluate), deny-overrides exaustivo, persistência fail-closed, roundtrip vault/arquivo, revoke auditado.
+- `explainability/methods.py`: degradação graciosa (NaN, flatline, 1 canal, sinal silencioso), determinismo bit a bit, bounds [-1,1], agreement entre os 4 métodos (Spearman ≥ 0,7).
+- `benchmark/harness.py`: `config_hash` sensível a seed/sujeitos/decoder, `validate_reproducibility` anti-adulteração, `compare()` gracioso para n pequeno.
+- `quality_gate.py`: gate global 93 → 93,5 e floors por módulo (consent ≥ 95, explainability ≥ 90, benchmark ≥ 90).
+- Versão bumped para 3.0.3.
+
 ## [3.0.1] — 2026-12-26
 
 ### Patch — Consistência pós-renomeação, citação e whitepaper em inglês

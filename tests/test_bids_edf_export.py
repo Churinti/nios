@@ -33,7 +33,7 @@ def _data(frames: int = FRAMES, channels: int = 3) -> np.ndarray:
     return base.reshape(frames, channels)
 
 
-def _recording(  # noqa: PLR0913
+def _recording(
     *,
     frames: int = FRAMES,
     data: np.ndarray | None = None,
@@ -179,14 +179,14 @@ def test_non_finite_reject_and_annotate(tmp_path: Path) -> None:
     )
     annotations = loaded.metadata["edf_annotations"]
     non_finite = [item for item in annotations if item["code"] == "nios_non_finite"]
-    assert len(non_finite) >= 2  # noqa: PLR2004
+    assert len(non_finite) >= 2
     assert {item["payload"]["channel"] for item in non_finite} == {"C3", "C4"}
     sidecar = json.loads(export.sidecar_file.read_text(encoding="utf-8"))
     assert "non_finite_annotated" in sidecar["NiosWarnings"]
     counts = {item["name"]: item["non_finite_count"] for item in _channels(export).values()}
     assert counts["C3"] == 1
     assert counts["C4"] == 1
-    assert len(loaded.frames) == 10  # noqa: PLR2004
+    assert len(loaded.frames) == 10
     for index in range(10):
         for channel_index in range(2):
             if np.isfinite(data[index, channel_index]):
@@ -353,7 +353,7 @@ def test_gaps_and_degradation_events_become_annotations(tmp_path: Path) -> None:
     )
     assert transition["payload"]["to"] == "FREEZE_ADAPTATION"
     assert transition["onset"] == pytest.approx(0.03)
-    assert export.annotations_count >= 4  # noqa: PLR2004
+    assert export.annotations_count >= 4
 
     events_lines = export.events_file.read_text(encoding="utf-8").splitlines()
     header = events_lines[0].split("\t")
@@ -489,7 +489,7 @@ def test_bids_tree_columns_and_participants_merge(tmp_path: Path) -> None:
     sidecar = json.loads(export.sidecar_file.read_text(encoding="utf-8"))
     assert sidecar["TaskName"] == "motor"
     assert sidecar["SamplingFrequency"] == FS
-    assert sidecar["EEGChannelCount"] == 3  # noqa: PLR2004
+    assert sidecar["EEGChannelCount"] == 3
     assert sidecar["NiosFrameCount"] == FRAMES
     assert sidecar["RecordingType"] == "continuous"
     assert sidecar["NiosEdfMode"] == "continuous"
@@ -504,7 +504,7 @@ def test_bids_tree_columns_and_participants_merge(tmp_path: Path) -> None:
         "reference",
         "description",
     ]
-    assert len(channels_lines) == 4  # noqa: PLR2004
+    assert len(channels_lines) == 4
     assert channels_lines[1].split("\t")[:3] == ["C3", "EEG", "uV"]
 
     electrodes_lines = export.electrodes_file.read_text(encoding="utf-8").splitlines()
@@ -572,7 +572,7 @@ def test_custody_manifest_audit_root_and_fail_closed(tmp_path: Path) -> None:
     )
     integrity = verify_integrity(log)
     assert integrity["root_hash"] == log.last_hash
-    assert integrity["events"] == 2  # noqa: PLR2004
+    assert integrity["events"] == 2
 
     export = _export(recording, tmp_path / "custody", audit_log=log)
     sidecar = json.loads(export.sidecar_file.read_text(encoding="utf-8"))
@@ -581,7 +581,7 @@ def test_custody_manifest_audit_root_and_fail_closed(tmp_path: Path) -> None:
     assert custody["model_artifact_hash_sha256"] == model_hash
     assert custody["ea_profile_hash_sha256"] == ea_hash
     assert custody["audit_log_root_hash"] == log.last_hash
-    assert custody["audit_log_events"] == 2  # noqa: PLR2004
+    assert custody["audit_log_events"] == 2
     assert custody["audit_log_event_counts"] == {"calibration": 1, "consent": 1}
     assert custody["audit_log_chain_valid"] is True
     assert custody["provenance_complete"] is True
@@ -649,7 +649,7 @@ def test_edf_d_mode_and_segment_validation(tmp_path: Path) -> None:
     loaded = load_bids_session(
         tmp_path / "d-mode", subject_id="07", session_id="02", task="motor"
     )
-    assert len(loaded.frames) == 4  # noqa: PLR2004
+    assert len(loaded.frames) == 4
     assert loaded.frames[0].intent == "left_hand"
     assert loaded.frames[2].intent == "left_hand"
 
@@ -724,7 +724,7 @@ def test_validator_and_cli_export_import(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from nios.cli import main  # noqa: PLC0415
+    from nios.cli import main
 
     recording = _recording()
     source = recording.save(tmp_path / "session.json")

@@ -91,7 +91,7 @@ def test_neural_api_decode_requires_consent() -> None:
         api.decode(signal, ConsentLevel.NONE)
     except PermissionError:
         return
-    raise AssertionError("Should have raised PermissionError")  # noqa: TRY003
+    raise AssertionError("Should have raised PermissionError")
 
 
 def test_firewall_policy_allow() -> None:

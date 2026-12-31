@@ -137,7 +137,7 @@ def test_doctor_report_exposes_real_slm_backend() -> None:
 def test_doctor_report_reports_kernel_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import nios.kernel  # noqa: PLC0415 - monkeypatch target
+    import nios.kernel
 
     class _BrokenKernel:
         def __init__(self) -> None:

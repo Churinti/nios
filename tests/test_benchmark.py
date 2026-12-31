@@ -228,7 +228,7 @@ def test_trials_from_epochs_requires_labels() -> None:
         trials_from_epochs(_record_with_ramp())
 
 
-def _spatial_trials(  # noqa: PLR0913 - builder de teste com defaults explícitos
+def _spatial_trials(
     participants: int = PARTICIPANTS,
     per_class: int = TRIALS_PER_CLASS,
     channels: int = NUM_CHANNELS,

@@ -28,7 +28,19 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BASELINE = ROOT / "reports" / "quality_baseline.json"
-DEFAULT_MIN_COVERAGE = 93.0
+DEFAULT_MIN_COVERAGE = 93.5
+
+# Per-module coverage floors (AC-H21).
+MODULE_COVERAGE_FLOORS: dict[str, float] = {
+    "src/nios/neurorights/consent_manager.py": 95.0,
+    "src/nios/explainability/methods.py": 90.0,
+    "src/nios/benchmark/harness.py": 90.0,
+    "src/nios/coadaptation/errp_detector.py": 95.0,
+    "src/nios/coadaptation/guardrails.py": 95.0,
+    "src/nios/coadaptation/engine.py": 95.0,
+    "src/nios/digital_twin/generator.py": 90.0,
+    "src/nios/digital_twin/profile.py": 90.0,
+}
 
 
 def compare_reports(
@@ -124,6 +136,48 @@ def _run_command(
     }
 
 
+def _check_module_floors() -> dict[str, Any]:
+    """Verify per-module coverage floors (AC-H21)."""
+    cov_path = ROOT / "coverage.json"
+    if not cov_path.is_file():
+        return {
+            "command": "module-coverage-floors",
+            "returncode": 1,
+            "ok": False,
+            "tail": ["coverage.json not found"],
+        }
+    try:
+        payload = json.loads(cov_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {
+            "command": "module-coverage-floors",
+            "returncode": 1,
+            "ok": False,
+            "tail": ["coverage.json unreadable"],
+        }
+    files = payload.get("files", {}) if isinstance(payload, dict) else {}
+    failures: list[str] = []
+    for path, floor in MODULE_COVERAGE_FLOORS.items():
+        # coverage.json keys may use forward slashes with src/ prefix.
+        key = None
+        for k in files:
+            if k.replace("\\", "/").endswith(path):
+                key = k
+                break
+        pct = 0.0
+        if key is not None:
+            pct = float(files[key].get("summary", {}).get("percent_covered", 0.0))
+        if pct < floor:
+            failures.append(f"{path}: {pct:.2f}% < {floor}%")
+    ok = len(failures) == 0
+    return {
+        "command": "module-coverage-floors",
+        "returncode": 0 if ok else 1,
+        "ok": ok,
+        "tail": failures if failures else ["all module floors met"],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Gate de qualidade do NIOS")
     parser.add_argument("--baseline", default=str(DEFAULT_BASELINE))
@@ -177,10 +231,14 @@ def main(argv: list[str] | None = None) -> int:
                     "pytest",
                     "-q",
                     "--cov=src/nios",
+                    "--cov-report=json:coverage.json",
                     f"--cov-fail-under={args.min_coverage:g}",
                 ]
             )
         )
+        # Per-module floors (AC-H21).
+        floor_result = _check_module_floors()
+        commands.append(floor_result)
     if not args.skip_static:
         commands.append(
             _run_command(

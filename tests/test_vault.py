@@ -23,7 +23,7 @@ from nios.security.vault import (
     crypto_shred,
 )
 
-PASSWORD = "neural-secret"  # noqa: S105 - test fixture, not a real credential
+PASSWORD = "neural-secret"
 ITERATIONS = 1000
 PLAINTEXT = b"neural calibration payload"
 CALIBRATION_BYTES = b"PROFILE-DATA" * 8

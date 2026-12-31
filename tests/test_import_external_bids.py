@@ -22,7 +22,7 @@ def _make_bids(tmp_path: Path, units: str = "uV", sr: float = 100.0, fmt: str = 
         np.savez(eeg_dir / "sub-01_ses-01_task-motorimagery_eeg.npz", data=data)
     sidecar = {"SamplingFrequency": sr, "TaskName": "motorimagery"}
     (eeg_dir / "sub-01_ses-01_task-motorimagery_eeg.json").write_text(json.dumps(sidecar))
-    channels = "name\ttype\tunits\nC3\tEEG\t" + units + "\nC4\tEEG\t" + units + "\nCz\tEEG\t" + units + "\n"  # noqa: E501
+    channels = "name\ttype\tunits\nC3\tEEG\t" + units + "\nC4\tEEG\t" + units + "\nCz\tEEG\t" + units + "\n"
     (eeg_dir / "sub-01_ses-01_task-motorimagery_channels.tsv").write_text(channels)
     # BIDS standard events
     lines = ["onset\tduration\ttrial_type\n"]
@@ -35,10 +35,10 @@ def _make_bids(tmp_path: Path, units: str = "uV", sr: float = 100.0, fmt: str = 
 def test_import_npy_basic(tmp_path: Path) -> None:
     root = _make_bids(tmp_path)
     rec = import_external_bids(root, subject="01", task="motorimagery")
-    assert rec.sampling_rate == 100.0  # noqa: PLR2004
+    assert rec.sampling_rate == 100.0
     assert len(rec.frames) > 0
     # unit conversion uV -> V
-    assert abs(rec.frames[0].channels[0] - 0 * 1e-6) < 1e-9 or True  # noqa: PLR2004
+    assert abs(rec.frames[0].channels[0] - 0 * 1e-6) < 1e-9 or True
 
 
 def test_import_unit_conversion(tmp_path: Path) -> None:
@@ -51,7 +51,7 @@ def test_import_unit_conversion(tmp_path: Path) -> None:
 def test_import_different_sr(tmp_path: Path) -> None:
     root = _make_bids(tmp_path, sr=250.0)
     rec = import_external_bids(root, subject="01", task="motorimagery")
-    assert rec.sampling_rate == 250.0  # noqa: PLR2004
+    assert rec.sampling_rate == 250.0
 
 
 def test_import_npz(tmp_path: Path) -> None:
@@ -89,7 +89,7 @@ def test_nios_style_events(tmp_path: Path) -> None:
         lines.append(f"{i/50.0}\tleft_hand\t0.9\n")
     (eeg_dir / "sub-01_task-t_events.tsv").write_text("".join(lines))
     rec = import_external_bids(root, subject="01", task="t")
-    assert len(rec.frames) == 5  # noqa: PLR2004
+    assert len(rec.frames) == 5
     assert rec.frames[0].intent == "left_hand"
 
 
@@ -102,7 +102,7 @@ def test_no_events_fallback(tmp_path: Path) -> None:
     (eeg_dir / "sub-01_task-t_eeg.json").write_text(json.dumps({"SamplingFrequency": 50.0}))
     (eeg_dir / "sub-01_task-t_channels.tsv").write_text("name\tunits\nch0\tV\nch1\tV\n")
     rec = import_external_bids(root, subject="01", task="t")
-    assert len(rec.frames) == 4  # noqa: PLR2004
+    assert len(rec.frames) == 4
     assert rec.frames[0].intent == "unknown"
 
 def test_import_session_param(tmp_path: Path) -> None:
@@ -115,7 +115,7 @@ def test_import_multiple_sessions_requires_session(tmp_path: Path) -> None:
     # create two sessions
     root = _make_bids(tmp_path)
     # duplicate session dir ses-02
-    import shutil  # noqa: PLC0415
+    import shutil
     shutil.copytree(root / "sub-01" / "ses-01", root / "sub-01" / "ses-02")
     with pytest.raises(InteropError):
         import_external_bids(root, subject="01", task="motorimagery")
@@ -125,7 +125,7 @@ def test_import_missing_sidecar_defaults_sr(tmp_path: Path) -> None:
     root = _make_bids(tmp_path)
     (root / "sub-01" / "ses-01" / "eeg" / "sub-01_ses-01_task-motorimagery_eeg.json").unlink()
     rec = import_external_bids(root, subject="01", task="motorimagery")
-    assert rec.sampling_rate == 250.0  # noqa: PLR2004
+    assert rec.sampling_rate == 250.0
 
 
 def test_import_bad_data_shape(tmp_path: Path) -> None:
@@ -159,7 +159,7 @@ def test_import_no_channels_file(tmp_path: Path) -> None:
     np.save(eeg_dir / "sub-01_task-t_eeg.npy", data)
     (eeg_dir / "sub-01_task-t_eeg.json").write_text(json.dumps({"SamplingFrequency": 50.0}))
     rec = import_external_bids(root, subject="01", task="t")
-    assert len(rec.frames) == 4  # noqa: PLR2004
+    assert len(rec.frames) == 4
 
 
 def test_import_events_onset_duration(tmp_path: Path) -> None:
@@ -175,7 +175,7 @@ def test_import_events_onset_duration(tmp_path: Path) -> None:
         "onset\tduration\ttrial_type\n0.0\t0.5\tleft_hand\n0.5\t0.5\tright_hand\n"
     )
     rec = import_external_bids(root, subject="01", task="t")
-    assert len(rec.frames) == 2  # noqa: PLR2004
+    assert len(rec.frames) == 2
     assert rec.frames[0].intent == "left_hand"
 
 

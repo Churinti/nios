@@ -28,7 +28,7 @@ def test_decode_requires_consent() -> None:
         api.decode(signal, ConsentLevel.NONE)
     except PermissionError:
         return
-    raise AssertionError("Should have raised PermissionError")  # noqa: TRY003
+    raise AssertionError("Should have raised PermissionError")
 
 
 def test_decode_creates_packet_with_intent() -> None:
@@ -53,7 +53,7 @@ def test_encode_requires_full_consent() -> None:
         api.encode(packet, ConsentLevel.READ_ONLY, hardware_safety_interlock=True)
     except PermissionError:
         return
-    raise AssertionError("Should have raised PermissionError")  # noqa: TRY003
+    raise AssertionError("Should have raised PermissionError")
 
 
 def test_encode_is_blocked_by_safety_lock_by_default() -> None:
@@ -286,7 +286,7 @@ def test_save_and_load_calibration_roundtrip(tmp_path) -> None:
     res = api2.load_calibration(path)
     assert res.success is True
     assert api2.backend == "calibrated_riemann"
-    assert api2._calibrated_channel_count == 4  # noqa: PLR2004
+    assert api2._calibrated_channel_count == 4
 
 
 def test_load_calibration_missing_file_fails(tmp_path) -> None:

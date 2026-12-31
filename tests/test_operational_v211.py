@@ -298,7 +298,7 @@ def test_ea_profile_roundtrip_has_no_raw_signal(tmp_path: Path) -> None:
     path = tmp_path / "ea.joblib"
     assert api.save_ea_reference(path, metadata={"subject_id": "s1"}) is True
 
-    import joblib  # noqa: PLC0415
+    import joblib
 
     payload = joblib.load(path)
     assert payload["schema"] == "nios-ea-reference"
@@ -321,7 +321,7 @@ def test_ea_profile_rejects_bad_file(tmp_path: Path) -> None:
     api = _api()
     assert api.load_ea_reference(tmp_path / "missing.joblib") is False
     bad = tmp_path / "bad.joblib"
-    import joblib  # noqa: PLC0415
+    import joblib
 
     joblib.dump({"ea_reference": np.zeros((2, 3))}, bad)
     assert api.load_ea_reference(bad) is False

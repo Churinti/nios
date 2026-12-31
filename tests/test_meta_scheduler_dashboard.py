@@ -90,7 +90,7 @@ class _FakeStreamlit:
         return options[0] if options else None
 
     def slider(self, _label: str, *args: Any, **kwargs: Any) -> Any:
-        default = args[2] if len(args) > 2 else 0  # noqa: PLR2004
+        default = args[2] if len(args) > 2 else 0
         return kwargs.get("value", default)
 
     def button(self, *_a: Any, **_k: Any) -> bool:

@@ -17,3 +17,4 @@ venv/
 logs/
 data/sessions/
 data/memory/
+artifacts/

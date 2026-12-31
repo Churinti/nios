@@ -42,7 +42,7 @@ def test_buffer_overflow() -> None:
     g = NeuralGrammar(buffer_size=2)
     for i in range(5):
         g.push(f"intent_{i}")
-    assert len(g.buffer()) == 2  # noqa: PLR2004
+    assert len(g.buffer()) == 2
 
 
 def test_hold_feet() -> None:
@@ -82,7 +82,7 @@ def test_add_rule() -> None:
 
 
 def test_neural_api_enable_grammar() -> None:
-    from nios.neural_api import NeuralAPI  # noqa: PLC0415
+    from nios.neural_api import NeuralAPI
 
     api = NeuralAPI()
     api.enable_grammar()
@@ -91,4 +91,4 @@ def test_neural_api_enable_grammar() -> None:
 
 def test_rules_list() -> None:
     g = NeuralGrammar()
-    assert len(g.rules_list) == 3  # noqa: PLR2004
+    assert len(g.rules_list) == 3
