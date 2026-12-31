@@ -6,9 +6,14 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from pyriemann.geometry.tangentspace import tangent_space, untangent_space  # type: ignore[import-untyped]
+from pyriemann.geometry.base import invsqrtm, sqrtm  # type: ignore[import-untyped]
+from pyriemann.geometry.tangentspace import (  # type: ignore[import-untyped]
+    tangent_space,
+    untangent_space,
+)
 from sklearn.covariance import LedoitWolf
 
+from .metrics import log_euclidean_distance as log_euclid_dist
 from .profile import DigitalTwinProfile
 
 
@@ -32,14 +37,6 @@ def _band_filter(signal: np.ndarray[Any, Any], sr: float, lo: float, hi: float) 
     return np.fft.irfft(spectrum * mask[None, :], n=n_samples, axis=1)
 
 
-def log_euclid_dist(a: np.ndarray[Any, Any], b: np.ndarray[Any, Any]) -> float:
-    a = (a + a.T) / 2.0 + np.eye(a.shape[0]) * 1e-9
-    b = (b + b.T) / 2.0 + np.eye(b.shape[0]) * 1e-9
-    wa, va = np.linalg.eigh(a)
-    wb, vb = np.linalg.eigh(b)
-    la = (va * np.log(np.clip(wa, 1e-12, None))) @ va.T
-    lb = (vb * np.log(np.clip(wb, 1e-12, None))) @ vb.T
-    return float(np.linalg.norm(la - lb))
 
 
 def _make_spd(m: np.ndarray[Any, Any]) -> np.ndarray[Any, Any]:
@@ -51,6 +48,35 @@ def _make_spd(m: np.ndarray[Any, Any]) -> np.ndarray[Any, Any]:
     eps = max(1e-15, 1e-12 * mean_diag)
     m = m + np.eye(m.shape[0]) * eps
     return m
+
+
+def mean_preserving_factor(
+    M: np.ndarray[Any, Any],
+    Sigma: np.ndarray[Any, Any],
+    rng: np.random.Generator,
+    n_ref: int = 20000,
+) -> np.ndarray[Any, Any]:
+    """Compute G such that E[G exp(s) G^T] approximates M."""
+    s = rng.multivariate_normal(np.zeros(len(Sigma)), np.asarray(Sigma, dtype=float), size=n_ref)
+    E = np.mean(untangent_space(s, np.eye(len(M))), axis=0)
+    E = (E + E.T) / 2.0
+    E = _make_spd(E)
+    M = _make_spd(M)
+    return np.asarray(sqrtm(M) @ invsqrtm(E), dtype=float)
+
+
+def sample_class_band_cov(
+    G: np.ndarray[Any, Any],
+    Sigma: np.ndarray[Any, Any],
+    n: int,
+    rng: np.random.Generator,
+) -> list[np.ndarray[Any, Any]]:
+    s = rng.multivariate_normal(np.zeros(len(Sigma)), np.asarray(Sigma, dtype=float), size=int(n))
+    out: list[np.ndarray[Any, Any]] = []
+    for i in range(int(n)):
+        c = G @ untangent_space(s[i], np.eye(len(G))) @ G.T
+        out.append(_make_spd(c))
+    return out
 
 
 def _color_to_band(
@@ -97,14 +123,17 @@ class DigitalTwin:
         covs: dict[str, Any] = {}
         disps: dict[str, Any] = {}
         tangent_disps: dict[str, Any] = {}
+        mean_preserving: dict[str, Any] = {}
         means: dict[str, Any] = {}
         n_ch = len(channels)
+        rng = np.random.default_rng(seed)
         for c in classes:
             idx = [i for i, lab in enumerate(labels) if lab == c]
             ce = epochs[idx]
             band_covs = []
             band_disps = []
             band_tangent = []
+            band_mp = []
             for band in bands:
                 lo, hi = float(band[0]), float(band[1])
                 bs = [_band_covariance(t, sampling_rate, lo, hi) for t in ce]
@@ -127,9 +156,19 @@ class DigitalTwin:
                 else:
                     sigma = np.zeros((d, d))
                 band_tangent.append(sigma.tolist())
+                # mean-preserving factor (only if tangent sigma valid)
+                if sigma.shape == (d, d) and np.any(sigma != 0):
+                    try:
+                        G = mean_preserving_factor(mc, sigma, rng)
+                        band_mp.append(np.asarray(G, dtype=float).tolist())
+                    except Exception:
+                        band_mp.append(np.eye(n_ch).tolist())
+                else:
+                    band_mp.append(np.eye(n_ch).tolist())
             covs[str(c)] = band_covs
             disps[str(c)] = band_disps
             tangent_disps[str(c)] = band_tangent
+            mean_preserving[str(c)] = band_mp
             means[str(c)] = np.mean(ce, axis=(0, 2)).tolist()
         prof = DigitalTwinProfile(
             channels=list(channels),
@@ -138,6 +177,7 @@ class DigitalTwin:
             class_band_covariances=covs,
             class_band_dispersion=disps,
             class_band_tangent_dispersion=tangent_disps,
+            class_band_mean_preserving=mean_preserving,
             class_means=means,
             fit_split=fit_split,
             n_trials_fit=len(labels),
@@ -196,19 +236,34 @@ class DigitalTwin:
                     use_tangent = False
             if use_tangent:
                 assert sigma is not None
-                s_vecs = np.asarray(
-                    [rng.multivariate_normal(np.zeros(sigma.shape[0]), np.asarray(sigma, dtype=float)) for _ in range(int(n_trials))],
-                    dtype=float,
-                )
-                if int(n_trials) >= 2:
-                    s_vecs = s_vecs - s_vecs.mean(axis=0, keepdims=True)
-                for j in range(int(n_trials)):
+                M = target_covs[bi]
+                Sigma = np.asarray(sigma, dtype=float)
+                mp_list = prof.class_band_mean_preserving.get(key) if isinstance(prof.class_band_mean_preserving, dict) else None
+                G = None
+                if isinstance(mp_list, list) and bi < len(mp_list) and mp_list[bi] is not None:
+                    G = np.asarray(mp_list[bi], dtype=float)
+                if G is None or G.shape != (n_ch, n_ch):
                     try:
-                        c = untangent_space(s_vecs[j], target_covs[bi])
-                        c = _make_spd(c)
+                        G = mean_preserving_factor(M, Sigma, rng)
                     except Exception:
-                        c = target_covs[bi].copy()
-                    sampled_targets[bi].append(c)
+                        G = np.eye(n_ch)
+                try:
+                    cs = sample_class_band_cov(G, Sigma, int(n_trials), rng)
+                    sampled_targets[bi].extend(cs)
+                except Exception:
+                    s_vecs = np.asarray(
+                        [rng.multivariate_normal(np.zeros(Sigma.shape[0]), Sigma) for _ in range(int(n_trials))],
+                        dtype=float,
+                    )
+                    if int(n_trials) >= 2:
+                        s_vecs = s_vecs - s_vecs.mean(axis=0, keepdims=True)
+                    for j in range(int(n_trials)):
+                        try:
+                            c = untangent_space(s_vecs[j], M)
+                            c = _make_spd(c)
+                        except Exception:
+                            c = M.copy()
+                        sampled_targets[bi].append(c)
             else:
                 for _ in range(int(n_trials)):
                     disp_bi = 0.0

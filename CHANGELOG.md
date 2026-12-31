@@ -12,6 +12,50 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.2.1] — 2026-12-31
+
+### Congelado (sem re-ajuste)
+
+- Gêmeo digital mantido como experimental: v1.0 padrão, v1.2 experimental
+  (`dispersion_mode: none | isotropic | anisotropic`). `G` (mean-preserving factor)
+  permanece **on** no v1.2.
+- INV-TWIN-08 **não promovido** em nenhum modo (v1.0 0/9, v1.1 6/9, v1.2 1/9).
+  O gap é estrutural (session shift `0train → 1test`, `d_real ≈ 0,385`), não
+  corrigível por ruído isotrópico sem modelar session shift (schema 2.0).
+- Lee2019 não decide promoção documental: papel restrito a validação externa
+  do diagnóstico (`acc_real_twin > acc_real_real`).
+
+### Corrigido
+
+- `log_euclid`/`_spd_jitter` centralizados em `src/nios/digital_twin/metrics.py`
+  (jitter relativo 1e-12 da diagonal, piso 1e-15); `generator.py` e
+  `scripts/eval_twin_p9.py` importam do módulo único. Auditoria de outros
+  `1e-9·I` em `src/nios/` não encontrou uso equivalente.
+- Docstring de `eval_twin_p9.py` e este CHANGELOG dizem "ajustado em `0train`".
+- Independência entre bandas reclassificada como "secundário / não modelado"
+  (não "descartado"): a variância da projeção depende de `Cov(f_mu, f_beta)`.
+- `n_mc = 20000` usado em `fit()` documentado em `docs/diagnostics/ERRATA.md`.
+
+### Diagnósticos
+
+- Passo 0 e n-scaling versionados em `docs/diagnostics/` (seed fixa). Errata
+  explícita: diagnósticos da v3.2.0 com jitter fixo estão **superseded**.
+- `quality_gate.py` não ingere esses arquivos (fora de `reports/quality_baseline.json`).
+
+### Higiene
+
+- Versões sincronizadas: `pyproject.toml`, `src/nios/__init__.py`, títulos do
+  `README.md`/`README.pt-BR.md`, `CHANGELOG.md`.
+- README: gêmeo fora de "Validado" e em "Não validado / experimental".
+- Testes `digital_twin/`: 11 (invariância de escala, `mean_preserving_factor`,
+  determinismo nos três modos, proveniência `synthetic`).
+- Per-file ignores de `src/nios/digital_twin/*.py` incluem `N803`/`N806`
+  justificados (notação matemática `M`, `Sigma`, `E`, `G`).
+
+### Próximo
+
+- P1 — Foundation Models (Fase 1): checagem de `docs/p1_spike_term.md`.
+
 ## [3.2.0] — 2026-12-31
 
 ### Adicionado — P9 gêmeo digital (digital twin)
@@ -35,6 +79,7 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Calibração in-sample: fator Wishart 0,7 ajustado nos mesmos 9 sujeitos; mediana de dispersão 0,995.
 - Gêmeo proibido como evidência científica e como augmentation. Permanece no banco de testes.
 - `class_band_tangent_dispersion` adicionado ao perfil; perfis 1.0/1.1 continuam carregando.
+- Nota (Passo 0): o valor ~0,015 (d_mean_twin_vs_0train) referia-se à v1.2 com a regularização antiga (jitter fixo 1e-9); a v1.0 dava ~5e-6. Após a correção de escala da v3.2.1, d_real passa a ~0,385 e a métrica fica invariante à escala.
 
 ### Corrigido — P1 spike term
 

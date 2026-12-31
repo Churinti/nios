@@ -21,7 +21,8 @@ import numpy as np
 
 from nios.data.neural_dataset_provider import NeuralDatasetProvider
 from nios.digital_twin import DigitalTwin
-from nios.digital_twin.generator import _band_covariance, log_euclid_dist
+from nios.digital_twin.generator import _band_covariance
+from nios.digital_twin.metrics import log_euclidean_distance as log_euclid_dist
 
 CHANNELS = ["C3", "C4", "Cz", "FC3", "FC4", "CP3", "CP4"]
 SR = 250.0

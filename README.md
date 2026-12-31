@@ -2,7 +2,7 @@
   <img src="logo.png" alt="NIOS logo — Neural Interface Operating System" width="420">
 </p>
 
-# 🧠 NIOS v3.0.3 — Neural Interface Operating System
+# 🧠 NIOS v3.2.1 — Neural Interface Operating System
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667127-blue.svg)](https://doi.org/10.5281/zenodo.25667127)
 
@@ -41,8 +41,8 @@
 | ONNX export with 1.000 parity against the Python pipeline | Neuralink driver (placeholder — there is no public API) |
 | Explainability: 4 attribution methods (perturbation, gradient×input, integrated gradients, SHAP-kernel) pass the agreement test on a known source (Spearman ≥ 0.7) | — |
 | Closed-loop co-adaptation (ErrP): synthetic only - not validated on real ErrP data | Real ErrP datasets (BNCI 013-2015, Inria NER 2015) |
-| Digital twin (P9): offline fidelity on 9 BNCI2014_001 subjects (INVs 03-06); scale bug fixed in v3.2.0; anisotropic dispersion passes 9/9 but INV-03 fails under calibrated dispersion (experimental mode) | Live or cross-subject twin fidelity |
 | Reproducible JSON reports, grouped validation, chance control and permutation tests | Closed-loop use on a live person in real time |
+| Digital twin v1.0/v1.1/v1.2 (synthetic, in-sample): INV-TWIN-03 9/9 in-sample under metric v2; INV-TWIN-08 **not promoted** (1/9 on v1.2); restricted to software tests; forbidden as scientific evidence or augmentation | Cross-session (0train→1test) fidelity of the digital twin (session shift not modeled) |
 
 All results come from public datasets and offline evaluation. Treat the
 hardware and live-use claims as work in progress.

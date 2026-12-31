@@ -1,0 +1,1244 @@
+{
+  "metadata": {
+    "commit": "9d120d2681de79b82f91bc2c0d4bfa6f913d6081",
+    "seed": 42,
+    "script": "scripts/diagnose_twin_p9.py",
+    "script_version": "1.1",
+    "modes": [
+      "v1.0",
+      "v1.2"
+    ]
+  },
+  "rows": [
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.019027,
+      "d_0train_vs_1test": 0.484018
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.016044,
+      "d_0train_vs_1test": 0.41553
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.032527,
+      "d_0train_vs_1test": 0.543893
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.020144,
+      "d_0train_vs_1test": 0.398173
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.035997,
+      "d_0train_vs_1test": 0.52018
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.02009,
+      "d_0train_vs_1test": 0.408283
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.017779,
+      "d_0train_vs_1test": 0.350309
+    },
+    {
+      "subject": 1,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.016008,
+      "d_0train_vs_1test": 0.357537
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.041616,
+      "d_0train_vs_1test": 0.506992
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.02099,
+      "d_0train_vs_1test": 1.65018
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.042308,
+      "d_0train_vs_1test": 0.426899
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.021453,
+      "d_0train_vs_1test": 1.971934
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.042193,
+      "d_0train_vs_1test": 0.469762
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.020131,
+      "d_0train_vs_1test": 1.579945
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.043373,
+      "d_0train_vs_1test": 0.387035
+    },
+    {
+      "subject": 2,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.023139,
+      "d_0train_vs_1test": 1.565085
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.015694,
+      "d_0train_vs_1test": 0.710336
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.015327,
+      "d_0train_vs_1test": 0.726085
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.027298,
+      "d_0train_vs_1test": 0.553206
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.020052,
+      "d_0train_vs_1test": 0.749567
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.019111,
+      "d_0train_vs_1test": 0.53131
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.019508,
+      "d_0train_vs_1test": 0.697865
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.013291,
+      "d_0train_vs_1test": 0.527765
+    },
+    {
+      "subject": 3,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.01478,
+      "d_0train_vs_1test": 0.670698
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.03225,
+      "d_0train_vs_1test": 0.856766
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.015363,
+      "d_0train_vs_1test": 0.27149
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.038329,
+      "d_0train_vs_1test": 0.477051
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.016767,
+      "d_0train_vs_1test": 0.262786
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.036995,
+      "d_0train_vs_1test": 0.438415
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.016053,
+      "d_0train_vs_1test": 0.329319
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.038915,
+      "d_0train_vs_1test": 0.698733
+    },
+    {
+      "subject": 4,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.015842,
+      "d_0train_vs_1test": 0.30804
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.068617,
+      "d_0train_vs_1test": 0.861028
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.033981,
+      "d_0train_vs_1test": 0.700329
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.077193,
+      "d_0train_vs_1test": 0.752092
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.035424,
+      "d_0train_vs_1test": 0.748751
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.070977,
+      "d_0train_vs_1test": 0.743814
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.03457,
+      "d_0train_vs_1test": 0.707909
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.063152,
+      "d_0train_vs_1test": 0.991348
+    },
+    {
+      "subject": 5,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.033617,
+      "d_0train_vs_1test": 0.856015
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.0042,
+      "d_0train_vs_1test": 0.432583
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.006091,
+      "d_0train_vs_1test": 0.419106
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.005202,
+      "d_0train_vs_1test": 0.435404
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.006819,
+      "d_0train_vs_1test": 0.503434
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.004971,
+      "d_0train_vs_1test": 0.527164
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.006649,
+      "d_0train_vs_1test": 0.511206
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.004289,
+      "d_0train_vs_1test": 0.56455
+    },
+    {
+      "subject": 6,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.006035,
+      "d_0train_vs_1test": 0.594373
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.032265,
+      "d_0train_vs_1test": 1.208756
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.012685,
+      "d_0train_vs_1test": 0.742338
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.048296,
+      "d_0train_vs_1test": 1.285583
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.020046,
+      "d_0train_vs_1test": 0.82697
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.042921,
+      "d_0train_vs_1test": 1.130012
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.018797,
+      "d_0train_vs_1test": 0.704259
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.029947,
+      "d_0train_vs_1test": 1.263341
+    },
+    {
+      "subject": 7,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.01248,
+      "d_0train_vs_1test": 0.738798
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.01334,
+      "d_0train_vs_1test": 0.795555
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.011626,
+      "d_0train_vs_1test": 0.502873
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.014108,
+      "d_0train_vs_1test": 0.946087
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.013625,
+      "d_0train_vs_1test": 0.55072
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.014248,
+      "d_0train_vs_1test": 0.742723
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.013431,
+      "d_0train_vs_1test": 0.517712
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.012303,
+      "d_0train_vs_1test": 0.867864
+    },
+    {
+      "subject": 8,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.013293,
+      "d_0train_vs_1test": 0.622126
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.002608,
+      "d_0train_vs_1test": 0.745573
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.004928,
+      "d_0train_vs_1test": 0.571226
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.003112,
+      "d_0train_vs_1test": 1.023257
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.005578,
+      "d_0train_vs_1test": 0.745702
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.003098,
+      "d_0train_vs_1test": 0.71259
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.005369,
+      "d_0train_vs_1test": 0.603612
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.002065,
+      "d_0train_vs_1test": 0.83095
+    },
+    {
+      "subject": 9,
+      "mode": "v1.0",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.004086,
+      "d_0train_vs_1test": 0.557675
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.125893,
+      "d_0train_vs_1test": 0.484018
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.069654,
+      "d_0train_vs_1test": 0.41553
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.157421,
+      "d_0train_vs_1test": 0.543893
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.075464,
+      "d_0train_vs_1test": 0.398173
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.14387,
+      "d_0train_vs_1test": 0.52018
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.093857,
+      "d_0train_vs_1test": 0.408283
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.175993,
+      "d_0train_vs_1test": 0.350309
+    },
+    {
+      "subject": 1,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.068318,
+      "d_0train_vs_1test": 0.357537
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.146694,
+      "d_0train_vs_1test": 0.506992
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.100762,
+      "d_0train_vs_1test": 1.65018
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.099578,
+      "d_0train_vs_1test": 0.426899
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.091237,
+      "d_0train_vs_1test": 1.971934
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.113405,
+      "d_0train_vs_1test": 0.469762
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.135372,
+      "d_0train_vs_1test": 1.579945
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.131759,
+      "d_0train_vs_1test": 0.387035
+    },
+    {
+      "subject": 2,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.110378,
+      "d_0train_vs_1test": 1.565085
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.138437,
+      "d_0train_vs_1test": 0.710336
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.105436,
+      "d_0train_vs_1test": 0.726085
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.118153,
+      "d_0train_vs_1test": 0.553206
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.082034,
+      "d_0train_vs_1test": 0.749567
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.11887,
+      "d_0train_vs_1test": 0.53131
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.147334,
+      "d_0train_vs_1test": 0.697865
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.14686,
+      "d_0train_vs_1test": 0.527765
+    },
+    {
+      "subject": 3,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.125428,
+      "d_0train_vs_1test": 0.670698
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.142004,
+      "d_0train_vs_1test": 0.856766
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.077783,
+      "d_0train_vs_1test": 0.27149
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.117423,
+      "d_0train_vs_1test": 0.477051
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.080145,
+      "d_0train_vs_1test": 0.262786
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.138187,
+      "d_0train_vs_1test": 0.438415
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.076049,
+      "d_0train_vs_1test": 0.329319
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.109997,
+      "d_0train_vs_1test": 0.698733
+    },
+    {
+      "subject": 4,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.101727,
+      "d_0train_vs_1test": 0.30804
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.112383,
+      "d_0train_vs_1test": 0.861028
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.105099,
+      "d_0train_vs_1test": 0.700329
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.110312,
+      "d_0train_vs_1test": 0.752092
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.107277,
+      "d_0train_vs_1test": 0.748751
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.151338,
+      "d_0train_vs_1test": 0.743814
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.130161,
+      "d_0train_vs_1test": 0.707909
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.174626,
+      "d_0train_vs_1test": 0.991348
+    },
+    {
+      "subject": 5,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.119941,
+      "d_0train_vs_1test": 0.856015
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.173914,
+      "d_0train_vs_1test": 0.432583
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.090011,
+      "d_0train_vs_1test": 0.419106
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.147452,
+      "d_0train_vs_1test": 0.435404
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.081938,
+      "d_0train_vs_1test": 0.503434
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.17685,
+      "d_0train_vs_1test": 0.527164
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.102959,
+      "d_0train_vs_1test": 0.511206
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.154396,
+      "d_0train_vs_1test": 0.56455
+    },
+    {
+      "subject": 6,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.126028,
+      "d_0train_vs_1test": 0.594373
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.11429,
+      "d_0train_vs_1test": 1.208756
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.093648,
+      "d_0train_vs_1test": 0.742338
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.104604,
+      "d_0train_vs_1test": 1.285583
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.096555,
+      "d_0train_vs_1test": 0.82697
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.096255,
+      "d_0train_vs_1test": 1.130012
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.112264,
+      "d_0train_vs_1test": 0.704259
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.151475,
+      "d_0train_vs_1test": 1.263341
+    },
+    {
+      "subject": 7,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.101991,
+      "d_0train_vs_1test": 0.738798
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.131774,
+      "d_0train_vs_1test": 0.795555
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.079719,
+      "d_0train_vs_1test": 0.502873
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.121611,
+      "d_0train_vs_1test": 0.946087
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.063019,
+      "d_0train_vs_1test": 0.55072
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.090663,
+      "d_0train_vs_1test": 0.742723
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.099119,
+      "d_0train_vs_1test": 0.517712
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.140153,
+      "d_0train_vs_1test": 0.867864
+    },
+    {
+      "subject": 8,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.085014,
+      "d_0train_vs_1test": 0.622126
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.192326,
+      "d_0train_vs_1test": 0.745573
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "feet",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.08446,
+      "d_0train_vs_1test": 0.571226
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.148299,
+      "d_0train_vs_1test": 1.023257
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "left_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.103674,
+      "d_0train_vs_1test": 0.745702
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.181576,
+      "d_0train_vs_1test": 0.71259
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "right_hand",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.096361,
+      "d_0train_vs_1test": 0.603612
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "8-13",
+      "d_mean_twin_vs_0train": 0.110737,
+      "d_0train_vs_1test": 0.83095
+    },
+    {
+      "subject": 9,
+      "mode": "v1.2",
+      "class": "tongue",
+      "band": "13-30",
+      "d_mean_twin_vs_0train": 0.102533,
+      "d_0train_vs_1test": 0.557675
+    }
+  ],
+  "summary": {
+    "v1.0": {
+      "1": {
+        "max": 0.035997,
+        "mean": 0.022202
+      },
+      "2": {
+        "max": 0.043373,
+        "mean": 0.0319
+      },
+      "3": {
+        "max": 0.027298,
+        "mean": 0.018133
+      },
+      "4": {
+        "max": 0.038915,
+        "mean": 0.026314
+      },
+      "5": {
+        "max": 0.077193,
+        "mean": 0.052191
+      },
+      "6": {
+        "max": 0.006819,
+        "mean": 0.005532
+      },
+      "7": {
+        "max": 0.048296,
+        "mean": 0.02718
+      },
+      "8": {
+        "max": 0.014248,
+        "mean": 0.013247
+      },
+      "9": {
+        "max": 0.005578,
+        "mean": 0.003855
+      }
+    },
+    "v1.2": {
+      "1": {
+        "max": 0.175993,
+        "mean": 0.113809
+      },
+      "2": {
+        "max": 0.146694,
+        "mean": 0.116148
+      },
+      "3": {
+        "max": 0.147334,
+        "mean": 0.122819
+      },
+      "4": {
+        "max": 0.142004,
+        "mean": 0.105414
+      },
+      "5": {
+        "max": 0.174626,
+        "mean": 0.126392
+      },
+      "6": {
+        "max": 0.17685,
+        "mean": 0.131693
+      },
+      "7": {
+        "max": 0.151475,
+        "mean": 0.108885
+      },
+      "8": {
+        "max": 0.140153,
+        "mean": 0.101384
+      },
+      "9": {
+        "max": 0.192326,
+        "mean": 0.127496
+      }
+    }
+  }
+}

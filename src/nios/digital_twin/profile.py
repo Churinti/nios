@@ -20,6 +20,7 @@ class DigitalTwinProfile:
     class_band_covariances: dict[str, Any] = field(default_factory=dict)
     class_band_dispersion: dict[str, Any] = field(default_factory=dict)
     class_band_tangent_dispersion: dict[str, Any] = field(default_factory=dict)
+    class_band_mean_preserving: dict[str, Any] = field(default_factory=dict)
     fit_split: str = ""
     n_trials_fit: int = 0
     seed: int = 42
@@ -50,6 +51,7 @@ class DigitalTwinProfile:
             "class_band_covariances": _conv(self.class_band_covariances),
             "class_band_dispersion": _conv(self.class_band_dispersion),
             "class_band_tangent_dispersion": _conv(self.class_band_tangent_dispersion),
+            "class_band_mean_preserving": _conv(self.class_band_mean_preserving),
             "fit_split": self.fit_split,
             "n_trials_fit": int(self.n_trials_fit),
             "seed": int(self.seed),
@@ -67,6 +69,7 @@ class DigitalTwinProfile:
         prof.class_band_covariances = data.get("class_band_covariances", {}) or {}
         prof.class_band_dispersion = data.get("class_band_dispersion", {}) or {}
         prof.class_band_tangent_dispersion = data.get("class_band_tangent_dispersion", {}) or {}
+        prof.class_band_mean_preserving = data.get("class_band_mean_preserving", {}) or {}
         prof.fit_split = str(data.get("fit_split", ""))
         prof.n_trials_fit = int(data.get("n_trials_fit", 0))
         prof.seed = int(data.get("seed", 42))

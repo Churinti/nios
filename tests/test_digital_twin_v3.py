@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 import numpy as np
 import pytest
 
@@ -12,6 +14,13 @@ from nios.digital_twin import (
     save_twin_profile,
     twin_evaluation_report,
 )
+from nios.digital_twin.generator import (
+    _band_covariance,
+    _make_spd,
+    mean_preserving_factor,
+)
+from nios.digital_twin.metrics import log_euclidean_distance
+from nios.digital_twin.profile import DigitalTwinProfile
 from nios.neurorights import ConsentManager
 
 
@@ -83,3 +92,105 @@ def test_consent_manager_blocks_generation() -> None:
     # no consent granted -> evaluate should deny? Just ensure no crash
     res = cm.evaluate("u1", "generate", {"paradigm": "twin"})
     assert res is not None
+
+
+def test_log_euclid_scale_invariant() -> None:
+    rng = np.random.default_rng(1)
+    a0 = rng.normal(size=(4, 4))
+    a0 = a0 @ a0.T + np.eye(4) * 3.0
+    b0 = rng.normal(size=(4, 4))
+    b0 = b0 @ b0.T + np.eye(4) * 3.0
+    base = log_euclidean_distance(a0, b0)
+    for scale in (1e-6, 1e-3, 1.0, 1e3, 1e6):
+        d = log_euclidean_distance(a0 * scale, b0 * scale)
+        assert np.isfinite(d)
+        assert abs(d - base) < 1e-9 * max(base, 1.0) + 1e-12
+
+
+def test_mean_preserving_factor_spd() -> None:
+    rng = np.random.default_rng(2)
+    m = np.eye(3) + 0.1 * rng.normal(size=(3, 3))
+    m = (m + m.T) / 2 + np.eye(3) * 2
+    d = 3 * (3 + 1) // 2
+    sigma = np.eye(d) * 0.05
+    g = mean_preserving_factor(m, sigma, rng)
+    g = np.asarray(g, dtype=float)
+    assert g.shape == (3, 3)
+    assert np.all(np.isfinite(g))
+    # g @ g^T should be SPD (finite, positive diag)
+    gg = g @ g.T
+    assert np.all(np.diag(gg) > 0)
+
+
+def test_profile_retrocompat_no_mean_preserving() -> None:
+    data = {
+        "schema_version": "1.0",
+        "channels": ["C3", "C4"],
+        "sampling_rate": 250.0,
+    }
+    prof = DigitalTwinProfile.from_dict(data)
+    assert prof.class_band_mean_preserving == {}
+    assert prof.channels == ["C3", "C4"]
+
+
+def test_determinism_three_modes() -> None:
+    epochs = _epochs()
+    labels = ["left", "right"] * 3
+    channels = ["C3", "C4", "Cz", "FC3"]
+    twin = DigitalTwin.fit(epochs, labels, channels, 250.0)
+    t0 = DigitalTwin(profile=copy.deepcopy(twin.profile))
+    t0.profile.class_band_tangent_dispersion = {}
+    t0.profile.class_band_dispersion = {}
+    t0.profile.schema_version = "1.0"
+    t1 = DigitalTwin(profile=copy.deepcopy(twin.profile))
+    t1.profile.class_band_tangent_dispersion = {}
+    t1.profile.schema_version = "1.1"
+    t2 = DigitalTwin(profile=copy.deepcopy(twin.profile))
+    t2.profile.schema_version = "1.2"
+    for t in (t0, t1, t2):
+        a = t.generate(2, "left", seed=7)
+        b = t.generate(2, "left", seed=7)
+        np.testing.assert_array_equal(a, b)
+
+
+def test_band_covariance_empty_mask() -> None:
+    trial = np.arange(16, dtype=float).reshape(4, 4)
+    c = _band_covariance(trial, 250.0, 8.0, 13.0)
+    assert c.shape == (4, 4)
+
+
+def test_make_spd_1d() -> None:
+    m = _make_spd(np.array([1.0, 2.0, 3.0]))
+    assert m.ndim == 2
+
+
+def test_fit_single_trial_per_class() -> None:
+    epochs = np.random.default_rng(0).normal(size=(2, 4, 64))
+    labels = ["left", "right"]
+    channels = ["C3", "C4", "Cz", "FC3"]
+    twin = DigitalTwin.fit(epochs, labels, channels, 250.0)
+    assert twin.profile.n_trials_fit == 2
+
+
+def test_generate_mean_ravel_and_fallback_cov() -> None:
+    epochs = _epochs()
+    labels = ["left", "right"] * 3
+    channels = ["C3", "C4", "Cz", "FC3"]
+    twin = DigitalTwin.fit(epochs, labels, channels, 250.0)
+    # force 2D mean to trigger ravel branch
+    twin.profile.class_means["left"] = [[0.0] * 4]
+    # force empty band covariances to trigger eye fallback
+    twin.profile.class_band_covariances["left"] = []
+    out = twin.generate(2, "left", seed=3)
+    assert out.shape[0] == 2
+
+
+def test_provenance_synthetic() -> None:
+    epochs = _epochs()
+    labels = ["left", "right"] * 3
+    channels = ["C3", "C4", "Cz", "FC3"]
+    twin = DigitalTwin.fit(epochs, labels, channels, 250.0)
+    assert twin.profile.evidence_class == "synthetic"
+    assert twin.profile.contains_raw_signal is False
+    rep = twin_evaluation_report(_epochs(4), _epochs(4), _epochs(4))
+    assert rep["evidence_class"] == "synthetic"

@@ -2,7 +2,7 @@
   <img src="logo.png" alt="Logo do NIOS — Neural Interface Operating System" width="420">
 </p>
 
-# 🧠 NIOS v3.0.3 — Neural Interface Operating System
+# 🧠 NIOS v3.2.1 — Neural Interface Operating System
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667127-blue.svg)](https://doi.org/10.5281/zenodo.25667127)
 
@@ -32,6 +32,7 @@ By Paul Gonçalves
 | Euclidean Alignment, calibração few-shot e validação entre sessões | Driver OpenBCI com placa física (só serial sintética) |
 | Export ONNX com paridade 1,000 contra o pipeline Python | Driver Neuralink (placeholder — não existe API pública) |
 | Relatórios JSON reprodutíveis, validação agrupada, controle de acaso e testes de permutação | Uso em loop fechado com uma pessoa ao vivo em tempo real |
+| Gêmeo digital v1.0/v1.1/v1.2 (sintético, in-sample): INV-TWIN-03 9/9 in-sample sob métrica v2; INV-TWIN-08 **não promovido** (1/9 no v1.2); restrito a testes de software; proibido como evidência científica ou augmentation | Fidelidade cross-session (0train→1test) do gêmeo digital (session shift não modelado) |
 
 Todos os resultados vêm de datasets públicos e avaliação offline. Trate as
 afirmações de hardware e uso ao vivo como trabalho em andamento.

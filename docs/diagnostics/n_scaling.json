@@ -1,0 +1,280 @@
+{
+  "metadata": {
+    "commit": "9d120d2681de79b82f91bc2c0d4bfa6f913d6081",
+    "seed": 42,
+    "script": "scripts/n_scaling_twin.py",
+    "script_version": "1.0",
+    "mode": "v1.2 anisotropic",
+    "ns": [
+      144,
+      1440,
+      14400
+    ],
+    "note": "INV-03@n_large, diagnostic post-hoc, does not replace official INV-03"
+  },
+  "rows": [
+    {
+      "subject": 1,
+      "n": 144,
+      "d_gen_tr": 0.085052,
+      "d_twin": 0.39853,
+      "d_real": 0.38506,
+      "ratio": 1.035,
+      "passes": true
+    },
+    {
+      "subject": 1,
+      "n": 1440,
+      "d_gen_tr": 0.048507,
+      "d_twin": 0.39081,
+      "d_real": 0.38506,
+      "ratio": 1.0149,
+      "passes": true
+    },
+    {
+      "subject": 1,
+      "n": 14400,
+      "d_gen_tr": 0.032816,
+      "d_twin": 0.379676,
+      "d_real": 0.38506,
+      "ratio": 0.986,
+      "passes": true
+    },
+    {
+      "subject": 2,
+      "n": 144,
+      "d_gen_tr": 0.116053,
+      "d_twin": 0.412139,
+      "d_real": 0.392924,
+      "ratio": 1.0489,
+      "passes": true
+    },
+    {
+      "subject": 2,
+      "n": 1440,
+      "d_gen_tr": 0.077336,
+      "d_twin": 0.406459,
+      "d_real": 0.392924,
+      "ratio": 1.0344,
+      "passes": true
+    },
+    {
+      "subject": 2,
+      "n": 14400,
+      "d_gen_tr": 0.066658,
+      "d_twin": 0.39838,
+      "d_real": 0.392924,
+      "ratio": 1.0139,
+      "passes": true
+    },
+    {
+      "subject": 3,
+      "n": 144,
+      "d_gen_tr": 0.138772,
+      "d_twin": 0.592289,
+      "d_real": 0.548304,
+      "ratio": 1.0802,
+      "passes": true
+    },
+    {
+      "subject": 3,
+      "n": 1440,
+      "d_gen_tr": 0.058982,
+      "d_twin": 0.509868,
+      "d_real": 0.548304,
+      "ratio": 0.9299,
+      "passes": true
+    },
+    {
+      "subject": 3,
+      "n": 14400,
+      "d_gen_tr": 0.021673,
+      "d_twin": 0.539486,
+      "d_real": 0.548304,
+      "ratio": 0.9839,
+      "passes": true
+    },
+    {
+      "subject": 4,
+      "n": 144,
+      "d_gen_tr": 0.171749,
+      "d_twin": 0.667698,
+      "d_real": 0.590653,
+      "ratio": 1.1304,
+      "passes": true
+    },
+    {
+      "subject": 4,
+      "n": 1440,
+      "d_gen_tr": 0.060234,
+      "d_twin": 0.577788,
+      "d_real": 0.590653,
+      "ratio": 0.9782,
+      "passes": true
+    },
+    {
+      "subject": 4,
+      "n": 14400,
+      "d_gen_tr": 0.051273,
+      "d_twin": 0.57904,
+      "d_real": 0.590653,
+      "ratio": 0.9803,
+      "passes": true
+    },
+    {
+      "subject": 5,
+      "n": 144,
+      "d_gen_tr": 0.171291,
+      "d_twin": 0.689709,
+      "d_real": 0.77025,
+      "ratio": 0.8954,
+      "passes": true
+    },
+    {
+      "subject": 5,
+      "n": 1440,
+      "d_gen_tr": 0.10799,
+      "d_twin": 0.717413,
+      "d_real": 0.77025,
+      "ratio": 0.9314,
+      "passes": true
+    },
+    {
+      "subject": 5,
+      "n": 14400,
+      "d_gen_tr": 0.098158,
+      "d_twin": 0.72845,
+      "d_real": 0.77025,
+      "ratio": 0.9457,
+      "passes": true
+    },
+    {
+      "subject": 6,
+      "n": 144,
+      "d_gen_tr": 0.110999,
+      "d_twin": 0.44981,
+      "d_real": 0.430793,
+      "ratio": 1.0441,
+      "passes": true
+    },
+    {
+      "subject": 6,
+      "n": 1440,
+      "d_gen_tr": 0.035174,
+      "d_twin": 0.434902,
+      "d_real": 0.430793,
+      "ratio": 1.0095,
+      "passes": true
+    },
+    {
+      "subject": 6,
+      "n": 14400,
+      "d_gen_tr": 0.013355,
+      "d_twin": 0.429746,
+      "d_real": 0.430793,
+      "ratio": 0.9976,
+      "passes": true
+    },
+    {
+      "subject": 7,
+      "n": 144,
+      "d_gen_tr": 0.117836,
+      "d_twin": 1.206833,
+      "d_real": 1.211553,
+      "ratio": 0.9961,
+      "passes": true
+    },
+    {
+      "subject": 7,
+      "n": 1440,
+      "d_gen_tr": 0.06656,
+      "d_twin": 1.173885,
+      "d_real": 1.211553,
+      "ratio": 0.9689,
+      "passes": true
+    },
+    {
+      "subject": 7,
+      "n": 14400,
+      "d_gen_tr": 0.053499,
+      "d_twin": 1.183335,
+      "d_real": 1.211553,
+      "ratio": 0.9767,
+      "passes": true
+    },
+    {
+      "subject": 8,
+      "n": 144,
+      "d_gen_tr": 0.116412,
+      "d_twin": 0.782341,
+      "d_real": 0.806982,
+      "ratio": 0.9695,
+      "passes": true
+    },
+    {
+      "subject": 8,
+      "n": 1440,
+      "d_gen_tr": 0.030466,
+      "d_twin": 0.803871,
+      "d_real": 0.806982,
+      "ratio": 0.9961,
+      "passes": true
+    },
+    {
+      "subject": 8,
+      "n": 14400,
+      "d_gen_tr": 0.024526,
+      "d_twin": 0.803707,
+      "d_real": 0.806982,
+      "ratio": 0.9959,
+      "passes": true
+    },
+    {
+      "subject": 9,
+      "n": 144,
+      "d_gen_tr": 0.096634,
+      "d_twin": 0.63062,
+      "d_real": 0.648976,
+      "ratio": 0.9717,
+      "passes": true
+    },
+    {
+      "subject": 9,
+      "n": 1440,
+      "d_gen_tr": 0.030307,
+      "d_twin": 0.650203,
+      "d_real": 0.648976,
+      "ratio": 1.0019,
+      "passes": true
+    },
+    {
+      "subject": 9,
+      "n": 14400,
+      "d_gen_tr": 0.010671,
+      "d_twin": 0.650502,
+      "d_real": 0.648976,
+      "ratio": 1.0024,
+      "passes": true
+    }
+  ],
+  "summary": {
+    "144": {
+      "median_d_gen_tr": 0.116412,
+      "mean_d_gen_tr": 0.124978,
+      "passes": 9,
+      "median_ratio": 1.035
+    },
+    "1440": {
+      "median_d_gen_tr": 0.058982,
+      "mean_d_gen_tr": 0.057284,
+      "passes": 9,
+      "median_ratio": 0.9961
+    },
+    "14400": {
+      "median_d_gen_tr": 0.032816,
+      "mean_d_gen_tr": 0.041403,
+      "passes": 9,
+      "median_ratio": 0.986
+    }
+  }
+}

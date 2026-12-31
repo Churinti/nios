@@ -1,4 +1,9 @@
-"""Evaluate digital twin fidelity on real BNCI2014_001 (P9)."""
+"""Evaluate digital twin fidelity on real BNCI2014_001 (P9).
+
+The twin is fit (adjusted) on the 0train (session 0) split of each subject;
+real test is the 1test (session 1) split. INV-TWIN-08 compares
+acc(0train -> real 1test) vs acc(0train -> twin generated from 0train).
+"""
 
 from __future__ import annotations
 
@@ -12,6 +17,7 @@ from scipy import stats
 from nios.data.neural_dataset_provider import NeuralDatasetProvider
 from nios.digital_twin import DigitalTwin
 from nios.digital_twin.generator import _band_covariance
+from nios.digital_twin.metrics import log_euclidean_distance as log_euclid
 
 CHANNELS = ["C3", "C4", "Cz", "FC3", "FC4", "CP3", "CP4"]
 SR = 250.0
@@ -57,16 +63,6 @@ def dispersion_band(epochs, lo=8.0, hi=13.0):
     mc = np.mean(covs, axis=0)
     dists = [log_euclid(c, mc) for c in covs]
     return float(np.mean(dists)), float(np.std(dists))
-
-
-def log_euclid(a, b):
-    a = (a + a.T) / 2 + np.eye(a.shape[0]) * 1e-9
-    b = (b + b.T) / 2 + np.eye(b.shape[0]) * 1e-9
-    wa, va = np.linalg.eigh(a)
-    wb, vb = np.linalg.eigh(b)
-    la = (va * np.log(np.clip(wa, 1e-12, None))) @ va.T
-    lb = (vb * np.log(np.clip(wb, 1e-12, None))) @ vb.T
-    return float(np.linalg.norm(la - lb))
 
 
 def lateralization_direction(epochs, labels):
@@ -143,10 +139,16 @@ def eval_version(twin, te_epochs, te_labels, tr_epochs, tr_labels, sid_subjects)
     twin_dir = lateralization_direction(gen_arr, te_labels)
     test_dir = lateralization_direction(te_epochs, te_labels)
     lat_match = bool(twin_dir == test_dir and twin_dir != 0)
-    # classification
+    # classification (twin->real)
     xtw = bandpower_features(gen_arr)
     acc_tr = classify_acc(xtw, list(te_labels), bandpower_features(te_epochs), list(te_labels))
     p_tr = binom_p(acc_tr, len(te_labels))
+    # INV-TWIN-08: real session1 -> twin session2 vs real session2
+    xtr_real = bandpower_features(tr_epochs)
+    xte_real = bandpower_features(te_epochs)
+    acc_real_real = classify_acc(xtr_real, list(tr_labels), xte_real, list(te_labels))
+    acc_real_twin = classify_acc(xtr_real, list(tr_labels), xtw, list(te_labels))
+    inv08_pass = bool(abs(acc_real_real - acc_real_twin) <= 0.10)
     # dispersion
     disp_tw = dispersion_band(gen_arr)
     disp_tr = dispersion_band(tr_epochs)
@@ -161,6 +163,9 @@ def eval_version(twin, te_epochs, te_labels, tr_epochs, tr_labels, sid_subjects)
         "lat_match": lat_match,
         "acc_twin_real": float(acc_tr),
         "p_twin_real": float(p_tr),
+        "acc_real_real": float(acc_real_real),
+        "acc_real_twin": float(acc_real_twin),
+        "passes_inv08": bool(inv08_pass),
         "twin_beats_chance": bool(p_tr < 0.05),
         "dispersion_twin": [round(x, 4) for x in disp_tw],
         "dispersion_train": [round(x, 4) for x in disp_tr],
@@ -236,6 +241,8 @@ def main():
             "lat_match_v12": ev12["lat_match"],
             "acc_twin_real_v12": round(ev12["acc_twin_real"], 4),
             "p_twin_real_v12": round(ev12["p_twin_real"], 6),
+            "acc_real_twin_v12": round(ev12["acc_real_twin"], 4),
+            "passes_inv08_v12": ev12["passes_inv08"],
             "twin_beats_chance_v12": ev12["twin_beats_chance"],
             "dispersion_train": ev12["dispersion_train"],
             "dispersion_twin_v12": ev12["dispersion_twin"],
@@ -247,6 +254,8 @@ def main():
             "own_closer_v11": ev11["own_closer"],
             "lat_match_v11": ev11["lat_match"],
             "acc_twin_real_v11": round(ev11["acc_twin_real"], 4),
+            "acc_real_twin_v11": round(ev11["acc_real_twin"], 4),
+            "passes_inv08_v11": ev11["passes_inv08"],
             "twin_beats_chance_v11": ev11["twin_beats_chance"],
             "dispersion_twin_v11": ev11["dispersion_twin"],
             # v1.0
@@ -255,6 +264,8 @@ def main():
             "own_closer_v10": ev10["own_closer"],
             "lat_match_v10": ev10["lat_match"],
             "acc_twin_real_v10": round(ev10["acc_twin_real"], 4),
+            "acc_real_twin_v10": round(ev10["acc_real_twin"], 4),
+            "passes_inv08_v10": ev10["passes_inv08"],
             "twin_beats_chance_v10": ev10["twin_beats_chance"],
             "dispersion_twin_v10": ev10["dispersion_twin"],
             # real
@@ -284,6 +295,9 @@ def main():
         "inv06_twin_beat_v12": sum(1 for s in out["subjects"] if s["twin_beats_chance_v12"]),
         "inv06_twin_beat_v11": sum(1 for s in out["subjects"] if s["twin_beats_chance_v11"]),
         "inv06_twin_beat_v10": sum(1 for s in out["subjects"] if s["twin_beats_chance_v10"]),
+        "inv08_pass_v12": sum(1 for s in out["subjects"] if s["passes_inv08_v12"]),
+        "inv08_pass_v11": sum(1 for s in out["subjects"] if s["passes_inv08_v11"]),
+        "inv08_pass_v10": sum(1 for s in out["subjects"] if s["passes_inv08_v10"]),
         "lat_train_test_agree": sum(1 for s in out["subjects"] if s["lat_train_test_agree"]),
         "dispersion_ratio_median_v12": round(float(np.median([s["dispersion_ratio_v12"] for s in out["subjects"]])), 4),
     }
