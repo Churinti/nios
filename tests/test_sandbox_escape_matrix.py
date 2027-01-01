@@ -164,7 +164,8 @@ def test_escape_fork_killed() -> None:
 
 def test_escape_vfork_killed() -> None:
     _require_kernel()
-    proc, payload = _run_probe("", "import os\nos.vfork()")
+    code = "import ctypes\nctypes.CDLL('libc.so.6').syscall(58)\n"
+    proc, payload = _run_probe("", code.strip())
     assert proc.returncode != 0
     assert payload is None or payload.get("ok") is not True
 
@@ -179,16 +180,35 @@ def test_escape_clone_without_clone_thread_killed() -> None:
 
 def test_clone3_returns_enosys() -> None:
     _require_kernel()
-    # clone3 (syscall 435) must return ENOSYS (not kill) so glibc falls back.
     code = (
-        "import ctypes, errno, os\n"
+        "import ctypes, json, os, sys\n"
+        f"sys.path.insert(0, {str(SRC)!r})\n"
+        "from nios.marketplace.isolation.linux_enforcer import apply_linux_isolation\n"
+        "apply_linux_isolation(module_dir=os.getcwd(), temp_dir=os.getcwd())\n"
         "libc = ctypes.CDLL('libc.so.6', use_errno=True)\n"
         "ctypes.set_errno(0)\n"
         "ret = libc.syscall(435, 0, 0)\n"
-        "print(__import__('json').dumps({'ok': True, 'ret': ret, 'errno': ctypes.get_errno()}))\n"
+        "print(json.dumps({'ok': True, 'ret': ret, 'errno': ctypes.get_errno()}))\n"
     )
-    _proc, payload = _run_probe("", code.strip())
-    assert payload is not None
+    script = code
+    proc = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", script],
+        capture_output=True,
+        text=True,
+        env=_env(),
+        timeout=60,
+        check=False,
+    )
+    payload = None
+    for line in reversed(proc.stdout.splitlines()):
+        stripped = line.strip()
+        if stripped.startswith("{"):
+            try:
+                payload = json.loads(stripped)
+                break
+            except json.JSONDecodeError:
+                continue
+    assert payload is not None, proc.stderr
     assert payload.get("ok") is True
     assert payload.get("ret") == -1
     assert payload.get("errno") == 38
