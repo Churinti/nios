@@ -228,7 +228,7 @@ def test_install_module_rejects_symlink(tmp_path: Path) -> None:
         pytest.skip("symlinks not supported")
 
     registry = ModuleRegistry(registry_path=str(tmp_path / "registry.json"))
-    from nios.types import CognitiveModule
+    from nios.types import CognitiveDomain, CognitiveModule, ConsentLevel
 
     module = CognitiveModule(
         module_id="mod_symlink",
@@ -236,9 +236,9 @@ def test_install_module_rejects_symlink(tmp_path: Path) -> None:
         version="1.0.0",
         author="test",
         description="test",
-        domain="language",
+        domain=CognitiveDomain.LANGUAGE,
         entry_point="m:handle",
-        min_consent="none",
+        min_consent=ConsentLevel.READ_ONLY,
         requires_sandbox=True,
         checksum=ModuleRegistry.compute_checksum(str(src)),
         dependencies=[],
