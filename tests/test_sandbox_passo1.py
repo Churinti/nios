@@ -118,3 +118,18 @@ def test_linux_enforcer_safe_helpers() -> None:
             assert len(prog) > 10
     if _seccomp_syscall_num() is not None:
         assert isinstance(_seccomp_syscall_num(), int)
+
+
+def test_linux_enforcer_aarch64_branches(monkeypatch: pytest.MonkeyPatch) -> None:
+    from nios.marketplace.isolation import linux_enforcer as le
+
+    class _Uname:
+        machine = "aarch64"
+
+    def _uname() -> _Uname:
+        return _Uname()
+
+    monkeypatch.setattr(le.os, "uname", _uname, raising=False)
+    assert le._arch() == le._AUDIT_ARCH_AARCH64
+    assert le._seccomp_syscall_num() == le._SECCOMP_SYSCALL_AARCH64
+    assert le._build_seccomp_filter() == []
