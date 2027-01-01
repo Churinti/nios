@@ -12,6 +12,32 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.3.0] — 2027-01-01
+
+### Adicionado
+
+- Isolamento de kernel Linux (P7, Passo 2): seccomp-bpf + Landlock no
+  `linux_enforcer.py`; denylist de syscalls perigosas, bloqueio de socket/
+  connect (EACCES), `clone3` retorna ENOSYS, `clone` permitido apenas com
+  `CLONE_THREAD`.
+- Fail-closed no handshake do worker: enforcement falho aborta sem importar
+  o módulo.
+- Evidence JSON auditável (`details`, `skipped`, `skipped_tests`) gerada a
+  partir do JUnit XML no workflow `sandbox-isolation.yml`.
+- Testes de matriz de escape endurecidos (canário, `PermissionError`,
+  `errno == EACCES`, `MemoryError`, thread, fork/vfork/clone/clone3).
+
+### Corrigido
+
+- `RLIMIT_NPROC` padrão elevado para 1024 para evitar falha de criação de
+  thread sob carga de CI.
+
+### Documentação
+
+- `docs/THREAT_MODEL.md`: seção 8 (isolamento de kernel Linux), correções
+  de justificativa para io_uring e ptrace.
+- Claim de isolamento restrito a Linux x86_64.
+
 ## [3.2.2] — 2026-12-31
 
 ### Corrigido

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "NIOS - Neural Interface Operating System"
-version: 3.2.2
+version: 3.3.0
 date-released: "2026-12-31"
 license: MIT
 doi: 10.5281/zenodo.25667126
@@ -32,7 +32,7 @@ abstract: >-
 preferred-citation:
   type: software
   title: "NIOS - Neural Interface Operating System"
-  version: 3.2.2
+  version: 3.3.0
   authors:
     - family-names: "Gonçalves"
       given-names: "Paul"
