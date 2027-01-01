@@ -77,7 +77,7 @@ def _linux_no_new_privs() -> bool:  # pragma: no cover
     try:
         libc = ctypes.CDLL("libc.so.6", use_errno=True)
         # prctl(PR_GET_NO_NEW_PRIVS, 0,0,0,0) -> 0/1
-        ret = libc.prctl(38, 0, 0, 0, 0)  # PR_GET_NO_NEW_PRIVS
+        ret = libc.prctl(39, 0, 0, 0, 0)  # PR_GET_NO_NEW_PRIVS
         # Supported if ret is 0 or 1 (not -1).
         return ret in (0, 1)
     except (OSError, AttributeError):
