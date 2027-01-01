@@ -129,7 +129,12 @@ class EAMultiAligner:
                 raise CalibrationRequiredError("no calibration windows")
             reference = accumulated / float(count)
             eigenvalues, eigenvectors = np.linalg.eigh(reference)
-            clipped = np.maximum(eigenvalues, self._floor)
+            largest = float(eigenvalues[-1]) if eigenvalues.size else 0.0
+            if not np.isfinite(largest) or largest <= 0.0:
+                msg = "EAMultiAligner requires a positive-definite reference; got a null matrix"
+                raise InvalidConfigurationError(msg)
+            floor = largest * self._floor
+            clipped = np.maximum(eigenvalues, floor)
             whitener = eigenvectors @ np.diag(clipped**-0.5) @ eigenvectors.T
             whiteners[sid] = np.ascontiguousarray(whitener, dtype=np.float64)
         self._whiteners = whiteners

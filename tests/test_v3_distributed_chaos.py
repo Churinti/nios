@@ -77,7 +77,7 @@ SRC = ROOT / "src"
 REPORTS_DIR = ROOT / "reports"
 SESSION_NONCE = 0x9E3779B97F4A7C15
 N_P4 = 35
-TOTAL_TESTS = 1609  # updated (v3.2.2: +12 tests: inv_sqrtm scale + digital twin)
+TOTAL_TESTS = 1626  # updated (v3.2.3 + P7 passo1/2: +9 tests)
 KEY_SEED = bytes(range(32))
 
 

@@ -43,6 +43,7 @@
 | Closed-loop co-adaptation (ErrP): synthetic only - not validated on real ErrP data | Real ErrP datasets (BNCI 013-2015, Inria NER 2015) |
 | Reproducible JSON reports, grouped validation, chance control and permutation tests | Closed-loop use on a live person in real time |
 | Digital twin v1.0/v1.1/v1.2 (synthetic, in-sample): INV-TWIN-03 9/9 in-sample under metric v2; INV-TWIN-08 **not promoted** (1/9 on v1.2); restricted to software tests; forbidden as scientific evidence or augmentation | Cross-session (0train→1test) fidelity of the digital twin (session shift not modeled) |
+| CBraMod (TUEG, frozen + linear probe): experimental, behind flag (`NIOS_CBRA_MOD_ENABLED`); P1 Fase 1 closed in pilot | κ 0,309 vs MDM+EA 0,368 on BNCI (N=9, pilot). No demonstrated gain. Pre-training beats random weights (+0,20, exploratory). PhysionetMI not opened. Backend stays behind flag; no registry, CLI or NeuralAPI integration. |
 
 All results come from public datasets and offline evaluation. Treat the
 hardware and live-use claims as work in progress.
@@ -1135,8 +1136,16 @@ per mode. Reports: `reports/kcurve_fewshot_bnci.json` and
 - The key to the jump from 0.5000 (chance) to 0.7041 was applying **Euclidean
   Alignment per subject** at load and prediction time in the pipeline
   (`_load_subjects` whitens each subject by its own mean covariance), placing all
-  subjects in a common tangent space. The variant with global whitener stayed at
-  0.5000.
+  subjects in a common tangent space.
+- The "global whitener" inside `RiemannEAPipeline` is a second whitening step
+  applied on top of the per-subject EA, fitted on the training subjects' epochs
+  only. Whitener isolation holds by construction (fit receives only train_X,
+  test subject excluded); a shuffled-labels test gives kappa ~0.03 and checks
+  label leakage only, not whitener leakage. The global whitener adds ~0.003
+  accuracy on top of per-subject EA alone (0.6840 vs 0.6813). A single global
+  whitener WITHOUT per-subject EA stays at chance (0.5000, A_noEA_riea), so
+  the gain comes from the per-subject step, not from the global one. The jump
+  from grouped EA (0.5899) to per-subject EA (0.6813) is the decisive factor.
 - The 2.01 pp ONNX/scikit-learn divergence comes from ~21/288 boundary epochs
   (confidence ~0.50) whose class is sensitive to numerical error in the Chebyshev
   approximation (300 terms) of the matrix logarithm on the Riemannian manifold.
