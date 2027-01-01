@@ -10,8 +10,11 @@ evidence JSON with kernel + Landlock ABI.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import os
 import platform
+import subprocess
 import sys
 from pathlib import Path
 
@@ -33,9 +36,22 @@ def main() -> int:
     args = parser.parse_args()
 
     caps = probe_capabilities()
+    try:
+        commit_sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=_ROOT, text=True
+        ).strip()
+    except Exception:
+        commit_sha = os.environ.get("GITHUB_SHA")
     evidence = {
+        "schema_version": "1.0",
+        "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "commit_sha": commit_sha,
+        "runner_image": os.environ.get("RUNNER_IMAGE", "ubuntu-24.04"),
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "platform": platform.platform(),
         "machine": platform.machine(),
+        "arch_name": platform.machine(),
+        "arch_audit_const": _arch(),
         "python": sys.version.split()[0],
         "kernel": platform.release(),
         "arch": _arch(),

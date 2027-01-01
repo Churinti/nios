@@ -58,6 +58,8 @@ class SandboxResult:
     error: str = ""
     returncode: int = 0
     duration_seconds: float = 0.0
+    isolation: str = "process"
+    handshake_ok: bool = False
 
 
 def packet_to_dict(packet: CognitivePacket) -> dict[str, Any]:
@@ -151,7 +153,9 @@ class SandboxedExecutor:
     ) -> SandboxResult:
         """Run ``entry_point`` (``module:function``) for a module in a child process."""
         if not entry_point or ":" not in entry_point:
-            return SandboxResult(ok=False, error="No valid entry point defined")
+            return SandboxResult(
+                ok=False, error="No valid entry point defined", isolation="process", handshake_ok=True
+            )
 
         module_name, func_name = entry_point.split(":", 1)
         module_dir = self._modules_path / module_id
@@ -167,7 +171,12 @@ class SandboxedExecutor:
 
             verify_module_tree(module_dir)
         except Exception as exc:  # pragma: no cover
-            return SandboxResult(ok=False, error=f"Module tree verification failed: {exc}")
+            return SandboxResult(
+                ok=False,
+                error=f"Module tree verification failed: {exc}",
+                isolation="process",
+                handshake_ok=True,
+            )
 
         request = {
             "module_file": str(module_file),
@@ -192,14 +201,21 @@ class SandboxedExecutor:
             workdir = str(module_dir)  # pragma: no cover
 
         started = time.perf_counter()
+        isolation_label = "process"
+        handshake_ok = False
         try:
             completed = self._run_child(request, cwd=workdir)
+            isolation_label, handshake_ok = self._parse_handshake(
+                getattr(completed, "stderr", "") or ""
+            )
         except subprocess.TimeoutExpired:
             elapsed = time.perf_counter() - started
             return SandboxResult(
                 ok=False,
                 error=f"Sandbox timeout after {self._timeout_seconds:g}s",
                 duration_seconds=elapsed,
+                isolation=isolation_label,
+                handshake_ok=True,
             )
         finally:
             if self._isolated_cwd:
@@ -212,10 +228,11 @@ class SandboxedExecutor:
             detail = (completed.stderr or "").strip().splitlines()  # pragma: no cover
             message = detail[-1] if detail else "child process failed"  # pragma: no cover
             return SandboxResult(  # pragma: no cover
-                ok=False,
-                error=f"Sandbox process exited with {completed.returncode}: {message}",
+                ok=False, error=f"Sandbox process exited with {completed.returncode}: {message}",
                 returncode=completed.returncode,
                 duration_seconds=elapsed,
+                isolation=isolation_label,
+                handshake_ok=handshake_ok,
             )
 
         try:
@@ -231,6 +248,8 @@ class SandboxedExecutor:
                 error="Sandbox returned malformed output",
                 returncode=completed.returncode,
                 duration_seconds=elapsed,
+                isolation=isolation_label,
+                handshake_ok=handshake_ok,
             )
 
         return SandboxResult(
@@ -240,7 +259,28 @@ class SandboxedExecutor:
             error=str(payload.get("error", "")),
             returncode=completed.returncode,
             duration_seconds=elapsed,
+            isolation=isolation_label,
+            handshake_ok=handshake_ok,
         )
+
+    @staticmethod
+    def _parse_handshake(stderr: str) -> tuple[str, bool]:
+        """Extract the kernel-enforcement handshake from the child's stderr."""
+        label = "process"
+        found = False
+        for line in (stderr or "").splitlines():
+            stripped = line.strip()
+            if not stripped.startswith("NIOS_HANDSHAKE "):
+                continue
+            try:
+                data = json.loads(stripped[len("NIOS_HANDSHAKE ") :])
+            except (json.JSONDecodeError, ValueError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            label = str(data.get("enforcement", "process"))
+            found = True
+        return label, found
 
     def _run_child(  # noqa: PLR0915
         self, request: dict[str, Any], cwd: str

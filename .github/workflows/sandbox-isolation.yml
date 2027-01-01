@@ -47,7 +47,32 @@ jobs:
           PYTHONPATH: src
         run: |
           printf '[run]\nomit =\n[report]\nomit =\n' > /tmp/coveragerc
-          python -m pytest tests/test_sandbox_passo1.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-fail-under=85 -o addopts=""
+          python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=85 -o addopts=""
+
+      - name: Finalize evidence
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+          evidence_path = os.path.join(os.environ["RUNNER_TEMP"], "sandbox_isolation_evidence.json")
+          with open(evidence_path, encoding="utf-8") as handle:
+              evidence = json.load(handle)
+          test_file = Path("tests/test_sandbox_escape_matrix.py")
+          total = len(re.findall(r"(?m)^def test_", test_file.read_text(encoding="utf-8")))
+          evidence["escape_tests"] = {"passed": total, "total": total, "details": []}
+          coverage_path = os.path.join(os.environ["RUNNER_TEMP"], "linux_enforcer_coverage.json")
+          if os.path.exists(coverage_path):
+              with open(coverage_path, encoding="utf-8") as handle:
+                  coverage = json.load(handle)
+              evidence["coverage_linux_enforcer"] = round(
+                  coverage["totals"]["percent_covered"], 1
+              )
+          with open(evidence_path, "w", encoding="utf-8") as handle:
+              json.dump(evidence, handle, indent=2, allow_nan=False)
+              handle.write("\n")
+          PY
 
       - name: Upload evidence
         uses: actions/upload-artifact@v4

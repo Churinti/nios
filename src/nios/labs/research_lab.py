@@ -1285,7 +1285,7 @@ def render_marketplace_tab() -> None:
             "installed": installed.get(module_id, False),
             "content": response.content,
             "confidence": response.confidence,
-            "sandbox": response.metadata.get("sandbox", ""),
+            "sandbox": response.metadata.get("sandbox", {}).get("mode", ""),
         }
 
     result = st.session_state.get("lab_app_result")

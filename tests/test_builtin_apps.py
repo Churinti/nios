@@ -66,7 +66,7 @@ def test_official_apps_install_and_run_in_sandbox(tmp_path: Path) -> None:
         assert response.confidence > 0
         payload = json.loads(response.content)
         assert payload["user_id"] == "u1"
-        assert response.metadata["sandbox"] == "subprocess"
+        assert response.metadata["sandbox"]["mode"] == "subprocess"
 
 
 def test_mind_speller_navigation_and_artifact_block() -> None:

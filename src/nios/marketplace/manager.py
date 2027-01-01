@@ -15,6 +15,7 @@ from nios.marketplace.sandbox import (
     SandboxedExecutor,
     SandboxResult,
 )
+from nios.security.audit_chain import TamperEvidentAuditLog
 from nios.types import (
     CognitiveDomain,
     CognitivePacket,
@@ -69,11 +70,13 @@ class MarketplaceManager:
         modules_path: str = "data/marketplace/modules",
         sandbox_handler: Any = None,
         sandbox_timeout_seconds: float = 5.0,
+        audit_log: Any = None,
     ) -> None:
         self._registry = registry
         self._modules_path = Path(modules_path)
         self._modules_path.mkdir(parents=True, exist_ok=True)
         self._sandbox_handler = sandbox_handler
+        self._audit_log = audit_log if audit_log is not None else TamperEvidentAuditLog()
         self._sandbox = SandboxedExecutor(
             modules_path=str(self._modules_path),
             timeout_seconds=sandbox_timeout_seconds,
@@ -248,6 +251,19 @@ class MarketplaceManager:
             user_id=user_id,
             entry_point=module.entry_point,
         )
+        if not getattr(result, "handshake_ok", True):
+            try:
+                self._audit_log.record(
+                    "sandbox_violation",
+                    {
+                        "module_id": module_id,
+                        "reason": "missing_enforcement_handshake",
+                        "isolation": getattr(result, "isolation", "process"),
+                    },
+                    actor="system",
+                )
+            except Exception:  # noqa: S110  # pragma: no cover
+                pass  # pragma: no cover
         return self._sandbox_response(packet, module_id, result)
 
     def _sandbox_response(
@@ -266,7 +282,10 @@ class MarketplaceManager:
             content=result.content,
             confidence=result.confidence,
         )
-        response.metadata["sandbox"] = "subprocess"
+        response.metadata["sandbox"] = {
+            "mode": "subprocess",
+            "isolation": getattr(result, "isolation", "process"),
+        }
         response.metadata["duration_seconds"] = round(result.duration_seconds, 6)
         return response
 

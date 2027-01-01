@@ -326,7 +326,7 @@ def run(request: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "content": str(result), "confidence": 0.5}
 
 
-def main() -> None:
+def main() -> None:  # noqa: PLR0915
     protocol_out = sys.stdout
     sys.stdout = sys.stderr  # module prints must not corrupt the protocol
     try:
@@ -335,6 +335,9 @@ def main() -> None:
             raise ValueError("non-finite JSON constant")
         request = json.loads(raw, parse_constant=_reject_constant) if raw.strip() else {}
         restricted = bool(request.get("restricted", True))
+        enforcement = "process"
+        abi = 0
+        isolation_layers: dict[str, bool] = {}
         if restricted:
             # Cache the default temp dir *before* applying rlimits, so the
             # writability probe is not subject to RLIMIT_AS/RLIMIT_NOFILE.
@@ -343,6 +346,7 @@ def main() -> None:
             _tempfile.gettempdir()
             isolation = request.get("isolation", "auto")
             linux_isolated = False
+            abi = 0
             if (
                 isolation in ("auto", "linux")
                 and sys.platform == "linux"
@@ -350,6 +354,7 @@ def main() -> None:
             ):
                 try:
                     from nios.marketplace.isolation.linux_enforcer import (  # noqa: PLC0415
+                        _landlock_abi_probe,
                         apply_linux_isolation,
                     )
 
@@ -359,15 +364,38 @@ def main() -> None:
                         if _module_file
                         else os.getcwd()
                     )
-                    apply_linux_isolation(
+                    isolation_layers = apply_linux_isolation(
                         module_dir=_module_dir, temp_dir=os.getcwd()
                     )
-                    linux_isolated = True
+                    linux_isolated = bool(isolation_layers) and all(
+                        isolation_layers.values()
+                    )
+                    abi = _landlock_abi_probe()
                 except Exception:  # pragma: no cover
                     linux_isolated = False  # pragma: no cover
-            if not linux_isolated:
-                _apply_limits(request.get("limits", {}) or {})
+                    isolation_layers = {}  # pragma: no cover
+            if linux_isolated:
+                enforcement = "kernel"
+            else:
+                enforcement = "process"
+                if not linux_isolated:
+                    _apply_limits(request.get("limits", {}) or {})
             _install_restrictions(request)
+        try:
+            sys.stderr.write(
+                "NIOS_HANDSHAKE "
+                + json.dumps(
+                    {
+                        "enforcement": enforcement,
+                        "landlock_abi": int(abi),
+                        "layers": isolation_layers,
+                    }
+                )
+                + "\n"
+            )
+            sys.stderr.flush()
+        except (OSError, ValueError):  # pragma: no cover
+            pass  # pragma: no cover
         try:
             payload = run(request)
         except BaseException as exc:  # report every child failure back to the parent
