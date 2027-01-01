@@ -79,6 +79,10 @@ class _DenyFinder:
     """Import hook that blocks dangerous top-level modules."""
 
     def find_spec(self, fullname: str, path: Any = None, target: Any = None) -> None:
+        # Only enforce while restrictions are active; stay inert otherwise so
+        # the hook does not leak into later imports in the same process.
+        if not _restrictions_active:
+            return None
         top = fullname.split(".", 1)[0]
         if top in _DENIED_MODULES:
             raise ImportError(  # pragma: no cover
@@ -326,7 +330,7 @@ def run(request: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "content": str(result), "confidence": 0.5}
 
 
-def main() -> None:  # noqa: PLR0915
+def main() -> None:  # noqa: PLR0915, PLR0912
     protocol_out = sys.stdout
     sys.stdout = sys.stderr  # module prints must not corrupt the protocol
     try:
@@ -374,6 +378,27 @@ def main() -> None:  # noqa: PLR0915
                 except Exception:  # pragma: no cover
                     linux_isolated = False  # pragma: no cover
                     isolation_layers = {}  # pragma: no cover
+            enforcement_failed = False
+            if (
+                isolation in ("auto", "linux")
+                and sys.platform == "linux"
+                and not os.environ.get("NIOS_DISABLE_KERNEL_ISOLATION")
+                and not linux_isolated
+            ):
+                enforcement_failed = True
+            if enforcement_failed:
+                # Fail closed: do not import or run the module.
+                protocol_out.write(
+                    json.dumps(
+                        {
+                            "ok": False,
+                            "error": "sandbox enforcement failed: kernel isolation unavailable",
+                        },
+                        allow_nan=False,
+                    )
+                )
+                protocol_out.flush()
+                return
             if linux_isolated:
                 enforcement = "kernel"
             else:

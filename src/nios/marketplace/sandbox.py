@@ -266,8 +266,9 @@ class SandboxedExecutor:
     @staticmethod
     def _parse_handshake(stderr: str) -> tuple[str, bool]:
         """Extract the kernel-enforcement handshake from the child's stderr."""
-        label = "process"
-        found = False
+        # Accept only the FIRST handshake line. The worker emits it before
+        # importing the module, so a module that prints a forged NIOS_HANDSHAKE
+        # later in stderr cannot override the real label.
         for line in (stderr or "").splitlines():
             stripped = line.strip()
             if not stripped.startswith("NIOS_HANDSHAKE "):
@@ -278,9 +279,8 @@ class SandboxedExecutor:
                 continue
             if not isinstance(data, dict):
                 continue
-            label = str(data.get("enforcement", "process"))
-            found = True
-        return label, found
+            return str(data.get("enforcement", "process")), True
+        return "process", False
 
     def _run_child(  # noqa: PLR0915
         self, request: dict[str, Any], cwd: str

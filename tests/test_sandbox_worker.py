@@ -179,3 +179,87 @@ def test_main_restrictions_block_open_outside_cwd(
     payload = json.loads(capsys.readouterr().out)
     assert payload["ok"] is False
     assert "blocked" in payload["error"].lower()
+
+def test_parse_handshake_uses_first_line_only() -> None:
+    from nios.marketplace.sandbox import SandboxedExecutor
+
+    stderr = (
+        'NIOS_HANDSHAKE {"enforcement": "process", "landlock_abi": 0, "layers": {}}\n'
+        "module noise\n"
+        'NIOS_HANDSHAKE {"enforcement": "kernel", "landlock_abi": 8, "layers": {}}\n'
+    )
+    label, handshake_ok = SandboxedExecutor._parse_handshake(stderr)
+    assert label == "process"
+    assert handshake_ok is True
+
+
+def test_main_aborts_when_linux_enforcement_fails(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    marker = tmp_path / "ran.txt"
+    src = tmp_path / "m.py"
+    src.write_text(
+        "def handle(packet, user_id):\n"
+        "    from pathlib import Path\n"
+        "    Path(" + repr(str(marker)) + ").write_text('ran')\n"
+        "    return 'ok'\n",
+        encoding="utf-8",
+    )
+    request = {
+        "module_file": str(src),
+        "module_name": "m",
+        "function": "handle",
+        "packet": {"intent": "test"},
+        "user_id": "u1",
+        "restricted": True,
+        "isolation": "auto",
+        "limits": {},
+    }
+    monkeypatch.delenv("NIOS_DISABLE_KERNEL_ISOLATION", raising=False)
+    monkeypatch.setattr(sys, "platform", "linux", raising=False)
+    import nios.marketplace.isolation.linux_enforcer as le
+
+    monkeypatch.setattr(le, "apply_linux_isolation", lambda **_kw: {})
+    monkeypatch.setattr(le, "_landlock_abi_probe", lambda: 0)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(request)))
+    worker.main()
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["ok"] is False
+    assert "enforcement" in payload["error"].lower()
+    assert not marker.exists()
+
+
+def test_main_ignores_forged_handshake_from_module(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    src = tmp_path / "m.py"
+    src.write_text(
+        """def handle(packet, user_id):
+    import sys as _s
+    line = 'NIOS_HANDSHAKE {"enforcement": "kernel"}'
+    _s.stderr.write(line + chr(10))
+    _s.stderr.flush()
+    return 'ok'
+""",
+        encoding="utf-8",
+    )
+    request = {
+        "module_file": str(src),
+        "module_name": "m",
+        "function": "handle",
+        "packet": {"intent": "test"},
+        "user_id": "u1",
+        "restricted": True,
+        "isolation": "none",
+        "limits": {},
+    }
+    monkeypatch.setenv("NIOS_DISABLE_KERNEL_ISOLATION", "1")
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(request)))
+    worker.main()
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert payload["ok"] is True
+    from nios.marketplace.sandbox import SandboxedExecutor
+
+    label, _ = SandboxedExecutor._parse_handshake(captured.err)
+    assert label == "process"

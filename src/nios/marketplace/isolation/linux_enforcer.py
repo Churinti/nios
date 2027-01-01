@@ -11,6 +11,9 @@ Applies, in order:
 
 All entry points are no-ops (return False) outside Linux or when the required
 syscalls are unavailable, so the module imports cleanly on any platform.
+
+Note: seccomp does not limit the *number* of threads. Containment of a thread
+bomb relies on RLIMIT_AS (memory) and the sandbox timeout, not on this filter.
 """
 
 from __future__ import annotations
@@ -38,6 +41,7 @@ _SECCOMP_RET_ERRNO = 0x00050000
 _SECCOMP_RET_ALLOW = 0x7FFF0000
 
 _EACCES = 13
+_ENOSYS = 38
 
 _SYS_LANDLOCK_CREATE_RULESET = 444
 _SYS_LANDLOCK_ADD_RULE = 445
@@ -104,7 +108,6 @@ _DENIED_SYSCALLS_X86_64: frozenset[int] = frozenset(
         425,  # io_uring_setup
         426,  # io_uring_enter
         427,  # io_uring_register
-        435,  # clone3
     }
 )
 
@@ -115,6 +118,7 @@ _SYS_VFORK_X86_64 = 58
 _SYS_SOCKET_X86_64 = 41
 _SYS_SOCKETPAIR_X86_64 = 53
 _SYS_CONNECT_X86_64 = 42
+_SYS_CLONE3_X86_64 = 435
 
 _CLONE_THREAD = 0x00010000
 
@@ -395,6 +399,11 @@ def _build_seccomp_filter() -> list[tuple[int, int, int, int]]:
             continue
         prog.append((_BPF_JMP | _BPF_JEQ | _BPF_K, 0, 1, sc))
         prog.append((_BPF_RET | _BPF_K, 0, 0, _SECCOMP_RET_KILL_PROCESS))
+
+    # 4b. clone3: return ENOSYS so glibc falls back to clone (filtered below).
+    #     Killing the process here would terminate any thread creation on glibc 2.34+.
+    prog.append((_BPF_JMP | _BPF_JEQ | _BPF_K, 0, 1, _SYS_CLONE3_X86_64))
+    prog.append((_BPF_RET | _BPF_K, 0, 0, _SECCOMP_RET_ERRNO | _ENOSYS))
 
     # 5. clone: allow only if CLONE_THREAD set.
     prog.append((_BPF_JMP | _BPF_JEQ | _BPF_K, 0, 3, _SYS_CLONE_X86_64))

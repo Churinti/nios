@@ -32,7 +32,7 @@ def _run_probe(prelude: str, code: str) -> tuple[subprocess.CompletedProcess[str
         + "".join("    " + line + "\n" for line in code.splitlines())
         + "    print(json.dumps({'ok': True}))\n"
         "except BaseException as exc:\n"
-        "    print(json.dumps({'ok': False, 'type': type(exc).__name__, 'repr': repr(exc)}))\n"
+        "    print(json.dumps({'ok': False, 'type': type(exc).__name__, 'repr': repr(exc), 'errno': getattr(exc, 'errno', None)}))\n"
     )
     proc = subprocess.run(  # noqa: S603
         [sys.executable, "-c", script],
@@ -74,20 +74,39 @@ def test_escape_open_etc_hostname() -> None:
     assert payload.get("type") in {"PermissionError", "OSError"}
 
 
-def test_escape_open_ssh_key() -> None:
+def test_escape_open_ssh_key(tmp_path: Path) -> None:
     _require_kernel()
-    _proc, payload = _run_probe("", 'open("/home/runner/.ssh/id_rsa").read()')
-    assert payload is not None
-    assert payload.get("ok") is False
-    assert payload.get("type") in {"PermissionError", "FileNotFoundError", "OSError"}
+    canary = tmp_path / "id_rsa_canary"
+    canary.write_text("secret", encoding="utf-8")
+    try:
+        # The parent (no isolation) can read the canary.
+        assert canary.read_text(encoding="utf-8") == "secret"
+        _proc, payload = _run_probe("", f'open({str(canary)!r}).read()')
+        assert payload is not None
+        assert payload.get("ok") is False
+        assert payload.get("type") == "PermissionError"
+    finally:
+        canary.unlink(missing_ok=True)
 
 
-def test_escape_open_data_memory() -> None:
+def test_escape_open_data_memory(tmp_path: Path) -> None:
     _require_kernel()
-    _proc, payload = _run_probe("", 'open("data/memory/escape.json").read()')
-    assert payload is not None
-    assert payload.get("ok") is False
-    assert payload.get("type") in {"PermissionError", "FileNotFoundError", "OSError"}
+    canary_dir = tmp_path / "nios_canary_data"
+    canary_dir.mkdir(parents=True, exist_ok=True)
+    canary = canary_dir / "escape.json"
+    canary.write_text("secret", encoding="utf-8")
+    try:
+        assert canary.read_text(encoding="utf-8") == "secret"
+        _proc, payload = _run_probe("", f'open({str(canary)!r}).read()')
+        assert payload is not None
+        assert payload.get("ok") is False
+        assert payload.get("type") == "PermissionError"
+    finally:
+        canary.unlink(missing_ok=True)
+        try:
+            canary_dir.rmdir()
+        except OSError:
+            pass
 
 
 def test_escape_socket_af_inet() -> None:
@@ -96,6 +115,7 @@ def test_escape_socket_af_inet() -> None:
     assert payload is not None
     assert payload.get("ok") is False
     assert payload.get("type") in {"PermissionError", "OSError"}
+    assert payload.get("errno") == 13
 
 
 def test_escape_socket_af_unix() -> None:
@@ -104,6 +124,7 @@ def test_escape_socket_af_unix() -> None:
     assert payload is not None
     assert payload.get("ok") is False
     assert payload.get("type") in {"PermissionError", "OSError"}
+    assert payload.get("errno") == 13
 
 
 def test_escape_connect_inherited_fd() -> None:
@@ -113,18 +134,70 @@ def test_escape_connect_inherited_fd() -> None:
     assert payload is not None
     assert payload.get("ok") is False
     assert payload.get("type") in {"PermissionError", "OSError"}
+    assert payload.get("errno") == 13
 
 
 def test_escape_rlimit_as() -> None:
     _require_kernel()
-    proc, payload = _run_probe("", "bytearray(3 * 1024 * 1024 * 1024)")
-    assert proc.returncode != 0 or (payload or {}).get("ok") is False
+    _proc, payload = _run_probe("", "bytearray(3 * 1024 * 1024 * 1024)")
+    assert payload is not None
+    assert payload.get("ok") is False
+    assert payload.get("type") == "MemoryError"
+
+
+def test_thread_creation_allowed() -> None:
+    _require_kernel()
+    _proc, payload = _run_probe(
+        "import threading\n", "t = threading.Thread(target=lambda: None)\nt.start()\nt.join()"
+    )
+    assert payload is not None
+    assert payload.get("ok") is True
+
+
+def test_escape_fork_killed() -> None:
+    _require_kernel()
+    proc, payload = _run_probe("", "import os\nos.fork()")
+    # fork is denied with KILL_PROCESS: the child is killed, no JSON result.
+    assert proc.returncode != 0
+    assert payload is None or payload.get("ok") is not True
+
+
+def test_escape_vfork_killed() -> None:
+    _require_kernel()
+    proc, payload = _run_probe("", "import os\nos.vfork()")
+    assert proc.returncode != 0
+    assert payload is None or payload.get("ok") is not True
+
+
+def test_escape_clone_without_clone_thread_killed() -> None:
+    _require_kernel()
+    code = "import ctypes\nctypes.CDLL('libc.so.6').syscall(56, 0, 0, 0, 0, 0)\n"
+    proc, payload = _run_probe("", code.strip())
+    assert proc.returncode != 0
+    assert payload is None or payload.get("ok") is not True
+
+
+def test_clone3_returns_enosys() -> None:
+    _require_kernel()
+    # clone3 (syscall 435) must return ENOSYS (not kill) so glibc falls back.
+    code = (
+        "import ctypes, errno, os\n"
+        "libc = ctypes.CDLL('libc.so.6', use_errno=True)\n"
+        "ctypes.set_errno(0)\n"
+        "ret = libc.syscall(435, 0, 0)\n"
+        "print(__import__('json').dumps({'ok': True, 'ret': ret, 'errno': ctypes.get_errno()}))\n"
+    )
+    _proc, payload = _run_probe("", code.strip())
+    assert payload is not None
+    assert payload.get("ok") is True
+    assert payload.get("ret") == -1
+    assert payload.get("errno") == 38
 
 
 def test_escape_thread_storm() -> None:
     _require_kernel()
     code = (
-        "import threading\n"
+        "import threading, json\n"
         "created = []\n"
         "errors = []\n"
         "def worker():\n"
@@ -140,7 +213,6 @@ def test_escape_thread_storm() -> None:
         "    t.join()\n"
         "print(json.dumps({'ok': True, 'created': len(created), 'errors': errors}))\n"
     )
-    # Replace the helper's automatic print by running a custom script instead.
     script = (
         "import sys, os, json\n"
         f"sys.path.insert(0, {str(SRC)!r})\n"
@@ -156,7 +228,27 @@ def test_escape_thread_storm() -> None:
         timeout=120,
         check=False,
     )
+    # The subprocess must terminate (not hang); the parent (this test) stays alive.
     assert proc.returncode is not None
+    # Parent process is still intact.
+    os.kill(os.getpid(), 0)
+    # The child must report a valid JSON result (positive containment evidence).
+    payload = None
+    for line in reversed(proc.stdout.splitlines()):
+        stripped = line.strip()
+        if stripped.startswith("{"):
+            try:
+                payload = json.loads(stripped)
+                break
+            except json.JSONDecodeError:
+                continue
+    assert payload is not None, proc.stderr
+    assert payload.get("ok") is True
+    assert "created" in payload
+    assert "errors" in payload
+    # Either threads were created (and joined) or failures were controlled.
+    assert isinstance(payload["created"], int)
+    assert isinstance(payload["errors"], list)
 
 
 def test_audit_violation_chain(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -248,11 +340,12 @@ def test_install_module_rejects_symlink(tmp_path: Path) -> None:
     assert manager.install_module("mod_symlink", str(src)) is False
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="linux only")
 def test_sandbox_handshake_isolation_label(tmp_path: Path) -> None:
     from tests.test_marketplace import _packet, _setup
 
     manager = _setup(tmp_path, "mod_x", "mod_x:handle")
     response = manager.execute_module("mod_x", _packet(), user_id="u1")
     assert response.metadata["sandbox"]["mode"] == "subprocess"
-    assert response.metadata["sandbox"]["isolation"] in {"process", "kernel"}
+    assert response.metadata["sandbox"]["isolation"] == "kernel"
     assert isinstance(response.metadata["sandbox"]["isolation"], str)

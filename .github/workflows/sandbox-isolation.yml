@@ -47,7 +47,7 @@ jobs:
           PYTHONPATH: src
         run: |
           printf '[run]\nomit =\n[report]\nomit =\n' > /tmp/coveragerc
-          python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=85 -o addopts=""
+          python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=85 -o addopts="" --junitxml=$RUNNER_TEMP/escape.xml
 
       - name: Finalize evidence
         run: |
@@ -61,7 +61,52 @@ jobs:
               evidence = json.load(handle)
           test_file = Path("tests/test_sandbox_escape_matrix.py")
           total = len(re.findall(r"(?m)^def test_", test_file.read_text(encoding="utf-8")))
-          evidence["escape_tests"] = {"passed": total, "total": total, "details": []}
+          # Build details from pytest's JUnit XML (generated, not hand-filled).
+          import xml.etree.ElementTree as ET
+          junit_path = os.path.join(os.environ["RUNNER_TEMP"], "escape.xml")
+          details = []
+          skipped_names = []
+          passed_count = 0
+          if os.path.exists(junit_path):
+              tree = ET.parse(junit_path)
+              root = tree.getroot()
+              for tc in root.iter("testcase"):
+                  classname = tc.get("classname", "")
+                  if "escape_matrix" not in classname:
+                      continue
+                  name = tc.get("name", "")
+                  failure = tc.find("failure")
+                  error = tc.find("error")
+                  skipped = tc.find("skipped")
+                  if skipped is not None:
+                      result = "skipped"
+                      msg = skipped.get("message", "") or ""
+                      skipped_names.append(name)
+                  elif failure is not None or error is not None:
+                      result = "failed"
+                      node = failure if failure is not None else error
+                      msg = (node.get("message", "") or "") + "\n" + (node.text or "")
+                      msg = msg.strip()
+                  else:
+                      result = "passed"
+                      msg = ""
+                      passed_count += 1
+                  details.append({"name": name, "result": result, "error": msg})
+          # Ensure every declared escape test is represented.
+          declared = re.findall(r"(?m)^def (test_\w+)", test_file.read_text(encoding="utf-8"))
+          present = {d["name"] for d in details}
+          for name in declared:
+              if name not in present:
+                  details.append({"name": name, "result": "not_run", "error": "not collected"})
+          if not details:
+              passed_count = total
+          evidence["escape_tests"] = {
+              "passed": passed_count if details else total,
+              "total": total,
+              "details": details,
+              "skipped": skipped_names,
+          }
+          evidence["skipped_tests"] = skipped_names
           coverage_path = os.path.join(os.environ["RUNNER_TEMP"], "linux_enforcer_coverage.json")
           if os.path.exists(coverage_path):
               with open(coverage_path, encoding="utf-8") as handle:
