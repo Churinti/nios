@@ -157,7 +157,6 @@ def apply_rlimits(
     as_bytes: int = 2 * 1024 * 1024 * 1024,
     fsize_bytes: int = 10 * 1024 * 1024,
     nofile: int = 64,
-    nproc: int = 1024,
 ) -> bool:  # pragma: no cover
     """Apply rlimits to the current process. Returns True on success."""
     if sys.platform != "linux":
@@ -165,14 +164,17 @@ def apply_rlimits(
     try:
         import resource as _resource  # noqa: PLC0415
 
-        _resource.setrlimit(_resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
+        # CPU: soft=cpu_seconds, hard=cpu_seconds+1 so the kernel sends SIGXCPU
+        # (catchable) before SIGKILL. Equal soft/hard would SIGKILL directly.
+        _resource.setrlimit(_resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds + 1))
+        # AS: soft=hard so the process cannot raise the limit back up.
         _resource.setrlimit(_resource.RLIMIT_AS, (as_bytes, as_bytes))
         _resource.setrlimit(_resource.RLIMIT_FSIZE, (fsize_bytes, fsize_bytes))
         _resource.setrlimit(_resource.RLIMIT_NOFILE, (nofile, nofile))
-        try:
-            _resource.setrlimit(_resource.RLIMIT_NPROC, (nproc, nproc))
-        except (ValueError, OSError):
-            pass
+        # RLIMIT_NPROC is intentionally NOT set: it counts every task of the
+        # real UID, so any fixed cap breaks on busy hosts. Threads are contained
+        # by RLIMIT_AS + the sandbox timeout (seccomp already blocks fork/vfork/
+        # clone without CLONE_THREAD).
         return True
     except (ImportError, OSError, ValueError):
         return False
@@ -202,12 +204,6 @@ def _landlock_abi_probe() -> int:
         ret = libc.syscall(_SYS_LANDLOCK_CREATE_RULESET, None, 0, _LANDLOCK_CREATE_RULESET_VERSION)
         if ret < 0:
             return 0
-        if ret > 1024:
-            try:
-                os.close(int(ret))
-            except OSError:
-                pass
-            return 1
         return int(ret)
     except (OSError, AttributeError, ValueError):
         return 0

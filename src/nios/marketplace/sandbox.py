@@ -33,6 +33,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -114,7 +115,7 @@ class SandboxedExecutor:
         cpu_seconds: float = 30.0,
         memory_mb: int = 4096,
         max_fds: int = 256,
-        max_procs: int = 1024,
+        max_procs: int | None = None,
         restricted: bool = True,
         isolated_cwd: bool = True,
         max_output_bytes: int = 1 * 1024 * 1024,
@@ -125,6 +126,13 @@ class SandboxedExecutor:
         self._cpu_seconds = cpu_seconds
         self._memory_mb = memory_mb
         self._max_fds = max_fds
+        if max_procs is not None:
+            warnings.warn(
+                "max_procs is deprecated and ignored; thread contention is "
+                "contained by RLIMIT_AS plus the sandbox timeout.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
         self._max_procs = max_procs
         self._restricted = restricted
         self._isolated_cwd = isolated_cwd
@@ -190,7 +198,6 @@ class SandboxedExecutor:
                 "cpu_seconds": self._cpu_seconds,
                 "memory_mb": self._memory_mb,
                 "max_fds": self._max_fds,
-                "max_procs": self._max_procs,
             },
         }
 

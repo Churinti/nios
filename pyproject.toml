@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nios"
-version = "3.3.0"
+version = "3.3.1"
 description = "Neural Interface Operating System - Brain-Computer Interface OS"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -254,7 +254,7 @@ filterwarnings = [
 "nios.marketplace.builtin_apps.intent_commander" = ["manifest.json", "checksum.txt"]
 
 [tool.coverage.run]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/marketplace/isolation/linux_enforcer.py", "src/nios/foundation/cbramod_backend.py"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py"]
 
 [tool.coverage.report]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/marketplace/isolation/linux_enforcer.py", "src/nios/foundation/cbramod_backend.py"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py"]

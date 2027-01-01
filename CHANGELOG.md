@@ -12,6 +12,30 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.3.1] — 2027-01-01
+
+### Corrigido
+
+- `RLIMIT_NPROC` removido do enforcer e do worker: contava todas as tarefas
+  do UID real e quebrava em hosts ocupados. Contenção de threads fica com
+  `RLIMIT_AS` + timeout (seccomp já bloqueia fork/vfork/clone sem
+  `CLONE_THREAD`).
+- `RLIMIT_CPU` com hard = soft + 1, para o kernel enviar `SIGXCPU` antes de
+  `SIGKILL`.
+- `_landlock_abi_probe`: removido ramo `ret > 1024` que tentava fechar um fd
+  alheio.
+
+### Adicionado
+
+- Teste `test_landlock_abi_probe` (probe coberto em qualquer SO).
+- Teste de forma dos rlimits lidos de dentro do worker.
+- Claim de isolamento de kernel no README (Linux x86_64).
+
+### Documentação
+
+- `docs/THREAT_MODEL.md`: remoção do NPROC, nota sobre modo `process`
+  (macOS) e bomba de processos, threads com `threading.stack_size`.
+
 ## [3.3.0] — 2027-01-01
 
 ### Adicionado

@@ -2,7 +2,7 @@
 
 Run on a real Linux host (ubuntu-24.04 recommended). Writes the report to
 stdout and, when --output is given, to that file. The evidence file is the
-single source of truth for the "kernel isolation" claim: v3.3.0 must not
+single source of truth for the "kernel isolation" claim: v3.3.1 must not
 announce kernel isolation until this script runs on CI and produces a real
 evidence JSON with kernel + Landlock ABI.
 """

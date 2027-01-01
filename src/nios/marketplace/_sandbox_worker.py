@@ -123,7 +123,8 @@ def _apply_limits(limits: dict[str, Any]) -> None:  # pragma: no cover
     cpu = limits.get("cpu_seconds")  # pragma: no cover
     if cpu:  # pragma: no cover
         try:  # pragma: no cover
-            resource.setrlimit(resource.RLIMIT_CPU, (int(cpu), int(cpu)))  # pragma: no cover
+            # soft=cpu, hard=cpu+1 so the kernel sends SIGXCPU before SIGKILL.
+            resource.setrlimit(resource.RLIMIT_CPU, (int(cpu), int(cpu) + 1))  # pragma: no cover
         except (ValueError, OSError):  # pragma: no cover
             pass  # pragma: no cover
     mem_mb = limits.get("memory_mb")  # pragma: no cover
@@ -139,12 +140,6 @@ def _apply_limits(limits: dict[str, Any]) -> None:  # pragma: no cover
             resource.setrlimit(  # pragma: no cover
                 resource.RLIMIT_NOFILE, (int(nofile), int(nofile))
             )
-        except (ValueError, OSError):  # pragma: no cover
-            pass  # pragma: no cover
-    nproc = limits.get("max_procs")  # pragma: no cover
-    if nproc:  # pragma: no cover
-        try:  # pragma: no cover
-            resource.setrlimit(resource.RLIMIT_NPROC, (int(nproc), int(nproc)))  # pragma: no cover
         except (ValueError, OSError):  # pragma: no cover
             pass  # pragma: no cover
 

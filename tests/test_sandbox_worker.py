@@ -118,6 +118,61 @@ def test_main_reports_child_failure(
     assert "ValueError" in payload["error"]
 
 
+LIMITS_MODULE_SOURCE = '''
+import resource
+
+
+def probe(packet, user_id):
+    return {
+        "cpu": list(resource.getrlimit(resource.RLIMIT_CPU)),
+        "as": list(resource.getrlimit(resource.RLIMIT_AS)),
+        "nproc": list(resource.getrlimit(resource.RLIMIT_NPROC)),
+    }
+'''
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="linux only")
+def test_worker_rlimits_shape(tmp_path: Path) -> None:
+    import subprocess
+
+    path = tmp_path / "limits_module.py"
+    path.write_text(LIMITS_MODULE_SOURCE, encoding="utf-8")
+    req = {
+        "module_file": str(path),
+        "module_name": "limits_module",
+        "function": "probe",
+        "packet": {"intent": "test"},
+        "user_id": "u1",
+        "restricted": True,
+        "isolation": "auto",
+        "limits": {"cpu_seconds": 30, "memory_mb": 256, "max_fds": 64},
+    }
+    env = os.environ.copy()
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    env["PYTHONPATH"] = src
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        [sys.executable, "-m", "nios.marketplace._sandbox_worker"],
+        input=json.dumps(req),
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=60,
+        check=False,
+        cwd=str(tmp_path),
+    )
+    payload = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert payload["ok"] is True
+    cpu_soft, cpu_hard = payload["cpu"]
+    as_soft, as_hard = payload["as"]
+    nproc_soft, nproc_hard = payload["nproc"]
+    assert as_soft == as_hard
+    assert cpu_hard == cpu_soft + 1
+    import resource as _r
+    parent_nproc = _r.getrlimit(_r.RLIMIT_NPROC)
+    assert (nproc_soft, nproc_hard) == parent_nproc
+
+
 def test_main_handles_empty_stdin(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

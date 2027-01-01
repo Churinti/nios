@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -18,6 +19,28 @@ from nios.marketplace.isolation.windows_enforcer import (
     apply_windows_job_object,
 )
 from nios.marketplace.isolation.posture import require_strict
+from nios.marketplace.isolation import linux_enforcer as le
+
+
+def _fake(value):
+    def syscall(*_):
+        if isinstance(value, Exception):
+            raise value
+        return value
+    return SimpleNamespace(syscall=syscall)
+
+
+@pytest.mark.parametrize("platform, libc, expected", [
+    ("linux", _fake(8), 8),
+    ("linux", _fake(-1), 0),
+    ("linux", _fake(OSError()), 0),
+    ("linux", None, 0),
+    ("win32", _fake(8), 0),
+])
+def test_landlock_abi_probe(monkeypatch, platform, libc, expected):
+    monkeypatch.setattr(le, "sys", SimpleNamespace(platform=platform))
+    monkeypatch.setattr(le, "_libc", lambda: libc)
+    assert le._landlock_abi_probe() == expected
 
 
 def test_probe_capabilities_returns_platform() -> None:

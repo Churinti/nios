@@ -105,7 +105,9 @@ CI. Em produção com código não confiável, o container é a fronteira final.
 ## 8. Isolamento de kernel Linux (P7, Passo 2)
 
 No Linux x86_64, o sandbox aplica, em ordem: rlimits (CPU, AS, FSIZE,
-NOFILE, NPROC), `PR_SET_NO_NEW_PRIVS`, filtro seccomp-bpf e regras Landlock.
+NOFILE), `PR_SET_NO_NEW_PRIVS`, filtro seccomp-bpf e regras Landlock.
+`RLIMIT_NPROC` não é aplicado: ele conta todas as tarefas do UID real, e o
+seccomp já bloqueia fork/vfork/clone sem `CLONE_THREAD`.
 Fora do Linux (ou sem as syscalls necessárias) todas as chamadas são no-op e
 o isolamento permanece apenas em nível de processo.
 
@@ -129,10 +131,15 @@ o isolamento permanece apenas em nível de processo.
   diretório temporário; rede TCP (bind/connect) negada quando ABI >= 4.
 - **Threads:** o seccomp não limita a quantidade de threads. A contenção de
   uma bomba de threads depende de `RLIMIT_AS` (memória) e do timeout do
-  sandbox.
+  sandbox. O módulo pode reduzir pilhas com `threading.stack_size`, então na
+  prática o freio é o timeout.
+- **Modo `process` (macOS e outros Unix sem seccomp):** sem filtro de
+  syscalls, contra bomba de processos resta apenas o limite de processos do
+  usuário do sistema operacional.
 - **Handshake:** o worker emite `NIOS_HANDSHAKE` em stderr com
   `enforcement`, `landlock_abi` e `layers`, e faz `flush` antes de importar
   o módulo. No Linux, se o enforcement falhar, o worker aborta sem importar
   o módulo (fail-closed).
 - **Escopo do claim:** Linux x86_64 apenas. Outras arquiteturas/plataformas
-  não recebem o claim de isolamento de kernel.
+  não recebem o claim de isolamento de kernel. Em Linux aarch64 os módulos
+  não executam, porque a tabela de syscalls não foi validada.

@@ -39,21 +39,24 @@ class SandboxCapabilities:
 def _linux_landlock_abi() -> int:  # pragma: no cover
     """Probe Landlock ABI version via the landlock_create_ruleset syscall.
 
-    Returns 0 when unavailable. Does not require root.
+    Delegates to ``linux_enforcer._landlock_abi_probe`` so there is a single
+    implementation. Returns 0 when unavailable. Does not require root.
     """
-    if sys.platform != "linux":
-        return 0
     try:
-        # landlock_create_ruleset(NULL, 0, LANDLOCK_CREATE_RULESET_VERSION) -> ABI
-        # syscall number 444 on x86_64; use ctypes libc syscall.
-        libc = ctypes.CDLL("libc.so.6", use_errno=True)
-        # LANDLOCK_CREATE_RULESET_VERSION = 1 << 0
-        ret = libc.syscall(444, 0, 0, 1)
-        if ret < 0:
+        from nios.marketplace.isolation.linux_enforcer import _landlock_abi_probe  # noqa: PLC0415
+
+        return _landlock_abi_probe()
+    except (ImportError, AttributeError):
+        if sys.platform != "linux":
             return 0
-        return int(ret)
-    except (OSError, AttributeError):
-        return 0
+        try:
+            libc = ctypes.CDLL("libc.so.6", use_errno=True)
+            ret = libc.syscall(444, 0, 0, 1)
+            if ret < 0:
+                return 0
+            return int(ret)
+        except (OSError, AttributeError):
+            return 0
 
 
 def _linux_seccomp_available() -> bool:  # pragma: no cover

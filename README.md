@@ -2,7 +2,7 @@
   <img src="logo.png" alt="NIOS logo — Neural Interface Operating System" width="420">
 </p>
 
-# 🧠 NIOS v3.3.0 — Neural Interface Operating System
+# 🧠 NIOS v3.3.1 — Neural Interface Operating System
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667126-blue.svg)](https://doi.org/10.5281/zenodo.25667126)
 
@@ -47,6 +47,24 @@
 
 All results come from public datasets and offline evaluation. Treat the
 hardware and live-use claims as work in progress.
+
+---
+
+## 🔒 Kernel isolation (Linux x86_64)
+
+> **Isolamento de kernel (Linux x86_64).** Em Linux x86_64 com seccomp-bpf e Landlock disponíveis, o worker do marketplace aplica, antes de importar o módulo de terceiros:
+> - `no_new_privs`;
+> - filtro seccomp que bloqueia criação de processos, `execve`, `io_uring`, `ptrace`, `process_vm_*` e sockets de qualquer família, e rejeita a ABI x32;
+> - Landlock com leitura restrita a caminhos de sistema, ao diretório do módulo e ao scratch, e escrita só no scratch (TCP negado com ABI ≥ 4);
+> - rlimits e ambiente limpo.
+>
+> Se o enforcement falhar, o módulo não executa. O processo pai carimba o rótulo efetivo (`kernel`, `process+job` ou `process`) em cada execução e o registra na trilha de auditoria.
+>
+> **Evidência:** artefato `sandbox-isolation-evidence` (JSON) anexado à release `v3.3.1` no GitHub, gerado pelo workflow `sandbox-isolation.yml` no commit testado: Landlock ABI, resultados por teste (nome/resultado/erro), `skipped_tests` e cobertura de `linux_enforcer.py`. Ambiente de referência: `ubuntu-24.04`, kernel 7.0.0-1020-azure, Landlock ABI 8 (12/12 testes de escape, apps oficiais inalterados, teste por camada com chamadas diretas à libc).
+>
+> **Não cobre:** quantidade de threads (contida só por `RLIMIT_AS` e timeout; o módulo pode reduzir pilhas com `threading.stack_size`, então na prática o freio é o timeout), canais laterais de tempo e CPU, vulnerabilidades do kernel e leitura de bibliotecas do sistema.
+>
+> **Outras plataformas:** Windows usa Job Object (`process+job`), sem restrição de arquivos ou rede. macOS fica em `process`. Em Linux aarch64 os módulos não executam, porque a tabela de syscalls não foi validada.
 
 ---
 
