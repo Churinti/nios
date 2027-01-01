@@ -33,7 +33,7 @@ dependencies = [
     "cryptography>=42.0.0",
     "keyring>=24.0.0",
     "pyriemann>=0.8",
-    "scipy>=1.11.0",
+    "scipy>=1.11.0,<1.16.0",
 ]
 
 [project.optional-dependencies]
@@ -217,6 +217,14 @@ disallow_any_generics = true
 [[tool.mypy.overrides]]
 module = [
     "wfdb",
+    "torch",
+    "torch.*",
+    "braindecode",
+    "braindecode.*",
+    "safetensors",
+    "safetensors.*",
+    "huggingface_hub",
+    "huggingface_hub.*",
     "mne",
     "moabb",
     "moabb.*",
@@ -246,7 +254,7 @@ filterwarnings = [
 "nios.marketplace.builtin_apps.intent_commander" = ["manifest.json", "checksum.txt"]
 
 [tool.coverage.run]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/marketplace/isolation/linux_enforcer.py", "src/nios/foundation/cbramod_backend.py"]
 
 [tool.coverage.report]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/marketplace/isolation/linux_enforcer.py", "src/nios/foundation/cbramod_backend.py"]

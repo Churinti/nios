@@ -586,7 +586,8 @@ def test_p2_t29_ea_multi_whitening() -> None:
             covs.append(centered @ centered.T / (values.shape[1] - 1))
         reference = sum(covs) / len(covs)
         eigenvalues, eigenvectors = np.linalg.eigh(reference)
-        clipped = np.maximum(eigenvalues, 1e-2)
+        largest = float(eigenvalues[-1]) if eigenvalues.size else 0.0
+        clipped = np.maximum(eigenvalues, largest * 1e-2)
         return eigenvectors @ np.diag(clipped ** -0.5) @ eigenvectors.T
 
     r1 = whitener("s1")
@@ -599,6 +600,22 @@ def test_p2_t29_ea_multi_whitening() -> None:
     block[2:4, 2:4] = r2 @ base[2:4, 2:4] @ r2.T
     assert np.allclose(aligned.covariance, block, atol=1e-8)
     assert np.allclose(aligner.whiteners["s1"], r1, atol=1e-8)
+    within = aligned.covariance[0:2, 0:2]
+    assert np.allclose(np.diag(within), 1.0, atol=0.5)
+
+
+def test_p2_t29b_ea_multi_scale_invariant() -> None:
+    """Scale invariance: scaling the input by 1e-6 keeps the aligned covariance ~I."""
+    hs = _hs()
+    rng = np.random.default_rng(11)
+    windows = []
+    for _ in range(4):
+        windows.append(
+            _frame(hs, {"s1": rng.normal(size=(2, 64)) * 1e-6, "s2": rng.normal(size=(2, 64)) * 1e-6})
+        )
+    aligner = hs.EAMultiAligner(eigenvalue_floor=1e-2)
+    aligner.fit(windows)
+    aligned = aligner.transform(windows[0])
     within = aligned.covariance[0:2, 0:2]
     assert np.allclose(np.diag(within), 1.0, atol=0.5)
 

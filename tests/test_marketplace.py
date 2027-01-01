@@ -111,7 +111,7 @@ def test_module_runs_in_a_different_process(tmp_path: Path) -> None:
     response = manager.execute_module("mod_x", _packet(), user_id="u1")
     assert response.content.isdigit()
     assert int(response.content) != os.getpid()
-    assert response.metadata["sandbox"] == "subprocess"
+    assert response.metadata["sandbox"]["mode"] == "subprocess"
 
 
 def test_sandboxed_module_receives_packet_and_user(tmp_path: Path) -> None:

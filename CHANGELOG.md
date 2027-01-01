@@ -22,6 +22,9 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
   matrizes mal condicionadas e de posto incompleto (referência média).
 - Testes de escala (tests/test_inv_sqrtm_scale.py): casos mal condicionados e
   de posto incompleto adicionados.
+- Regeneração do benchmark MDM (PhysionetMI, 9 sujeitos, 7 canais, EA euclidiana,
+  100 permutações) confirmou impacto nulo do piso relativo: média, IC95%, p-valor e
+  checksum idênticos ao piso absoluto anterior (diferença apenas em duration_seconds).
 
 ### Documentação
 
