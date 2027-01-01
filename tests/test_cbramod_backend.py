@@ -7,7 +7,11 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import torch
+
+try:
+    import torch
+except ImportError:  # pragma: no cover - environment dependent
+    pytest.skip("torch not installed", allow_module_level=True)
 
 from nios.foundation.cbramod_backend import (
     CBraModBackend,

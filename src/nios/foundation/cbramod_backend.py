@@ -52,7 +52,7 @@ def _require_deps() -> None:
     except Exception:  # pragma: no cover - environment dependent
         missing.append("huggingface_hub")
     try:
-        import braindecode  # type: ignore[import-untyped]  # noqa: F401, PLC0415
+        import braindecode  # noqa: F401, PLC0415
     except Exception:  # pragma: no cover - environment dependent
         missing.append("braindecode")
     if missing:
@@ -133,7 +133,7 @@ class CBraModBackend:
             msg = "CBraMod backend is disabled"
             raise RuntimeError(msg)
         _require_deps()
-        from braindecode.models import CBraMod  # type: ignore[import-untyped]  # noqa: PLC0415
+        from braindecode.models import CBraMod  # noqa: PLC0415
 
         if self.random_weights:
             model = CBraMod(
