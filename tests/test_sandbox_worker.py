@@ -119,15 +119,17 @@ def test_main_reports_child_failure(
 
 
 LIMITS_MODULE_SOURCE = '''
+import json
 import resource
 
 
 def probe(packet, user_id):
-    return {
+    data = {
         "cpu": list(resource.getrlimit(resource.RLIMIT_CPU)),
         "as": list(resource.getrlimit(resource.RLIMIT_AS)),
         "nproc": list(resource.getrlimit(resource.RLIMIT_NPROC)),
     }
+    return {"content": json.dumps(data), "confidence": 0.5}
 '''
 
 
@@ -163,9 +165,7 @@ def test_worker_rlimits_shape(tmp_path: Path) -> None:
     )
     payload = json.loads(proc.stdout.strip().splitlines()[-1])
     assert payload["ok"] is True
-    import ast
-
-    data = ast.literal_eval(payload["content"])
+    data = json.loads(payload["content"])
     cpu_soft, cpu_hard = data["cpu"]
     as_soft, as_hard = data["as"]
     nproc_soft, nproc_hard = data["nproc"]
