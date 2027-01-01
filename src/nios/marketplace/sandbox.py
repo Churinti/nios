@@ -114,7 +114,7 @@ class SandboxedExecutor:
         cpu_seconds: float = 30.0,
         memory_mb: int = 4096,
         max_fds: int = 256,
-        max_procs: int = 64,
+        max_procs: int = 1024,
         restricted: bool = True,
         isolated_cwd: bool = True,
         max_output_bytes: int = 1 * 1024 * 1024,

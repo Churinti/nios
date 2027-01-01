@@ -157,7 +157,7 @@ def apply_rlimits(
     as_bytes: int = 2 * 1024 * 1024 * 1024,
     fsize_bytes: int = 10 * 1024 * 1024,
     nofile: int = 64,
-    nproc: int = 64,
+    nproc: int = 1024,
 ) -> bool:  # pragma: no cover
     """Apply rlimits to the current process. Returns True on success."""
     if sys.platform != "linux":
