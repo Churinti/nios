@@ -29,9 +29,9 @@ class WindowsJobObject:
         self._handle: int = self._kernel32.CreateJobObjectW(None, None)
         if not self._handle:
             raise RuntimeError("CreateJobObjectW failed")
-        self._memory_bytes = memory_bytes
-        self._cpu_rate_percent = cpu_rate_percent
-        self._active_process_limit = active_process_limit
+        self._memory_bytes: int = memory_bytes
+        self._cpu_rate_percent: int = cpu_rate_percent
+        self._active_process_limit: int = active_process_limit
         self._configure()
 
     def _configure(self) -> None:
