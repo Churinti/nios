@@ -11,9 +11,11 @@ import pytest
 try:
     import torch
 except ImportError:  # pragma: no cover - environment dependent
-    pytest.skip("torch not installed", allow_module_level=True)
+    torch = None
 
-from nios.foundation.cbramod_backend import (
+pytestmark = pytest.mark.skipif(torch is None, reason="torch not installed")
+
+from nios.foundation.cbramod_backend import (  # noqa: E402
     CBraModBackend,
     TARGET_SAMPLES,
     verify_checkpoint,
