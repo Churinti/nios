@@ -69,7 +69,7 @@ CANONICAL_REPORTS = (
 PHASE1_NODEIDS = ("tests/test_v3_transport.py::", "tests/test_v3_hyperscanning.py::")
 N_P3 = 35
 N_P4 = 35
-BASELINE_TOTAL = 1556  # updated (v3.2.3 + P7 passo1/2: +9 tests)
+BASELINE_TOTAL = 1557  # updated (v3.2.3 + P7 passo1/2: +10 tests)
 SESSION_NONCE = 0x9E3779B97F4A7C15
 UINT64_MAX = (1 << 64) - 1
 

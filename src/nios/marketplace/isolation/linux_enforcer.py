@@ -182,7 +182,7 @@ def apply_no_new_privs() -> bool:  # pragma: no cover
         return False
     try:
         ret = libc.prctl(_PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)
-        return ret == 0
+        return int(ret) == 0
     except (OSError, AttributeError):
         return False
 
@@ -460,7 +460,7 @@ def apply_seccomp() -> bool:  # pragma: no cover
             ret = libc.prctl(22, _SECCOMP_SET_MODE_FILTER, ctypes.byref(fprog))
         except Exception:
             ret = -1
-    return ret == 0
+    return int(ret) == 0
 
 
 def apply_linux_isolation(

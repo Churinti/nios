@@ -25,8 +25,8 @@ class WindowsJobObject:
     ) -> None:
         if sys.platform != "win32":
             raise RuntimeError("WindowsJobObject is only available on Windows")
-        self._kernel32 = ctypes.windll.kernel32
-        self._handle = self._kernel32.CreateJobObjectW(None, None)
+        self._kernel32: Any = ctypes.windll.kernel32
+        self._handle: int = self._kernel32.CreateJobObjectW(None, None)
         if not self._handle:
             raise RuntimeError("CreateJobObjectW failed")
         self._memory_bytes = memory_bytes

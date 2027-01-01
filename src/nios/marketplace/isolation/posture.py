@@ -66,7 +66,7 @@ def _linux_seccomp_available() -> bool:  # pragma: no cover
         # prctl(PR_GET_SECCOMP, 0) -> 0/1/2
         ret = libc.prctl(21, 0, 0, 0, 0)  # PR_GET_SECCOMP
         # ret >= 0 means the call is supported (0 = disabled, 1/2 = active).
-        return ret >= 0
+        return int(ret) >= 0
     except (OSError, AttributeError):
         return False
 
