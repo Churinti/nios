@@ -343,7 +343,11 @@ def main() -> None:
             _tempfile.gettempdir()
             isolation = request.get("isolation", "auto")
             linux_isolated = False
-            if isolation in ("auto", "linux") and sys.platform == "linux":
+            if (
+                isolation in ("auto", "linux")
+                and sys.platform == "linux"
+                and not os.environ.get("NIOS_DISABLE_KERNEL_ISOLATION")
+            ):
                 try:
                     from nios.marketplace.isolation.linux_enforcer import (  # noqa: PLC0415
                         apply_linux_isolation,

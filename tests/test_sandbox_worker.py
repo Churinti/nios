@@ -52,6 +52,7 @@ def _request(module_file: str, function: str) -> dict[str, Any]:
         "function": function,
         "packet": {"intent": "test"},
         "user_id": "u1",
+        "isolation": "none",
     }
 
 
@@ -120,6 +121,7 @@ def test_main_reports_child_failure(
 def test_main_handles_empty_stdin(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    monkeypatch.setenv("NIOS_DISABLE_KERNEL_ISOLATION", "1")
     monkeypatch.setattr(sys, "stdin", io.StringIO(""))
     worker.main()
     payload = json.loads(capsys.readouterr().out)
@@ -169,6 +171,7 @@ def test_main_restrictions_block_open_outside_cwd(
         "packet": {"intent": "test"},
         "user_id": "u1",
         "restricted": True,
+        "isolation": "none",
         "limits": {},
     }
     monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(request)))
