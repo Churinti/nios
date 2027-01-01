@@ -98,3 +98,23 @@ def test_linux_enforcer_noop_off_linux() -> None:
     assert apply_landlock("/tmp", "/tmp") is False  # noqa: S108
     res = apply_linux_isolation(module_dir="/tmp", temp_dir="/tmp")  # noqa: S108
     assert all(v is False for v in res.values())
+
+
+def test_linux_enforcer_safe_helpers() -> None:
+    from nios.marketplace.isolation.linux_enforcer import (
+        _arch,
+        _build_seccomp_filter,
+        _landlock_abi_probe,
+        _seccomp_syscall_num,
+    )
+
+    arch = _arch()
+    assert arch is None or isinstance(arch, int)
+    assert isinstance(_landlock_abi_probe(), int)
+    if arch is not None:
+        prog = _build_seccomp_filter()
+        assert isinstance(prog, list)
+        if arch == 0xC000003E:
+            assert len(prog) > 10
+    if _seccomp_syscall_num() is not None:
+        assert isinstance(_seccomp_syscall_num(), int)

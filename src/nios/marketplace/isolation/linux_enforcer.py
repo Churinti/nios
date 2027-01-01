@@ -121,7 +121,7 @@ _CLONE_THREAD = 0x00010000
 _X32_BIT = 0x40000000
 
 
-def _libc() -> Any | None:  # pragma: no cover
+def _libc() -> Any | None:
     if sys.platform != "linux":
         return None
     try:
@@ -130,7 +130,7 @@ def _libc() -> Any | None:  # pragma: no cover
         return None
 
 
-def _arch() -> int | None:  # pragma: no cover
+def _arch() -> int | None:
     machine = os.uname().machine if hasattr(os, "uname") else ""
     if machine in ("x86_64", "amd64"):
         return _AUDIT_ARCH_X86_64
@@ -139,7 +139,7 @@ def _arch() -> int | None:  # pragma: no cover
     return None
 
 
-def _seccomp_syscall_num() -> int | None:  # pragma: no cover
+def _seccomp_syscall_num() -> int | None:
     a = _arch()
     if a == _AUDIT_ARCH_X86_64:
         return _SECCOMP_SYSCALL_X86_64
@@ -187,7 +187,7 @@ def apply_no_new_privs() -> bool:  # pragma: no cover
         return False
 
 
-def _landlock_abi_probe() -> int:  # pragma: no cover
+def _landlock_abi_probe() -> int:
     """Probe Landlock ABI version. Returns 0 if unavailable."""
     if sys.platform != "linux":
         return 0
@@ -359,7 +359,7 @@ def apply_landlock(
     return True
 
 
-def _build_seccomp_filter() -> list[tuple[int, int, int, int]]:  # pragma: no cover
+def _build_seccomp_filter() -> list[tuple[int, int, int, int]]:
     """Build BPF instruction list. Returns list of (code, jt, jf, k)."""
     arch = _arch()
     if arch != _AUDIT_ARCH_X86_64:
