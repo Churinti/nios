@@ -3,7 +3,16 @@ name: Sandbox Isolation (Linux)
 on:
   workflow_dispatch:
   push:
-    branches: [main, develop]
+    branches: [main, develop, "feat/p7-linux-isolation"]
+    paths:
+      - "src/nios/marketplace/isolation/**"
+      - "src/nios/marketplace/_sandbox_worker.py"
+      - "src/nios/marketplace/sandbox.py"
+      - "scripts/probe_linux_isolation.py"
+      - "tests/test_sandbox*.py"
+      - ".github/workflows/sandbox-isolation.yml"
+  pull_request:
+    branches: [main]
     paths:
       - "src/nios/marketplace/isolation/**"
       - "src/nios/marketplace/_sandbox_worker.py"
