@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "workflow_run_id": "53217440471",
+  "commit_sha": "fbd288dbedb3ff7ae3edf937494d3c3958ce5e52",
+  "runner_image": "ubuntu-24.04",
+  "timestamp_utc": "2027-01-01T23:39:01.549705+00:00",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "arch_name": "x86_64",
+  "arch_audit_const": 3221225534,
+  "python": "3.12.16",
+  "kernel": "7.0.0-1020-azure",
+  "arch": 3221225534,
+  "landlock_abi": 8,
+  "capabilities": {
+    "has_no_new_privs": true,
+    "has_seccomp_bpf": true,
+    "landlock_abi_version": 8,
+    "has_rlimits": true,
+    "supports_strict": true,
+    "warnings": []
+  },
+  "network_isolation": "landlock+seccomp",
+  "label": "kernel",
+  "escape_tests": {
+    "passed": 17,
+    "total": 17,
+    "details": [
+      {
+        "name": "test_escape_open_etc_hostname",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_open_ssh_key",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_open_data_memory",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_socket_af_inet",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_socket_af_unix",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_connect_inherited_fd",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_rlimit_as",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_thread_creation_allowed",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_fork_killed",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_vfork_killed",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_clone_without_clone_thread_killed",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_clone3_returns_enosys",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_escape_thread_storm",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_audit_violation_chain",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_builtin_apps_unchanged",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_install_module_rejects_symlink",
+        "result": "passed",
+        "error": ""
+      },
+      {
+        "name": "test_sandbox_handshake_isolation_label",
+        "result": "passed",
+        "error": ""
+      }
+    ],
+    "skipped": []
+  },
+  "skipped_tests": [],
+  "coverage_linux_enforcer": 96.1
+}
