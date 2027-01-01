@@ -163,9 +163,12 @@ def test_worker_rlimits_shape(tmp_path: Path) -> None:
     )
     payload = json.loads(proc.stdout.strip().splitlines()[-1])
     assert payload["ok"] is True
-    cpu_soft, cpu_hard = payload["cpu"]
-    as_soft, as_hard = payload["as"]
-    nproc_soft, nproc_hard = payload["nproc"]
+    import ast
+
+    data = ast.literal_eval(payload["content"])
+    cpu_soft, cpu_hard = data["cpu"]
+    as_soft, as_hard = data["as"]
+    nproc_soft, nproc_hard = data["nproc"]
     assert as_soft == as_hard
     assert cpu_hard == cpu_soft + 1
     import resource as _r
