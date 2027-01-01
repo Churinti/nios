@@ -98,7 +98,7 @@ class MarketplaceManager:
     def register_sandbox_handler(self, handler: Any) -> None:
         self._sandbox_handler = handler
 
-    def install_module(self, module_id: str, source_path: str) -> bool:  # noqa: PLR0911
+    def install_module(self, module_id: str, source_path: str) -> bool:  # noqa: PLR0911, PLR0912
         """Install a cognitive module from a source path."""
         # Hardening: validate module id.
         if not self._valid_module_id(module_id):
@@ -117,6 +117,17 @@ class MarketplaceManager:
         source = Path(source_path)
         if not source.exists():
             return False  # pragma: no cover
+
+        # Hardening: reject symlinked module trees (anti-TOCTOU / escape).
+        if source.is_dir():
+            try:
+                from nios.marketplace.isolation.tree_verify import (  # noqa: PLC0415
+                    verify_module_tree,
+                )
+
+                verify_module_tree(source)
+            except Exception:  # pragma: no cover
+                return False  # pragma: no cover
 
         # Hardening: size limit.
         try:
