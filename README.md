@@ -2,7 +2,7 @@
   <img src="logo.png" alt="NIOS logo — Neural Interface Operating System" width="420">
 </p>
 
-# 🧠 NIOS v3.2.2 — Neural Interface Operating System
+# 🧠 NIOS v3.3.0 — Neural Interface Operating System
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25667126-blue.svg)](https://doi.org/10.5281/zenodo.25667126)
 

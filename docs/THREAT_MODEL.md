@@ -46,9 +46,10 @@ básicos: `os.remove` e `socket` são bloqueados dentro do sandbox.
 
 ## 3. O que o sandbox NÃO garante
 
-- **Não é container nem VM.** Não há namespace de rede ou de sistema de
-  arquivos, nem seccomp. O processo filho ainda vê o sistema de arquivos do
-  host e a rede do host (se conseguir chamar as APIs certas).
+- **Não é container nem VM.** No Linux, o Passo 2 (P7) adiciona seccomp-bpf e
+  Landlock como defesa em profundidade, mas não há namespace de rede/sistema de
+  arquivos nem cgroups. O processo filho ainda vê o host fora do que essas
+  camadas bloqueiam.
 - **Não é uma barreira rígida contra código hostil.** As restrições dentro do
   CPython (denylist, monkeypatch, audit hook) podem ser contornadas por um
   atacante determinado. Elas são defesa em profundidade.
@@ -100,3 +101,38 @@ CI. Em produção com código não confiável, o container é a fronteira final.
 - `src/nios/marketplace/_sandbox_worker.py` — worker filho, rlimits e audit hook.
 - `tests/test_marketplace.py` — cenários de ameaça automatizados do sandbox.
 - `docs/specs/SECURITY_FIREWALL_CONTRACT_v2.md` — contrato do firewall.
+
+## 8. Isolamento de kernel Linux (P7, Passo 2)
+
+No Linux x86_64, o sandbox aplica, em ordem: rlimits (CPU, AS, FSIZE,
+NOFILE, NPROC), `PR_SET_NO_NEW_PRIVS`, filtro seccomp-bpf e regras Landlock.
+Fora do Linux (ou sem as syscalls necessárias) todas as chamadas são no-op e
+o isolamento permanece apenas em nível de processo.
+
+- **seccomp-bpf:** nega syscalls perigosas (fork, vfork, execve, mount,
+  ptrace, process_vm_readv/writev, io_uring_*, ...), bloqueia a ABI x32 e
+  todas as chamadas `socket`/`socketpair`/`connect` (retorno `EACCES`), e
+  permite `clone` somente com `CLONE_THREAD`. `clone3` retorna `ENOSYS` para
+  que a glibc caia no `clone` filtrado. `vfork` e `clone` sem
+  `CLONE_THREAD` terminam o processo (`KILL_PROCESS`).
+- **io_uring:** as operações do io_uring **não passam pelo filtro seccomp**.
+  Os hooks do Landlock continuam valendo para a abertura de arquivos. O
+  bloqueio das syscalls `io_uring_setup`/`enter`/`register` é defesa em
+  profundidade contra esse desvio do seccomp, não uma correção do Landlock.
+- **ptrace (101), process_vm_readv (310), process_vm_writev (311):** o
+  Landlock já impede que um processo restrito acesse outro processo fora do
+  seu domínio, inclusive via `process_vm_*`. A denylist é defesa em
+  profundidade e permanece ativa.
+- **Landlock:** ABI obtida via syscall 444 (`landlock_create_ruleset`) com a
+  flag de versão (`LANDLOCK_CREATE_RULESET_VERSION`), não via `uname` nem
+  constante. Leitura em caminhos de sistema; leitura+escrita apenas no
+  diretório temporário; rede TCP (bind/connect) negada quando ABI >= 4.
+- **Threads:** o seccomp não limita a quantidade de threads. A contenção de
+  uma bomba de threads depende de `RLIMIT_AS` (memória) e do timeout do
+  sandbox.
+- **Handshake:** o worker emite `NIOS_HANDSHAKE` em stderr com
+  `enforcement`, `landlock_abi` e `layers`, e faz `flush` antes de importar
+  o módulo. No Linux, se o enforcement falhar, o worker aborta sem importar
+  o módulo (fail-closed).
+- **Escopo do claim:** Linux x86_64 apenas. Outras arquiteturas/plataformas
+  não recebem o claim de isolamento de kernel.
