@@ -1,3 +1,8 @@
+\* STATUS: NOT MODEL-CHECKED
+\* Reason: No TLC job is wired in CI yet (optional follow-up). The spec is
+\*         written for future verification; invariants are enforced by the
+\*         Python test suite and the quality gate instead.
+
 ---- MODULE NIOS_SandboxExecution ----
 EXTENDS Naturals, Sequences
 
