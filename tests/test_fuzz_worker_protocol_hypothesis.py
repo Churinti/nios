@@ -264,6 +264,7 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
     sig_name = _signal_name(rc, timed_out)
     event(f"result:{category}")
     event(f"enforcement:{enforcement}")
+    event(f"handshake:{'yes' if handshake_ok else 'no'}")
     event(f"signal:{sig_name}")
     event(f"reason:{reason}")
 
