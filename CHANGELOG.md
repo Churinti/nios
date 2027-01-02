@@ -12,6 +12,38 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.3.2] — 2027-01-02
+
+### Adicionado
+
+- F-3: `tests/test_fuzz_marketplace_surfaces.py` (in-process, 1000 exemplos):
+  `ModuleManifest`, `tree_verify`, `TamperEvidentAuditLog`, `ModuleRegistry`.
+- F-3: workflow `.github/workflows/fuzz.yml` (perfil rápido em PR + profundo
+  semanal/manual); sumário em `artifacts/fuzz_report.json`.
+- F-4: RFC `docs/specs/SANDBOX_FORMAL_INVARIANTS_CONTRACT_v3.md`
+  (INV-SBX-01..09, gramática do handshake, schema do corpus, matriz de postura).
+- F-5: spec TLA+ `docs/formal/NIOS_SandboxExecution.tla` + `.cfg`.
+- F-6: `docs/THREAT_MODEL.md` §8 corrigida (ptrace/process_vm atribuídos a
+  seccomp + NO_NEW_PRIVS; io_uring como defesa primária).
+
+### Corrigido
+
+- F-1: caminho feliz (~20%) no gerador Hypothesis; `result:ok` passa a
+  aparecer com `enforcement:kernel`.
+- F-1: `reason:unknown` zerado; rejeições pré-spawn reportadas como
+  `enforcement:pre_spawn`.
+- F-2: 4ª entrada do corpus (`happy_path`, outcome `ok`).
+- Segurança/plumbing: `cpu_seconds`/`memory_mb` passados por request ao
+  `apply_linux_isolation` (na v3.3.1 limites mais restritos por chamada no
+  Linux ficavam nos defaults do enforcer).
+
+### Documentação
+
+- `docs/THREAT_MODEL.md`: limitação da denylist, fronteira `pre_spawn` vs
+  `kernel`, spec formal não verificada por model checker.
+- `scripts/quality_gate.py`: floors para `marketplace/sandbox.py`,
+  `isolation/tree_verify.py` e `isolation/posture.py`.
+
 ## [3.3.1] — 2027-01-01
 
 ### Publicação

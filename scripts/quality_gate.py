@@ -41,6 +41,9 @@ MODULE_COVERAGE_FLOORS: dict[str, float] = {
     "src/nios/digital_twin/generator.py": 90.0,
     "src/nios/digital_twin/metrics.py": 95.0,
     "src/nios/digital_twin/profile.py": 95.0,
+    "src/nios/marketplace/sandbox.py": 80.0,
+    "src/nios/marketplace/isolation/tree_verify.py": 95.0,
+    "src/nios/marketplace/isolation/posture.py": 95.0,
 }
 
 

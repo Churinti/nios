@@ -77,7 +77,7 @@ SRC = ROOT / "src"
 REPORTS_DIR = ROOT / "reports"
 SESSION_NONCE = 0x9E3779B97F4A7C15
 N_P4 = 35
-TOTAL_TESTS = 1658  # updated (F-2: +3 corpus replay entries)
+TOTAL_TESTS = 1685  # updated (+17 security coverage tests for posture/tree_verify)
 KEY_SEED = bytes(range(32))
 
 

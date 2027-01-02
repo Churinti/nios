@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "payload_b64": "eyJyZXN0cmljdGVkIjogdHJ1ZSwgImlzb2xhdGlvbiI6ICJhdXRvIiwgIm1vZHVsZV9maWxlIjogImhhcHB5X2FwcC5weSIsICJtb2R1bGVfbmFtZSI6ICJoYXBweV9hcHAiLCAiZnVuY3Rpb24iOiAiaGFuZGxlIiwgInBhY2tldCI6IHsiaW50ZW50IjogImhlbGxvIiwgImNvbnRleHQiOiB7IngiOiAxLjV9LCAiY29uc2VudF9sZXZlbCI6ICJmdWxsIn0sICJ1c2VyX2lkIjogInUiLCAibGltaXRzIjogeyJjcHVfc2Vjb25kcyI6IDEsICJtZW1vcnlfbWIiOiA2NCwgIm1heF9mZHMiOiAzMn19",
+  "hypothesis_seed": null,
+  "found_in_commit": "feat/p7-passo3",
+  "found_by": "manual",
+  "expected": {
+    "outcome": "ok",
+    "enforcement": "kernel",
+    "module_executed": true,
+    "reason_code": "ok"
+  },
+  "notes": "restricted=true + valid module runs to completion (happy path)"
+}
