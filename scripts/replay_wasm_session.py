@@ -31,7 +31,7 @@ def _route(window, channels):
     return np.asarray(window, dtype=float)[idx, :]
 
 
-def _run_one(model, W, scale, window_raw, rate, abst_threshold): # noqa: N803, PLR0913
+def _run_one(model, W, scale, window_raw, rate, abst_threshold, poly_lo=0.03979787963684565, poly_hi=23.226540512396692):  # noqa: N803, PLR0913, E501
     ch = window_raw.shape[0]
     sm = window_raw.shape[1]
     _route(window_raw, None) if False else window_raw
@@ -39,6 +39,28 @@ def _run_one(model, W, scale, window_raw, rate, abst_threshold): # noqa: N803, P
     aligned = W @ (np.asarray(window_raw, dtype=float) * scale)
     # reshape to channels x samples
     aligned2d = aligned.reshape(ch, sm)
+    # Fail-closed: reject windows whose aligned covariance eigenvalues fall
+    # outside the Chebyshev validity interval [poly_lo, poly_hi].
+    _lo = float(poly_lo)
+    _hi = float(poly_hi)
+    _cov = np.atleast_2d(np.cov(aligned2d))
+    _cov = (_cov + _cov.T) / 2.0
+    # Cholesky of C - lo*I and hi*I - C (no regularization, ddof=1)
+    try:
+        np.linalg.cholesky(_cov - np.eye(ch) * _lo)
+        np.linalg.cholesky(np.eye(ch) * _hi - _cov)
+    except np.linalg.LinAlgError:
+        return {
+            "aligned": None,
+            "probabilities": None,
+            "label": "idle_observe",
+            "final_label": "idle_observe",
+            "confidence": 0.0,
+            "abstained": False,
+            "prob_margin": 0.0,
+            "margin_raw": None,
+            "non_finite": True,
+        }
     batch = np.asarray(aligned2d, dtype=np.float32).reshape(1, ch, sm)
     input_name = model.session.get_inputs()[0].name
     outputs = model.session.run(None, {input_name: batch})
@@ -109,7 +131,16 @@ def _replay_set(model, sess, windows):
             idx = [channels.index(c) for c in RIEMANN_CHANNELS]
             arr = arr[idx, :]
             channels = RIEMANN_CHANNELS
-        res = _run_one(model, W, scale, arr, rate, abst)
+        res = _run_one(
+            model,
+            W,
+            scale,
+            arr,
+            rate,
+            abst,
+            float(sess.get("poly_lo", 0.03979787963684565)),
+            float(sess.get("poly_hi", 23.226540512396692)),
+        )
         res["id"] = w["id"]
         if "label" in w:
             res["label_expected"] = w["label"]

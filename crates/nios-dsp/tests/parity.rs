@@ -124,6 +124,13 @@ fn inv_wasm_03_fail_closed() {
 
     let mut dsp = NeuralDsp::new(&bytes, InputUnit::Volt, 1001).with_channels(vec!["X".into(); 7]);
     assert!(dsp.process_window(&vec![0.0f32; 7 * 1001], 250.0).is_err());
+
+    // Eigenvalue gate: an all-zero window whitens to zero covariance, whose
+    // eigenvalues (0) fall below poly_lo -> EigenvalueOutOfRange.
+    let mut dsp = NeuralDsp::new(&bytes, InputUnit::Volt, 1001);
+    dsp.set_poly_bounds(0.03979787963684565, 23.226540512396692);
+    let err = dsp.process_window(&vec![0.0f32; 7 * 1001], 250.0).unwrap_err();
+    assert_eq!(err.0, "EigenvalueOutOfRange");
 }
 
 #[test]

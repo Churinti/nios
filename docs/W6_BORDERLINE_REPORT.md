@@ -87,4 +87,15 @@ session files.
 - Abstention threshold used: 0.0 (disabled), matching `model_meta.json`.
 - Confidence = probability of the argmax (no margin output in v2; outputs are
   `probabilities` and `label`). The 0.05 cut uses `|p0 - p1|`.
+
+## Fail-closed eigenvalue gate (v3.4.0)
+
+- Accepted interval: `[poly_lo, poly_hi]` = `[0.03979787963684565,
+  23.226540512396692]` (microvolt space).
+- 96 of the 200 synthetic pressure windows fall outside the interval and are
+  rejected on both sides; 60 session + 132 PhysionetMI windows stay accepted.
+- 3 class swaps in `scan_eigenvalue_parity.py` (scale 1e3, 1e6,
+  common_average_ref) are rejected after the gate; parity on accepted windows
+  unchanged (0 swaps, 0 abstention disagreements).
+- See `docs/NUMERICAL_LIMITS.md`.
 PYEOF

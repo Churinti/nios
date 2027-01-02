@@ -41,6 +41,8 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `channel_quality_weighter` desligado em ambos os lados para W-3 (modo W-2);
   o runtime padrão mantém ligado — a demo diverge do runtime padrão.
 - Abstenção testada offline em 0,55 e 0,60: 0 discordâncias em 344 janelas finitas.
+- Limites numéricos: `docs/NUMERICAL_LIMITS.md` (intervalo de autovalores
+  aceito, comportamento fail-closed, divergência em escalas extremas).
 
 ## [3.3.2] — 2027-01-02
 

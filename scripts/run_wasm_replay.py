@@ -26,7 +26,7 @@ def _start_server(port):
     return httpd
 
 
-def main(argv=None):
+def main(argv=None):  # noqa: PLR0915
     parser = argparse.ArgumentParser()
     parser.add_argument("--session", required=True)
     parser.add_argument("--out", required=True)
@@ -48,6 +48,10 @@ def main(argv=None):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
+        captured: list = []
+        def _on_request(r):
+            captured.append(r.url)
+        page.on("request", _on_request)
         page.goto(f"http://127.0.0.1:{args.port}/web/replay.html")
         page.wait_for_timeout(500)
         # wait for ready
@@ -58,6 +62,7 @@ def main(argv=None):
         else:
             raise RuntimeError("page not ready") # noqa: TRY003
 
+        # First pass: load model + session (network allowed).
         result = page.evaluate(
             """async (payload) => {
                 const r = await window.runReplay(payload);
@@ -65,6 +70,22 @@ def main(argv=None):
             }""",
             {"modelUrl": model_url, "sessionUrl": session_url},
         )
+        # Offline check (W-4): after load, replay must issue zero requests.
+        captured.clear()
+        sess_obj = json.loads(session_path.read_text(encoding="utf-8"))
+        page.context.set_offline(True)
+        try:
+            page.evaluate(
+                """async (payload) => {
+                    const r = await window.runReplay(payload);
+                    return r;
+                }""",
+                {"modelUrl": model_url, "session": sess_obj},
+            )
+        finally:
+            page.context.set_offline(False)
+        if captured:
+            raise RuntimeError(f"W-4 offline violated: {captured}") # noqa: TRY003
         import os  # noqa: PLC0415
         os.makedirs(str(ROOT / "artifacts"), exist_ok=True)
         page.screenshot(path=str(ROOT / "artifacts" / "w_demo.png"))

@@ -48,6 +48,14 @@
 All results come from public datasets and offline evaluation. Treat the
 hardware and live-use claims as work in progress.
 
+### Browser runtime (WASM) — v3.4.0
+
+**Validated (offline, browser headless):** runtime WASM `nios-dsp` + ONNX Runtime Web reproduces the Python pipeline (aligned window rtol ≤ 1e-6, probabilities ≤ 1e-4, same decision in 100% of windows with margin ≥ 0.05). Replay of discrete epochs; EA with frozen whitener (`freeze_update=True`); no public UI.
+
+**Not validated:** interactive demo UI; sliding loop at 250 decisions/s; online EA calibration in the browser; hardware via WebSerial/WebBluetooth; active quality channel (`channel_quality_weighter` disabled).
+
+Numerical limits of the WASM runtime (accepted eigenvalue interval, cause of divergence at extreme scales, fail-closed behavior): see [docs/NUMERICAL_LIMITS.md](docs/NUMERICAL_LIMITS.md).
+
 ---
 
 ## 🔒 Kernel isolation (Linux x86_64)
