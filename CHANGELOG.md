@@ -44,6 +44,13 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `scripts/quality_gate.py`: floors para `marketplace/sandbox.py`,
   `isolation/tree_verify.py` e `isolation/posture.py`.
 
+### Publicação
+
+- DOI da versão: `10.5281/zenodo.25890580` (Zenodo, release `v3.3.2`).
+- DOI conceitual: `10.5281/zenodo.25667126`.
+- Sequência de publicação documentada em `RELEASING.md` (tag -> release -> DOI
+  -> CITATION).
+
 ## [3.3.1] — 2027-01-01
 
 ### Publicação
