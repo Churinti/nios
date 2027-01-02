@@ -417,8 +417,14 @@ def main() -> None:  # noqa: PLR0915, PLR0912
                         if _module_file
                         else os.getcwd()
                     )
+                    _limits = request.get("limits") or {}
+                    _cpu = int(_limits.get("cpu_seconds") or 30)
+                    _mem_mb = int(_limits.get("memory_mb") or 2048)
                     isolation_layers = apply_linux_isolation(
-                        module_dir=_module_dir, temp_dir=os.getcwd()
+                        module_dir=_module_dir,
+                        temp_dir=os.getcwd(),
+                        cpu_seconds=_cpu,
+                        as_bytes=_mem_mb * 1024 * 1024,
                     )
                     linux_isolated = bool(isolation_layers) and all(
                         isolation_layers.values()

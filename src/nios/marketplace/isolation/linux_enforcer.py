@@ -472,6 +472,7 @@ def apply_linux_isolation(
     module_dir: str,
     temp_dir: str | None = None,
     cpu_seconds: int = 30,
+    as_bytes: int = 2 * 1024 * 1024 * 1024,
 ) -> dict[str, bool]:  # pragma: no cover
     """Apply full Linux isolation stack. Returns per-layer success map."""
     if temp_dir is None:
@@ -481,7 +482,7 @@ def apply_linux_isolation(
         except OSError:
             pass
     results = {
-        "rlimits": apply_rlimits(cpu_seconds=cpu_seconds),
+        "rlimits": apply_rlimits(cpu_seconds=cpu_seconds, as_bytes=as_bytes),
         "no_new_privs": apply_no_new_privs(),
         "seccomp": False,
         "landlock": False,
