@@ -4,7 +4,7 @@ title: "NIOS - Neural Interface Operating System"
 version: 3.3.1
 date-released: "2026-12-31"
 license: MIT
-doi: 10.5281/zenodo.25667126
+doi: 10.5281/zenodo.25883904
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25667126"
@@ -38,4 +38,4 @@ preferred-citation:
       given-names: "Paul"
   year: 2026
   url: "https://github.com/Churinti/nios"
-  doi: 10.5281/zenodo.25667126
+  doi: 10.5281/zenodo.25883904

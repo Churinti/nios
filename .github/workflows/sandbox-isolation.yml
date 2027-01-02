@@ -10,6 +10,7 @@ on:
       - "src/nios/marketplace/sandbox.py"
       - "scripts/probe_linux_isolation.py"
       - "tests/test_sandbox*.py"
+      - "tests/test_fuzz_worker_protocol_hypothesis.py"
       - ".github/workflows/sandbox-isolation.yml"
   pull_request:
     branches: [main]
@@ -19,6 +20,7 @@ on:
       - "src/nios/marketplace/sandbox.py"
       - "scripts/probe_linux_isolation.py"
       - "tests/test_sandbox*.py"
+      - "tests/test_fuzz_worker_protocol_hypothesis.py"
       - ".github/workflows/sandbox-isolation.yml"
 
 jobs:
@@ -48,6 +50,13 @@ jobs:
         run: |
           printf '[run]\nomit =\n[report]\nomit =\n' > /tmp/coveragerc
           python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=85 -o addopts="" --junitxml=$RUNNER_TEMP/escape.xml
+
+      - name: Fuzz worker protocol (F-1)
+        env:
+          PYTHONPATH: src
+          NIOS_FUZZ_MAX_EXAMPLES: "500"
+        run: |
+          timeout 90 python -m pytest tests/test_fuzz_worker_protocol_hypothesis.py -q -p no:cacheprovider -o addopts="" --junitxml=$RUNNER_TEMP/fuzz.xml
 
       - name: Finalize evidence
         run: |

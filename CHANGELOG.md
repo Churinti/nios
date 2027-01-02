@@ -14,6 +14,11 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [3.3.1] — 2027-01-01
 
+### Publicação
+
+- DOI da versão: `10.5281/zenodo.25883904` (Zenodo, release `v3.3.1`).
+- DOI conceitual: `10.5281/zenodo.25667126`.
+
 ### Corrigido
 
 - `RLIMIT_NPROC` removido do enforcer e do worker: contava todas as tarefas

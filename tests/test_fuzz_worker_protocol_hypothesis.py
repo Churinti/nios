@@ -27,7 +27,7 @@ SRC = ROOT / "src"
 
 # Keep the run short enough for the quality gate but still exercise shrinking.
 FUZZ_SETTINGS = settings(
-    max_examples=12,
+    max_examples=int(os.environ.get("NIOS_FUZZ_MAX_EXAMPLES", "12")),
     deadline=None,
     derandomize=True,
     suppress_health_check=(HealthCheck.too_slow,),
@@ -40,9 +40,10 @@ def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str]:
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     # Process mode: avoids kernel isolation so the fuzzer runs on any host.
     env["NIOS_DISABLE_KERNEL_ISOLATION"] = "1"
+    worker_script = str(SRC / "nios" / "marketplace" / "_sandbox_worker.py")
     with tempfile.TemporaryDirectory() as workdir:
-        proc = subprocess.run(
-            [sys.executable, "-m", "nios.marketplace._sandbox_worker"],
+        proc = subprocess.run(  # noqa: S603
+            [sys.executable, worker_script],
             input=payload,
             capture_output=True,
             timeout=timeout,

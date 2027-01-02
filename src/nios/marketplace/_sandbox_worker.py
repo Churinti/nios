@@ -36,22 +36,8 @@ for _package_name, _package_dir in (
         _stub.__path__ = [str(_package_dir)]
         sys.modules[_package_name] = _stub
 
-try:
-    from nios.marketplace.sandbox import dict_to_packet
-except ImportError:  # pragma: no cover - fallback for dev envs with user-site deps
-    import site as _site  # pragma: no cover
-
-    for _candidate in (  # pragma: no cover
-        _site.getusersitepackages(),  # pragma: no cover
-        os.path.join(sys.prefix, "Lib", "site-packages"),  # pragma: no cover
-    ):  # pragma: no cover
-        if (  # pragma: no cover
-            _candidate  # pragma: no cover
-            and os.path.isdir(_candidate)  # pragma: no cover
-            and _candidate not in sys.path  # pragma: no cover
-        ):  # pragma: no cover
-            sys.path.append(_candidate)  # pragma: no cover
-    from nios.marketplace.sandbox import dict_to_packet  # pragma: no cover
+# dict_to_packet is imported lazily inside run() so worker startup does not
+# pull the heavy nios package for the common failure paths.
 
 _DENIED_MODULES = frozenset(
     {
@@ -232,7 +218,7 @@ def _install_restrictions(request: dict[str, Any] | None = None) -> None:
     # PEP 578 audit hook: single choke point covering os.remove (incl.
     # os.unlink / pathlib.Path.unlink), socket.connect, subprocess.Popen,
     # ctypes.dlopen and open() outside the allowed roots.
-    roots: list[str] = [os.getcwd(), sys.prefix, tempfile.gettempdir()]
+    roots: list[str] = [os.getcwd(), sys.prefix, tempfile.gettempdir(), _SRC_ROOT]
     if request and request.get("module_file"):
         roots.append(str(Path(request["module_file"]).resolve().parent))
     _audit_allowed_roots = tuple(os.path.abspath(r) for r in roots)
@@ -296,6 +282,40 @@ def _load_function(module_file: str, module_name: str, function_name: str) -> An
     return func
 
 
+def _dict_to_packet(data: dict[str, Any]) -> Any:
+    """Rebuild a cognitive packet without importing the heavy sandbox module.
+
+    Importing ``nios.marketplace.sandbox`` is intentionally avoided here: it
+    pulls ``subprocess`` (a denied module) and would be blocked by the
+    restrictions that are already active when this runs.
+    """
+    import time as _time  # noqa: PLC0415
+
+    from nios.types import (  # noqa: PLC0415
+        CognitiveDomain,
+        CognitivePacket,
+        ConsentLevel,
+        ExecutionTarget,
+    )
+
+    return CognitivePacket(
+        intent=data.get("intent", ""),
+        context=data.get("context", {}),
+        confidence=data.get("confidence", 0.0),
+        priority=data.get("priority", 5),
+        attention_weight=data.get("attention_weight", 1.0),
+        emotional_weight=data.get("emotional_weight", 0.0),
+        source=data.get("source", ""),
+        destination=data.get("destination", ""),
+        domain=CognitiveDomain(data.get("domain", "language")),
+        execution_target=ExecutionTarget(data.get("execution_target", "local_slm")),
+        timestamp=data.get("timestamp", _time.time()),
+        ttl_seconds=data.get("ttl_seconds", 30.0),
+        metadata=data.get("metadata", {}),
+        consent_level=ConsentLevel(data.get("consent_level", "full")),
+    )
+
+
 def run(request: dict[str, Any]) -> dict[str, Any]:
     global _loading  # noqa: PLW0603
     _loading = True
@@ -305,7 +325,7 @@ def run(request: dict[str, Any]) -> dict[str, Any]:
         )
     finally:
         _loading = False
-    packet = dict_to_packet(request.get("packet", {}))
+    packet = _dict_to_packet(request.get("packet", {}))
     result = func(packet, request.get("user_id", ""))
     if isinstance(result, str):
         return {"ok": True, "content": result, "confidence": 0.5}
