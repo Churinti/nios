@@ -39,6 +39,48 @@ for _package_name, _package_dir in (
 # dict_to_packet is imported lazily inside run() so worker startup does not
 # pull the heavy nios package for the common failure paths.
 
+# Load the (lightweight, stdlib-only) packet type before restrictions and
+# kernel isolation are applied, so the import is not blocked later.
+try:
+    from nios.types import (
+        CognitiveDomain as _CognitiveDomain,
+    )
+    from nios.types import (
+        CognitivePacket as _CognitivePacket,
+    )
+    from nios.types import (
+        ConsentLevel as _ConsentLevel,
+    )
+    from nios.types import (
+        ExecutionTarget as _ExecutionTarget,
+    )
+except ImportError:  # pragma: no cover - fallback for dev envs with user-site deps
+    import site as _site  # pragma: no cover
+
+    for _candidate in (  # pragma: no cover
+        _site.getusersitepackages(),  # pragma: no cover
+        os.path.join(sys.prefix, "Lib", "site-packages"),  # pragma: no cover
+    ):  # pragma: no cover
+        if (  # pragma: no cover
+            _candidate  # pragma: no cover
+            and os.path.isdir(_candidate)  # pragma: no cover
+            and _candidate not in sys.path  # pragma: no cover
+        ):  # pragma: no cover
+            sys.path.append(_candidate)  # pragma: no cover
+    from nios.types import (  # pragma: no cover
+        CognitiveDomain as _CognitiveDomain,  # pragma: no cover
+    )
+    from nios.types import (
+        CognitivePacket as _CognitivePacket,  # pragma: no cover
+    )
+    from nios.types import (
+        ConsentLevel as _ConsentLevel,  # pragma: no cover
+    )
+    from nios.types import (
+        ExecutionTarget as _ExecutionTarget,  # pragma: no cover
+    )
+
+
 _DENIED_MODULES = frozenset(
     {
         "socket",
@@ -285,20 +327,12 @@ def _load_function(module_file: str, module_name: str, function_name: str) -> An
 def _dict_to_packet(data: dict[str, Any]) -> Any:
     """Rebuild a cognitive packet without importing the heavy sandbox module.
 
-    Importing ``nios.marketplace.sandbox`` is intentionally avoided here: it
-    pulls ``subprocess`` (a denied module) and would be blocked by the
-    restrictions that are already active when this runs.
+    The types were imported at startup (before restrictions/landlock), so
+    this stays cheap and unblocked.
     """
     import time as _time  # noqa: PLC0415
 
-    from nios.types import (  # noqa: PLC0415
-        CognitiveDomain,
-        CognitivePacket,
-        ConsentLevel,
-        ExecutionTarget,
-    )
-
-    return CognitivePacket(
+    return _CognitivePacket(
         intent=data.get("intent", ""),
         context=data.get("context", {}),
         confidence=data.get("confidence", 0.0),
@@ -307,12 +341,12 @@ def _dict_to_packet(data: dict[str, Any]) -> Any:
         emotional_weight=data.get("emotional_weight", 0.0),
         source=data.get("source", ""),
         destination=data.get("destination", ""),
-        domain=CognitiveDomain(data.get("domain", "language")),
-        execution_target=ExecutionTarget(data.get("execution_target", "local_slm")),
+        domain=_CognitiveDomain(data.get("domain", "language")),
+        execution_target=_ExecutionTarget(data.get("execution_target", "local_slm")),
         timestamp=data.get("timestamp", _time.time()),
         ttl_seconds=data.get("ttl_seconds", 30.0),
         metadata=data.get("metadata", {}),
-        consent_level=ConsentLevel(data.get("consent_level", "full")),
+        consent_level=_ConsentLevel(data.get("consent_level", "full")),
     )
 
 
