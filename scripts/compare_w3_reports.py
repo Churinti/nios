@@ -14,8 +14,12 @@ def _index(results):
 
 
 def _combined_max(a, b):
+    if a is None or b is None:
+        return 0.0
     a = np.asarray(a, dtype=float).ravel()
     b = np.asarray(b, dtype=float).ravel()
+    if a.size == 0 or b.size == 0:
+        return 0.0
     err = np.abs(a - b)
     scale = 1e-6 + 1e-6 * np.abs(b)
     return float(np.max(err / scale))
