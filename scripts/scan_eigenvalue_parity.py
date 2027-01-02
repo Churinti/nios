@@ -36,9 +36,8 @@ def load_onnx() -> tuple[ort.InferenceSession, dict]:
 
 
 def extract(sess) -> dict:
-    inits = {i.name: i for i in sess.get_session_options() and []}  # placeholder
     # use onnx library
-    import onnx
+    import onnx  # noqa: PLC0415
 
     model = onnx.load(str(MODEL))
     out = {}
@@ -48,11 +47,11 @@ def extract(sess) -> dict:
     return out
 
 
-def exact_predict(W, M, x):
-    ch = W.shape[0]
+def exact_predict(w, m, x):
+    ch = w.shape[0]
     cov = np.atleast_2d(np.cov(x))
     cov = (cov + cov.T) / 2.0 + np.eye(ch) * 1e-6
-    wcov = W @ cov @ W.T
+    wcov = w @ cov @ w.T
     wcov = (wcov + wcov.T) / 2.0
     # exact logm via eigh
     vals, vecs = np.linalg.eigh(wcov)
@@ -66,11 +65,11 @@ def exact_predict(W, M, x):
     weights = np.array([1.0 if i == j else np.sqrt(2.0) for i, j in pairs])
     feat = np.array([logm[i, j] for i, j in pairs]) * weights
     # distances to centroids M (K, n_feat)
-    d2 = np.sum((M - feat) ** 2, axis=1)  # squared euclidean in log space? approx
+    d2 = np.sum((m - feat) ** 2, axis=1)  # squared euclidean in log space? approx
     # Actually ONNX computes ||feat - centroid||^2 via feat_sq - 2 dot + mnorm
     sq = np.sum(feat * feat)
-    dot = M @ feat
-    mnorm = np.sum(M * M, axis=1)
+    dot = m @ feat
+    mnorm = np.sum(m * m, axis=1)
     d2 = sq - 2 * dot + mnorm
     d2 = np.clip(d2, 0, None)
     idx = int(np.argmin(d2))
@@ -91,8 +90,8 @@ def onnx_predict(sess, x):
 
 
 def run_case(sess, inits, x, name):
-    W = inits["W"].astype(float)
-    M = inits["M"].astype(float)
+    w = inits["W"].astype(float)
+    m = inits["M"].astype(float)
     # ONNX
     try:
         o_label, o_prob = onnx_predict(sess, x)
@@ -100,19 +99,28 @@ def run_case(sess, inits, x, name):
         return {"name": name, "onnx_error": str(e)}
     # exact
     try:
-        e_idx, e_prob, e_d2 = exact_predict(W, M, x)
+        e_idx, e_prob, _ = exact_predict(w, m, x)
     except Exception as e:
         return {"name": name, "exact_error": str(e)}
     swap = o_label != e_idx
-    prob_diff = float(np.max(np.abs(o_prob - e_prob))) if o_prob.shape == e_prob.shape else float("nan")
-    return {"name": name, "onnx_label": o_label, "exact_label": e_idx, "swap": swap, "prob_diff": prob_diff}
+    if o_prob.shape == e_prob.shape:
+        prob_diff = float(np.max(np.abs(o_prob - e_prob)))
+    else:
+        prob_diff = float("nan")
+    return {
+        "name": name,
+        "onnx_label": o_label,
+        "exact_label": e_idx,
+        "swap": swap,
+        "prob_diff": prob_diff,
+    }
 
 
 def main():
-    sess, meta = load_onnx()
+    sess, _meta = load_onnx()
     inits = extract(sess)
-    W = inits["W"].astype(float)
-    ch = W.shape[0]
+    w = inits["W"].astype(float)
+    ch = w.shape[0]
 
     results = []
     # 1. autovalor minimo
@@ -144,7 +152,10 @@ def main():
 
     # summarize
     swaps = [r for r in results if r.get("swap")]
-    maxdiff = max((r.get("prob_diff", 0) for r in results if np.isfinite(r.get("prob_diff", float("nan")))), default=0)
+    maxdiff = max(
+        (r.get("prob_diff", 0) for r in results if np.isfinite(r.get("prob_diff", float("nan")))),
+        default=0,
+    )
     print("cases:", len(results))
     print("class swaps:", len(swaps))
     for r in swaps:
