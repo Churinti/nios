@@ -12,6 +12,36 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 
 
+## [3.4.0] — 2027-01-02
+
+### Adicionado
+
+- `nios-dsp` (crate Rust + binding WASM): whitener congelado em espaço µV,
+  buffer anelar, roteamento de canais, fail-closed para entrada não finita e
+  para autovalores fora do intervalo de validade de Chebyshev
+  (`EigenvalueOutOfRange`).
+- Replay W-3 em navegador: `web/replay.html` + `web/replay.js` (WASM + ONNX Web),
+  timing por janela, 9 relatórios `reports/w3_*.json`.
+- Scripts: `gen_wasm_session.py`, `gen_physionet_session.py`,
+  `replay_wasm_session.py`, `run_wasm_replay.py`, `compare_w3_reports.py`,
+  `scan_eigenvalue_parity.py`.
+
+### Corrigido
+
+- Fail-closed agora cobre dois casos: (a) saídas não finitas (NaN) do ONNX e
+  (b) autovalores da covariância alinhada fora de `[poly_lo, poly_hi]`, via
+  Cholesky de `C − λmin·I` e `λmax·I − C` nos dois lados (Python e Rust).
+  Limitação residual: a varredura mostrou divergência de probabilidade até
+  0,11 quando o menor autovalor cai abaixo de ~1e-3; não houve troca de classe
+  em nenhum caso testado. A paridade W-3 segue válida para janelas reais
+  (autovalores dentro do intervalo calibrado).
+
+### Notas
+
+- `channel_quality_weighter` desligado em ambos os lados para W-3 (modo W-2);
+  o runtime padrão mantém ligado — a demo diverge do runtime padrão.
+- Abstenção testada offline em 0,55 e 0,60: 0 discordâncias em 344 janelas finitas.
+
 ## [3.3.2] — 2027-01-02
 
 ### Adicionado

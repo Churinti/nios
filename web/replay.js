@@ -142,6 +142,9 @@ window.runReplay = async function (payload) {
   const unit = sess.input_unit || "Volt";
   const dsp = new WasmDsp(bytes, unit, nSamples);
   dsp.with_channels(channels);
+  const polyLo = sess.poly_lo || 0.03979787963684565;
+  const polyHi = sess.poly_hi || 23.226540512396692;
+  dsp.set_poly_bounds(polyLo, polyHi);
 
   const abstThreshold = sess.abstention_threshold || 0.0;
 

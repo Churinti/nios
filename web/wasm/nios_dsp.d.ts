@@ -7,6 +7,7 @@ export class WasmDsp {
     constructor(whitener_bytes: Uint8Array | number[], input_unit: string, n_samples: number);
     process_window(window: Float32Array | number[], sample_rate: number): Float32Array;
     push_sample(sample: Float32Array | number[]): void;
+    set_poly_bounds(poly_lo: number, poly_hi: number): void;
     window(): Float32Array | undefined;
     window_ready(): boolean;
     with_channels(channels: string[]): void;
@@ -20,6 +21,7 @@ export interface InitOutput {
     readonly wasmdsp_new: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
     readonly wasmdsp_process_window: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly wasmdsp_push_sample: (a: number, b: number, c: number) => [number, number];
+    readonly wasmdsp_set_poly_bounds: (a: number, b: number, c: number) => void;
     readonly wasmdsp_window: (a: number) => [number, number];
     readonly wasmdsp_window_ready: (a: number) => number;
     readonly wasmdsp_with_channels: (a: number, b: number, c: number) => void;

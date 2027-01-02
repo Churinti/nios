@@ -42,6 +42,8 @@ pub struct NeuralDsp {
     whitener: Option<EaWhitener>,
     buffer: RingBuffer,
     channels: Vec<String>,
+    poly_lo: f64,
+    poly_hi: f64,
 }
 
 impl NeuralDsp {
@@ -58,12 +60,23 @@ impl NeuralDsp {
             }),
             buffer: RingBuffer::new(EA_CHANNELS.len(), samples),
             channels: EA_CHANNELS.iter().map(|s| (*s).to_string()).collect(),
+            poly_lo: 1e-4,
+            poly_hi: 1e3,
         }
     }
 
     pub fn with_channels(mut self, channels: Vec<String>) -> Self {
         self.channels = channels;
         self
+    }
+
+    pub fn set_poly_bounds(&mut self, poly_lo: f64, poly_hi: f64) {
+        self.poly_lo = poly_lo;
+        self.poly_hi = poly_hi;
+    }
+
+    pub fn poly_bounds(&self) -> (f64, f64) {
+        (self.poly_lo, self.poly_hi)
     }
 
     pub fn window_ready(&self) -> bool {
@@ -103,6 +116,42 @@ impl NeuralDsp {
         let routed = channels::reorder_window(window, &self.channels, n_samples)?;
         let routed64: Vec<f64> = routed.iter().map(|v| *v as f64).collect();
         let whitened = ea::apply(&whitener.matrix, &routed64, whitener.input_scale, n_samples)?;
+        // Fail-closed: reject windows whose whitened covariance eigenvalues fall
+        // outside the Chebyshev validity interval [poly_lo, poly_hi].
+        if n_samples >= 2 {
+            // compute 7x7 covariance of whitened window
+            let mut cov = [0.0f64; 49];
+            // mean per channel
+            let mut means = [0.0f64; 7];
+            for c in 0..EA_CHANNELS.len() {
+                let mut acc = 0.0;
+                for s in 0..n_samples {
+                    acc += whitened[c * n_samples + s];
+                }
+                means[c] = acc / n_samples as f64;
+            }
+            for c1 in 0..EA_CHANNELS.len() {
+                for c2 in 0..EA_CHANNELS.len() {
+                    let mut acc = 0.0;
+                    for s in 0..n_samples {
+                        acc += (whitened[c1 * n_samples + s] - means[c1])
+                            * (whitened[c2 * n_samples + s] - means[c2]);
+                    }
+                    cov[c1 * EA_CHANNELS.len() + c2] = acc / (n_samples as f64 - 1.0);
+                }
+            }
+            // symmetrise
+            for c1 in 0..EA_CHANNELS.len() {
+                for c2 in 0..EA_CHANNELS.len() {
+                    cov[c1 * EA_CHANNELS.len() + c2] =
+                        (cov[c1 * EA_CHANNELS.len() + c2] + cov[c2 * EA_CHANNELS.len() + c1])
+                            / 2.0;
+                }
+            }
+            if !ea::eigenvalues_in_range(&cov, self.poly_lo, self.poly_hi) {
+                return Err(DspError("EigenvalueOutOfRange"));
+            }
+        }
         Ok(whitened.into_iter().map(|v| v as f32).collect())
     }
 }
@@ -150,6 +199,11 @@ impl WasmDsp {
 
     pub fn with_channels(&mut self, channels: Vec<String>) {
         self.inner = self.inner.clone().with_channels(channels);
+    }
+
+    #[wasm_bindgen]
+    pub fn set_poly_bounds(&mut self, poly_lo: f64, poly_hi: f64) {
+        self.inner.set_poly_bounds(poly_lo, poly_hi);
     }
 
     pub fn window_ready(&self) -> bool {

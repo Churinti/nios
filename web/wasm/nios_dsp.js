@@ -66,6 +66,13 @@ export class WasmDsp {
         }
     }
     /**
+     * @param {number} poly_lo
+     * @param {number} poly_hi
+     */
+    set_poly_bounds(poly_lo, poly_hi) {
+        wasm.wasmdsp_set_poly_bounds(this.__wbg_ptr, poly_lo, poly_hi);
+    }
+    /**
      * @returns {Float32Array | undefined}
      */
     window() {

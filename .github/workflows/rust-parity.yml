@@ -50,6 +50,9 @@ jobs:
       - name: Rust tests
         run: cargo test --workspace
 
+      - name: nios-dsp parity (nativo)
+        run: cargo test -p nios-dsp --test parity
+
       - name: Build PyO3 extension with maturin
         run: |
           python -m pip install --quiet "maturin>=1.7,<2.0" pytest \

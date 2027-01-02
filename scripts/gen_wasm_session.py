@@ -85,6 +85,8 @@ def main(argv=None):
         "input_unit": "Volt",
         "channel_quality_weighter": False,
         "abstention_threshold": 0.0,
+        "poly_lo": 0.03979787963684565,
+        "poly_hi": 23.226540512396692,
         "whitener_matrix": W.tolist(),
         "session_windows": session_windows,
         "pressure_windows": pressure_windows,

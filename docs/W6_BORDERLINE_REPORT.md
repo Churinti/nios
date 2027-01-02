@@ -32,7 +32,7 @@ Finite stable windows: 210 (synthetic) + 108 (PhysionetMI) = 318.
   Largest margin among swaps: none.
 - Confidence parity: max diff 4.2e-7 (synthetic), 5.4e-7 (PhysionetMI).
 - Abstention parity (offline replay at thresholds 0.55 and 0.60): 0 disagreements
-  on every set (392 total windows tested).
+  on every set (344 finite windows tested; 48 non-finite excluded as automatic agreement).
 
 ## Fail-closed (NaN)
 
@@ -60,8 +60,8 @@ Measured in Chromium (Playwright) on the same machine used for the replay:
 - Scope: discrete epoch inference (one decision per 1001-sample window), not the
   sliding 250 Hz path; desktop Chromium only (not mobile/Firefox/Safari).
 - Cold-start (first inference including `.wasm` load) excluded from p50/p95.
-- The 48 non-finite windows are included in the timing (they fail fast).
-- p50: 0.80 ms per decision. p95: 1.90 ms per decision. (n = 260 synthetic windows.)
+- The 48 non-finite windows are excluded from p50/p95 (fail-fast path, not representative of a decode).
+- p50: 0.80 ms per decision. p95: 1.90 ms per decision. (n = 212 finite synthetic windows; 48 fail-fast excluded.)
 
 ## Bundle size (INV-WASM-05)
 
@@ -72,7 +72,9 @@ Measured in Chromium (Playwright) on the same machine used for the replay:
 
 `W` for S1-S3 was computed in a separate calibration block (first half of the
 epochs, scaled to microvolts) via `NeuralAPI.update_euclidean_alignment`, not
-in-sample on the test epochs. Recorded per subject in the session files.
+in-sample on the test epochs. Only the first half of the epochs adjusted W;
+the second half (test epochs) used the frozen W. Recorded per subject in the
+session files.
 
 ## Scope notes
 
