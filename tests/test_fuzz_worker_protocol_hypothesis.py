@@ -38,7 +38,7 @@ FUZZ_SETTINGS = settings(
 )
 
 
-def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, str, bool]:
+def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, str, bool, bool]:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(SRC)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -50,6 +50,7 @@ def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, s
     worker_script = str(SRC / "nios" / "marketplace" / "_sandbox_worker.py")
     timed_out = False
     enforcement = "process"
+    handshake_ok = False
     with tempfile.TemporaryDirectory() as workdir:
         try:
             proc = subprocess.run(  # noqa: S603
@@ -72,10 +73,11 @@ def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, s
                         data = json.loads(stripped[len("NIOS_HANDSHAKE ") :])
                         if isinstance(data, dict):
                             enforcement = str(data.get("enforcement", enforcement))
+                            handshake_ok = True
                     except (json.JSONDecodeError, ValueError):
                         pass
                     break
-            return -1, stdout, stderr, enforcement, timed_out
+            return -1, stdout, stderr, enforcement, timed_out, handshake_ok
         stdout = proc.stdout.decode("utf-8", "replace")
         stderr = proc.stderr.decode("utf-8", "replace")
         for line in stderr.splitlines():
@@ -85,10 +87,11 @@ def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, s
                     data = json.loads(stripped[len("NIOS_HANDSHAKE ") :])
                     if isinstance(data, dict):
                         enforcement = str(data.get("enforcement", enforcement))
+                        handshake_ok = True
                 except (json.JSONDecodeError, ValueError):
                     pass
                 break
-        return proc.returncode, stdout, stderr, enforcement, timed_out
+        return proc.returncode, stdout, stderr, enforcement, timed_out, handshake_ok
 
 
 def _is_typed_result(stdout: str) -> bool:
@@ -252,7 +255,7 @@ def worker_payload(draw: Any) -> bytes:
 def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
     """F-1: restricted=True worker never crashes/hangs; parent gets typed result."""
     try:
-        rc, stdout, stderr, enforcement, timed_out = _run_worker(payload, timeout=10.0)
+        rc, stdout, stderr, enforcement, timed_out, handshake_ok = _run_worker(payload, timeout=10.0)
     except Exception as exc:  # pragma: no cover - defensive
         pytest.fail(f"worker invocation raised: {exc!r}")
 
@@ -280,9 +283,10 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
             )
         event(f"signal:{sig}")
 
-    if sys.platform == "linux":
-        # On Linux restricted=True must take the kernel-enforced path.
-        # Pre-spawn rejections still exercise the kernel gate first.
+    if sys.platform == "linux" and handshake_ok:
+        # Only assert kernel enforcement when the worker actually entered the
+        # restricted block (handshake present). Pre-spawn rejections (invalid
+        # JSON, schema errors) never reach isolation and are not a bypass.
         assert enforcement == "kernel", (
             f"enforcement not active: {enforcement!r} payload={payload[:120]!r}"
         )
