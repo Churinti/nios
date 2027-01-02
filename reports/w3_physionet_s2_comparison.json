@@ -1,0 +1,215 @@
+{
+  "python_report": "reports/w3_physionet_s2_python.json",
+  "browser_report": "reports/w3_physionet_s2_browser.json",
+  "margin_threshold": 0.05,
+  "abstention_thresholds_tested": [
+    0.55,
+    0.6
+  ],
+  "session": {
+    "summary": {
+      "n_windows": 42,
+      "n_nonfinite": 0,
+      "n_borderline": 7,
+      "n_stable_raw": 35,
+      "n_finite_stable": 35,
+      "borderline_rate": 0.16666666666666666,
+      "W-3a_aligned_ok": 42,
+      "W-3b_prob_ok": 42,
+      "W-3c_finite_stable_class_agree": 35,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.5958866854689977,
+      "prob_diff_max": 4.76837158203125e-07,
+      "confidence_diff_max": 4.76837158203125e-07
+    },
+    "ids": [
+      "s2_ep0000",
+      "s2_ep0001",
+      "s2_ep0002",
+      "s2_ep0003",
+      "s2_ep0004",
+      "s2_ep0005",
+      "s2_ep0006",
+      "s2_ep0007",
+      "s2_ep0008",
+      "s2_ep0009",
+      "s2_ep0010",
+      "s2_ep0011",
+      "s2_ep0012",
+      "s2_ep0013",
+      "s2_ep0014",
+      "s2_ep0015",
+      "s2_ep0016",
+      "s2_ep0017",
+      "s2_ep0018",
+      "s2_ep0019",
+      "s2_ep0020",
+      "s2_ep0021",
+      "s2_ep0022",
+      "s2_ep0023",
+      "s2_ep0024",
+      "s2_ep0025",
+      "s2_ep0026",
+      "s2_ep0027",
+      "s2_ep0028",
+      "s2_ep0029",
+      "s2_ep0030",
+      "s2_ep0031",
+      "s2_ep0032",
+      "s2_ep0033",
+      "s2_ep0034",
+      "s2_ep0035",
+      "s2_ep0036",
+      "s2_ep0037",
+      "s2_ep0038",
+      "s2_ep0039",
+      "s2_ep0040",
+      "s2_ep0041"
+    ],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [
+      {
+        "id": "s2_ep0001",
+        "prob_margin": 0.03598102927207947,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5179905295372009,
+        "browser_confidence": 0.5179904103279114
+      },
+      {
+        "id": "s2_ep0010",
+        "prob_margin": 0.014369666576385498,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5071848630905151,
+        "browser_confidence": 0.5071848630905151
+      },
+      {
+        "id": "s2_ep0012",
+        "prob_margin": 0.03805136680603027,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5190256834030151,
+        "browser_confidence": 0.5190253257751465
+      },
+      {
+        "id": "s2_ep0015",
+        "prob_margin": 0.016026556491851807,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5080133080482483,
+        "browser_confidence": 0.5080131888389587
+      },
+      {
+        "id": "s2_ep0016",
+        "prob_margin": 0.020555227994918823,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5102776288986206,
+        "browser_confidence": 0.5102776885032654
+      },
+      {
+        "id": "s2_ep0019",
+        "prob_margin": 0.022269874811172485,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.511134922504425,
+        "browser_confidence": 0.511134684085846
+      },
+      {
+        "id": "s2_ep0022",
+        "prob_margin": 0.029285281896591187,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5146426558494568,
+        "browser_confidence": 0.5146427154541016
+      }
+    ],
+    "n_stable": 35,
+    "n_borderline": 7,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 42,
+        "agree": 42,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 42,
+        "agree": 42,
+        "disagree": 0
+      }
+    }
+  },
+  "pressure": {
+    "summary": {
+      "n_windows": 0,
+      "n_nonfinite": 0,
+      "n_borderline": 0,
+      "n_stable_raw": 0,
+      "n_finite_stable": 0,
+      "borderline_rate": 0.0,
+      "W-3a_aligned_ok": 0,
+      "W-3b_prob_ok": 0,
+      "W-3c_finite_stable_class_agree": 0,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.0,
+      "prob_diff_max": 0.0,
+      "confidence_diff_max": 0.0
+    },
+    "ids": [],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [],
+    "n_stable": 0,
+    "n_borderline": 0,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      }
+    }
+  },
+  "aggregate": {
+    "total_windows": 42,
+    "total_nonfinite": 0,
+    "total_borderline": 7,
+    "borderline_rate": 0.16666666666666666,
+    "total_class_swaps_in_borderline": 0,
+    "finite_stable_total": 35
+  }
+}

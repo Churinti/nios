@@ -1,0 +1,238 @@
+{
+  "python_report": "reports/w3_physionet_s1_python.json",
+  "browser_report": "reports/w3_physionet_s1_browser.json",
+  "margin_threshold": 0.05,
+  "abstention_thresholds_tested": [
+    0.55,
+    0.6
+  ],
+  "session": {
+    "summary": {
+      "n_windows": 45,
+      "n_nonfinite": 0,
+      "n_borderline": 9,
+      "n_stable_raw": 36,
+      "n_finite_stable": 36,
+      "borderline_rate": 0.2,
+      "W-3a_aligned_ok": 45,
+      "W-3b_prob_ok": 45,
+      "W-3c_finite_stable_class_agree": 36,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.5274472781135389,
+      "prob_diff_max": 5.364418029785156e-07,
+      "confidence_diff_max": 5.364418029785156e-07
+    },
+    "ids": [
+      "s1_ep0000",
+      "s1_ep0001",
+      "s1_ep0002",
+      "s1_ep0003",
+      "s1_ep0004",
+      "s1_ep0005",
+      "s1_ep0006",
+      "s1_ep0007",
+      "s1_ep0008",
+      "s1_ep0009",
+      "s1_ep0010",
+      "s1_ep0011",
+      "s1_ep0012",
+      "s1_ep0013",
+      "s1_ep0014",
+      "s1_ep0015",
+      "s1_ep0016",
+      "s1_ep0017",
+      "s1_ep0018",
+      "s1_ep0019",
+      "s1_ep0020",
+      "s1_ep0021",
+      "s1_ep0022",
+      "s1_ep0023",
+      "s1_ep0024",
+      "s1_ep0025",
+      "s1_ep0026",
+      "s1_ep0027",
+      "s1_ep0028",
+      "s1_ep0029",
+      "s1_ep0030",
+      "s1_ep0031",
+      "s1_ep0032",
+      "s1_ep0033",
+      "s1_ep0034",
+      "s1_ep0035",
+      "s1_ep0036",
+      "s1_ep0037",
+      "s1_ep0038",
+      "s1_ep0039",
+      "s1_ep0040",
+      "s1_ep0041",
+      "s1_ep0042",
+      "s1_ep0043",
+      "s1_ep0044"
+    ],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [
+      {
+        "id": "s1_ep0000",
+        "prob_margin": 0.008668214082717896,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5043340921401978,
+        "browser_confidence": 0.5043340921401978
+      },
+      {
+        "id": "s1_ep0003",
+        "prob_margin": 0.049186110496520996,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5245930552482605,
+        "browser_confidence": 0.524592936038971
+      },
+      {
+        "id": "s1_ep0009",
+        "prob_margin": 0.037461161613464355,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5187305808067322,
+        "browser_confidence": 0.5187305808067322
+      },
+      {
+        "id": "s1_ep0016",
+        "prob_margin": 0.025026589632034302,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.512513279914856,
+        "browser_confidence": 0.512513279914856
+      },
+      {
+        "id": "s1_ep0019",
+        "prob_margin": 0.029835909605026245,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5149179697036743,
+        "browser_confidence": 0.5149183869361877
+      },
+      {
+        "id": "s1_ep0029",
+        "prob_margin": 0.02656179666519165,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5132808685302734,
+        "browser_confidence": 0.5132807493209839
+      },
+      {
+        "id": "s1_ep0030",
+        "prob_margin": 0.04978901147842407,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5248945355415344,
+        "browser_confidence": 0.5248942375183105
+      },
+      {
+        "id": "s1_ep0036",
+        "prob_margin": 0.04546844959259033,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5227342247962952,
+        "browser_confidence": 0.5227342247962952
+      },
+      {
+        "id": "s1_ep0040",
+        "prob_margin": 0.04798060655593872,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5239903330802917,
+        "browser_confidence": 0.5239901542663574
+      }
+    ],
+    "n_stable": 36,
+    "n_borderline": 9,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 45,
+        "agree": 45,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 45,
+        "agree": 45,
+        "disagree": 0
+      }
+    }
+  },
+  "pressure": {
+    "summary": {
+      "n_windows": 0,
+      "n_nonfinite": 0,
+      "n_borderline": 0,
+      "n_stable_raw": 0,
+      "n_finite_stable": 0,
+      "borderline_rate": 0.0,
+      "W-3a_aligned_ok": 0,
+      "W-3b_prob_ok": 0,
+      "W-3c_finite_stable_class_agree": 0,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.0,
+      "prob_diff_max": 0.0,
+      "confidence_diff_max": 0.0
+    },
+    "ids": [],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [],
+    "n_stable": 0,
+    "n_borderline": 0,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      }
+    }
+  },
+  "aggregate": {
+    "total_windows": 45,
+    "total_nonfinite": 0,
+    "total_borderline": 9,
+    "borderline_rate": 0.2,
+    "total_class_swaps_in_borderline": 0,
+    "finite_stable_total": 36
+  }
+}
