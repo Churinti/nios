@@ -52,13 +52,15 @@ def _signal_name(rc: int, timed_out: bool) -> str:
     return "none"
 
 
-def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR0911
+def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR0911, PLR0912
     if category == "ok":
         return "ok"
     if category == "timeout":
         return "timeout"
     if category.startswith("-"):
-        return "cpu_limit"
+        if "XCPU" in category.upper() or "XCPU" in category:
+            return "cpu_limit"
+        return "signal_killed"
     if category == "MemoryError":
         return "memory_error"
     if category == "malformed":
@@ -86,10 +88,11 @@ def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR09
             or "not found" in low
         ):
             return "module_error"
-        if "non-finite" in low:
-            return "validation_error"
-        return "unknown"
-    return "unknown"
+        if "non-finite" in low or "json" in low or "valueerror" in low or "typeerror" in low:
+            if "consent" not in low:
+                return "validation_error"
+        return "internal_error"
+    return "internal_error"
 
 
 def _module_executed(category: str, reason: str) -> bool:

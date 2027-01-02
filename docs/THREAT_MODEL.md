@@ -117,13 +117,15 @@ o isolamento permanece apenas em nível de processo.
   permite `clone` somente com `CLONE_THREAD`. `clone3` retorna `ENOSYS` para
   que a glibc caia no `clone` filtrado. `vfork` e `clone` sem
   `CLONE_THREAD` terminam o processo (`KILL_PROCESS`).
-- **io_uring:** as operações do io_uring **não passam pelo filtro seccomp**.
-  Os hooks do Landlock continuam valendo para a abertura de arquivos. O
-  bloqueio das syscalls `io_uring_setup`/`enter`/`register` é defesa em
-  profundidade contra esse desvio do seccomp, não uma correção do Landlock.
-- **ptrace (101), process_vm_readv (310), process_vm_writev (311):** o
-  Landlock já impede que um processo restrito acesse outro processo fora do
-  seu domínio, inclusive via `process_vm_*`. A denylist é defesa em
+- **io_uring:** as operações do io_uring **não passam pelo filtro seccomp**
+  em alguns caminhos; o bloqueio das syscalls `io_uring_setup`/`enter`/
+  `register` é a defesa **primária** contra bypass do filtro seccomp (o
+  Landlock atua como segunda camada em VFS/TCP). Sem o bloqueio no seccomp,
+  um atacante poderia usar io_uring para contornar a denylist de syscalls.
+- **ptrace (101), process_vm_readv (310), process_vm_writev (311):** bloqueados
+  pelo filtro seccomp em conjunto com `PR_SET_NO_NEW_PRIVS` (que impede ganho
+  de privilégio). O Landlock atua como segunda camada em VFS/TCP, mas não é
+  o mecanismo que impede ptrace/process_vm. A denylist é defesa em
   profundidade e permanece ativa.
 - **Landlock:** ABI obtida via syscall 444 (`landlock_create_ruleset`) com a
   flag de versão (`LANDLOCK_CREATE_RULESET_VERSION`), não via `uname` nem
@@ -140,6 +142,18 @@ o isolamento permanece apenas em nível de processo.
   `enforcement`, `landlock_abi` e `layers`, e faz `flush` antes de importar
   o módulo. No Linux, se o enforcement falhar, o worker aborta sem importar
   o módulo (fail-closed).
+- **Limitação da denylist:** a denylist de syscalls é uma lista finita e não
+  cobre syscalls futuras do kernel; novas syscalls podem escapar até serem
+  adicionadas. O Landlock (VFS/TCP) é a segunda camada, mas não substitui
+  uma política de allowlist.
+- **Fronteira pre_spawn vs kernel:** rejeições pré-spawn (JSON inválido,
+  schema, arquivo inexistente) ocorrem antes do handshake e não exercitam o
+  sandbox; elas são reportadas como `enforcement:pre_spawn` (não `process`),
+  para não sugerir que um subprocesso rodou sem filtro. Apenas após o
+  handshake válido vale o claim `enforcement:kernel`.
+- **Spec formal:** `docs/formal/NIOS_SandboxExecution.tla` modela a máquina de
+  estados; **a spec formal não foi verificada por model checker** (TLC) nesta
+  versão.
 - **Escopo do claim:** Linux x86_64 apenas. Outras arquiteturas/plataformas
   não recebem o claim de isolamento de kernel. Em Linux aarch64 os módulos
   não executam, porque a tabela de syscalls não foi validada.

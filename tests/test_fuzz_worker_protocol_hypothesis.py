@@ -28,6 +28,8 @@ from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
+FIXTURES_DIR = ROOT / "tests" / "fuzz_fixtures"
+HAPPY_APP_PATH = str((FIXTURES_DIR / "happy_app.py").resolve())
 
 # Keep the run short enough for the quality gate but still exercise shrinking.
 FUZZ_SETTINGS = settings(
@@ -147,14 +149,18 @@ def _signal_name(rc: int, timed_out: bool) -> str:
     return "none"
 
 
-def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR0911
+def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR0911, PLR0912
     """Derive a coarse reason code from a classified outcome."""
     if category == "ok":
         return "ok"
     if category == "timeout":
         return "timeout"
     if category.startswith("-") or category in ("SIGKILL", "SIGXCPU", "SIGSYS"):
-        return "cpu_limit" if "XCPU" in category or "KILL" in category else "signal"
+        if "XCPU" in category:
+            return "cpu_limit"
+        if "KILL" in category:
+            return "signal_killed"
+        return "signal_killed"
     if category == "MemoryError":
         return "memory_error"
     if category == "malformed":
@@ -182,13 +188,19 @@ def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR09
             or "not found" in low
         ):
             return "module_error"
-        if "non-finite" in low or "json" in low or "valueerror" in low:
+        if "non-finite" in low or "json" in low or "valueerror" in low or "typeerror" in low:
             # ValueError from consent is already caught above; remaining ValueErrors
             # are treated as validation errors.
             if "consentlevel" not in low and "consent" not in low:
                 return "validation_error"
-        return "unknown"
-    return "unknown"
+        if "timeout" in low:
+            return "timeout"
+        if "sigkill" in low or "signal" in low:
+            return "signal_killed"
+        if "memoryerror" in low:
+            return "memory_error"
+        return "internal_error"
+    return "internal_error"
 
 
 # Strategies for the worker input.
@@ -202,8 +214,55 @@ _jsonish_strategy = st.one_of(
 )
 
 
+_nested_value = st.recursive(
+    st.one_of(
+        st.text(max_size=16),
+        st.integers(-5, 5),
+        st.floats(allow_nan=False, allow_infinity=True, width=32),
+        st.booleans(),
+        st.none(),
+    ),
+    lambda children: st.one_of(
+        st.dictionaries(st.text(max_size=6), children, max_size=4),
+        st.lists(children, max_size=4),
+    ),
+    max_leaves=12,
+)
+
+
 @st.composite
 def worker_payload(draw: Any) -> bytes:
+    # ~20% happy path mixed in with the hostile generator.
+    if draw(st.sampled_from(["happy"] + ["hostile"] * 4)) == "happy":
+        obj = {
+            "restricted": True,
+            "isolation": "auto",
+            "module_file": HAPPY_APP_PATH,
+            "module_name": "happy_app",
+            "function": "handle",
+            "packet": {
+                "intent": draw(st.text(max_size=32)),
+                "context": draw(
+                    st.dictionaries(st.text(max_size=8), _nested_value, max_size=6)
+                ),
+                "user_id": draw(st.text(max_size=16)),
+            },
+            "user_id": draw(st.text(max_size=16)),
+            "limits": draw(
+                st.sampled_from(
+                    [
+                        {},
+                        {"cpu_seconds": 1, "memory_mb": 64, "max_fds": 32},
+                        {"cpu_seconds": 1, "memory_mb": 256, "max_fds": 64},
+                    ]
+                )
+            ),
+        }
+        # Move user_id out of packet (packet has no user_id field) but keep fuzzing.
+        packet = obj["packet"]
+        packet.pop("user_id", None)
+        return json.dumps(obj, allow_nan=True).encode("utf-8")
+
     kind = draw(st.integers(0, 4))
     if kind == 0:
         return b""
@@ -263,7 +322,8 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
     reason = _reason_code(category, stdout, stderr)
     sig_name = _signal_name(rc, timed_out)
     event(f"result:{category}")
-    event(f"enforcement:{enforcement}")
+    enforcement_label = enforcement if handshake_ok else "pre_spawn"
+    event(f"enforcement:{enforcement_label}")
     event(f"handshake:{'yes' if handshake_ok else 'no'}")
     event(f"signal:{sig_name}")
     event(f"reason:{reason}")
