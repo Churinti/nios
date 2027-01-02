@@ -1,0 +1,25 @@
+{
+  "channels": [
+    "C3",
+    "C4",
+    "Cz",
+    "FC3",
+    "FC4",
+    "CP3",
+    "CP4"
+  ],
+  "labels": [
+    "left_hand",
+    "right_hand"
+  ],
+  "sampling_rate": 250.0,
+  "window_seconds": 4.004,
+  "window_samples": 1001,
+  "abstention_threshold": null,
+  "sha256": "f09f2b4017dceeff8239ce1c11e93a9d08b8ef487c26be65d3ea841fc2583fc9",
+  "input_shape": [
+    1,
+    7,
+    null
+  ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "nios-dsp"
+version = "3.4.0"
+edition = "2021"
+license = "MIT"
+description = "DSP pre-ONNX for WASM/browser execution (ring buffer, channel routing, frozen whitener)."
+
+[lib]
+name = "nios_dsp"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+wasm-bindgen = { version = "0.2", optional = true }

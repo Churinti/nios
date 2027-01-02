@@ -5,7 +5,7 @@
   "found_in_commit": "10593d1",
   "found_by": "manual",
   "expected": {
-    "outcome": "sigxcpu_or_sigkill",
+    "outcome": "-SIGXCPU",
     "enforcement": "kernel",
     "module_executed": true,
     "reason_code": "cpu_limit"

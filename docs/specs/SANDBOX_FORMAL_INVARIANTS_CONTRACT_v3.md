@@ -61,7 +61,7 @@ Entries live in `tests/fuzz_corpus/worker_protocol/*.json` with schema_version
 `found_in_commit`, `found_by`, `expected`, `notes`.
 
 `expected` is an object with:
-- `outcome`: classified result (`ok`, `structured_error`, `sigxcpu_or_sigkill`, ...).
+- `outcome`: classified result (`ok`, `structured_error`, `-SIGXCPU`, `-SIGKILL`, ...).
 - `enforcement`: `kernel` on Linux (optional on other platforms).
 - `module_executed`: boolean.
 - `reason_code`: coarse reason (`ok`, `cpu_limit`, `module_error`,

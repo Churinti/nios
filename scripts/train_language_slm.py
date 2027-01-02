@@ -28,7 +28,12 @@ from onnx import TensorProto, helper, numpy_helper
 from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 
-from nios.modules.language import FEATURE_DIM, INTENT_LABELS, LanguageModule, vectorize_text
+from nios.modules.language import (
+    FEATURE_DIM,
+    INTENT_LABELS,
+    LanguageModule,
+    vectorize_text,
+)
 
 DEFAULT_OUTPUT = ROOT / "models" / "language_slm.onnx"
 ONNX_OPSET = 17

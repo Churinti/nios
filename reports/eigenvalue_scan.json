@@ -1,0 +1,345 @@
+[
+  {
+    "name": "eigmin_lam=1.00e+00",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.023542554077895184
+  },
+  {
+    "name": "eigmin_lam=5.62e-01",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.016880741134927102
+  },
+  {
+    "name": "eigmin_lam=3.16e-01",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.010248282728736513
+  },
+  {
+    "name": "eigmin_lam=1.78e-01",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.003721769219032889
+  },
+  {
+    "name": "eigmin_lam=1.00e-01",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.002622601905396038
+  },
+  {
+    "name": "eigmin_lam=5.62e-02",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.0087196052627031
+  },
+  {
+    "name": "eigmin_lam=3.16e-02",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.01450703390653496
+  },
+  {
+    "name": "eigmin_lam=1.78e-02",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.01988846099585595
+  },
+  {
+    "name": "eigmin_lam=1.00e-02",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.024172025943516084
+  },
+  {
+    "name": "eigmin_lam=5.62e-03",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.025674163415854878
+  },
+  {
+    "name": "eigmin_lam=3.16e-03",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.02324578209073369
+  },
+  {
+    "name": "eigmin_lam=1.78e-03",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.017188530237605915
+  },
+  {
+    "name": "eigmin_lam=1.00e-03",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.008558541425583432
+  },
+  {
+    "name": "eigmin_lam=5.62e-04",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.0016118196697667009
+  },
+  {
+    "name": "eigmin_lam=3.16e-04",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.012519859123241966
+  },
+  {
+    "name": "eigmin_lam=1.78e-04",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.023660935817289425
+  },
+  {
+    "name": "eigmin_lam=1.00e-04",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.03470061357866927
+  },
+  {
+    "name": "eigmin_lam=5.62e-05",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.045457601266916
+  },
+  {
+    "name": "eigmin_lam=3.16e-05",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.05577265759321881
+  },
+  {
+    "name": "eigmin_lam=1.78e-05",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.06554528388985847
+  },
+  {
+    "name": "eigmin_lam=1.00e-05",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.07464235986830536
+  },
+  {
+    "name": "eigmin_lam=5.62e-06",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.08293576372157829
+  },
+  {
+    "name": "eigmin_lam=3.16e-06",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.0902336314417578
+  },
+  {
+    "name": "eigmin_lam=1.78e-06",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.09634859556755851
+  },
+  {
+    "name": "eigmin_lam=1.00e-06",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.10117177352613238
+  },
+  {
+    "name": "eigmin_lam=5.62e-07",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.1046952372263866
+  },
+  {
+    "name": "eigmin_lam=3.16e-07",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.10710576200182004
+  },
+  {
+    "name": "eigmin_lam=1.78e-07",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.10864926593209134
+  },
+  {
+    "name": "eigmin_lam=1.00e-07",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.10958964422122486
+  },
+  {
+    "name": "eigmin_lam=5.62e-08",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11014537914380038
+  },
+  {
+    "name": "eigmin_lam=3.16e-08",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11046159785332027
+  },
+  {
+    "name": "eigmin_lam=1.78e-08",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11064841090276673
+  },
+  {
+    "name": "eigmin_lam=1.00e-08",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11075011160523379
+  },
+  {
+    "name": "eigmin_lam=5.62e-09",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11080919095494154
+  },
+  {
+    "name": "eigmin_lam=3.16e-09",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11084530296350717
+  },
+  {
+    "name": "eigmin_lam=1.78e-09",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.1108640759203714
+  },
+  {
+    "name": "eigmin_lam=1.00e-09",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11087185656505497
+  },
+  {
+    "name": "eigmin_lam=5.62e-10",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11088058872003581
+  },
+  {
+    "name": "eigmin_lam=3.16e-10",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11088393322752216
+  },
+  {
+    "name": "eigmin_lam=1.78e-10",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.11088581432485756
+  },
+  {
+    "name": "eigmin_lam=1.00e-10",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.1108840857176496
+  },
+  {
+    "name": "scale=1e-06",
+    "onnx_label": 0,
+    "exact_label": 0,
+    "swap": false,
+    "prob_diff": 0.01153409187356764
+  },
+  {
+    "name": "scale=1e-03",
+    "onnx_label": 0,
+    "exact_label": 0,
+    "swap": false,
+    "prob_diff": 0.011510724740954855
+  },
+  {
+    "name": "scale=1e+00",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.02169276185290564
+  },
+  {
+    "name": "scale=1e+03",
+    "onnx_label": 0,
+    "exact_label": 1,
+    "swap": true,
+    "prob_diff": NaN
+  },
+  {
+    "name": "scale=1e+06",
+    "onnx_label": 0,
+    "exact_label": 1,
+    "swap": true,
+    "prob_diff": NaN
+  },
+  {
+    "name": "flat_channel",
+    "onnx_label": 1,
+    "exact_label": 1,
+    "swap": false,
+    "prob_diff": 0.15579712608690754
+  },
+  {
+    "name": "common_average_ref",
+    "onnx_label": 1,
+    "exact_label": 0,
+    "swap": true,
+    "prob_diff": 0.15859068717889757
+  },
+  {
+    "name": "downweighted_channel",
+    "onnx_label": 0,
+    "exact_label": 0,
+    "swap": false,
+    "prob_diff": 0.1456228116211158
+  }
+]

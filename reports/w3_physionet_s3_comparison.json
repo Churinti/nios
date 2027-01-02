@@ -1,0 +1,228 @@
+{
+  "python_report": "reports/w3_physionet_s3_python.json",
+  "browser_report": "reports/w3_physionet_s3_browser.json",
+  "margin_threshold": 0.05,
+  "abstention_thresholds_tested": [
+    0.55,
+    0.6
+  ],
+  "session": {
+    "summary": {
+      "n_windows": 45,
+      "n_nonfinite": 0,
+      "n_borderline": 8,
+      "n_stable_raw": 37,
+      "n_finite_stable": 37,
+      "borderline_rate": 0.17777777777777778,
+      "W-3a_aligned_ok": 45,
+      "W-3b_prob_ok": 45,
+      "W-3c_finite_stable_class_agree": 37,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.5602642676062095,
+      "prob_diff_max": 5.662441253662109e-07,
+      "confidence_diff_max": 5.364418029785156e-07
+    },
+    "ids": [
+      "s3_ep0000",
+      "s3_ep0001",
+      "s3_ep0002",
+      "s3_ep0003",
+      "s3_ep0004",
+      "s3_ep0005",
+      "s3_ep0006",
+      "s3_ep0007",
+      "s3_ep0008",
+      "s3_ep0009",
+      "s3_ep0010",
+      "s3_ep0011",
+      "s3_ep0012",
+      "s3_ep0013",
+      "s3_ep0014",
+      "s3_ep0015",
+      "s3_ep0016",
+      "s3_ep0017",
+      "s3_ep0018",
+      "s3_ep0019",
+      "s3_ep0020",
+      "s3_ep0021",
+      "s3_ep0022",
+      "s3_ep0023",
+      "s3_ep0024",
+      "s3_ep0025",
+      "s3_ep0026",
+      "s3_ep0027",
+      "s3_ep0028",
+      "s3_ep0029",
+      "s3_ep0030",
+      "s3_ep0031",
+      "s3_ep0032",
+      "s3_ep0033",
+      "s3_ep0034",
+      "s3_ep0035",
+      "s3_ep0036",
+      "s3_ep0037",
+      "s3_ep0038",
+      "s3_ep0039",
+      "s3_ep0040",
+      "s3_ep0041",
+      "s3_ep0042",
+      "s3_ep0043",
+      "s3_ep0044"
+    ],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [
+      {
+        "id": "s3_ep0007",
+        "prob_margin": 0.00418815016746521,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5020940899848938,
+        "browser_confidence": 0.502094030380249
+      },
+      {
+        "id": "s3_ep0010",
+        "prob_margin": 0.04512891173362732,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5225644707679749,
+        "browser_confidence": 0.522564172744751
+      },
+      {
+        "id": "s3_ep0014",
+        "prob_margin": 0.04583078622817993,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5229154229164124,
+        "browser_confidence": 0.5229153037071228
+      },
+      {
+        "id": "s3_ep0021",
+        "prob_margin": 0.004112690687179565,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.502056360244751,
+        "browser_confidence": 0.5020560026168823
+      },
+      {
+        "id": "s3_ep0024",
+        "prob_margin": 0.006673455238342285,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5033367276191711,
+        "browser_confidence": 0.503336489200592
+      },
+      {
+        "id": "s3_ep0033",
+        "prob_margin": 0.005022227764129639,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.5025111436843872,
+        "browser_confidence": 0.5025108456611633
+      },
+      {
+        "id": "s3_ep0035",
+        "prob_margin": 0.04588121175765991,
+        "python_label": "right_hand",
+        "browser_label": "right_hand",
+        "python_final": "right_hand",
+        "browser_final": "right_hand",
+        "python_confidence": 0.5229406356811523,
+        "browser_confidence": 0.5229406952857971
+      },
+      {
+        "id": "s3_ep0036",
+        "prob_margin": 0.016030967235565186,
+        "python_label": "left_hand",
+        "browser_label": "left_hand",
+        "python_final": "left_hand",
+        "browser_final": "left_hand",
+        "python_confidence": 0.508015513420105,
+        "browser_confidence": 0.5080155730247498
+      }
+    ],
+    "n_stable": 37,
+    "n_borderline": 8,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 45,
+        "agree": 45,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 45,
+        "agree": 45,
+        "disagree": 0
+      }
+    }
+  },
+  "pressure": {
+    "summary": {
+      "n_windows": 0,
+      "n_nonfinite": 0,
+      "n_borderline": 0,
+      "n_stable_raw": 0,
+      "n_finite_stable": 0,
+      "borderline_rate": 0.0,
+      "W-3a_aligned_ok": 0,
+      "W-3b_prob_ok": 0,
+      "W-3c_finite_stable_class_agree": 0,
+      "class_disagree_total": 0,
+      "class_disagree_stable (must be 0)": 0,
+      "class_swaps_in_borderline": 0,
+      "max_margin_with_swap": null,
+      "abstain_disagree_total": 0,
+      "aligned_combined_max": 0.0,
+      "prob_diff_max": 0.0,
+      "confidence_diff_max": 0.0
+    },
+    "ids": [],
+    "class_disagree": [],
+    "class_swap_borderline": [],
+    "abstain_disagree": [],
+    "bad_class_disagree_stable": [],
+    "borderline_list": [],
+    "n_stable": 0,
+    "n_borderline": 0,
+    "n_nonfinite": 0,
+    "abstention_replay": {
+      "0.55": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      },
+      "0.6": {
+        "total": 0,
+        "agree": 0,
+        "disagree": 0
+      }
+    }
+  },
+  "aggregate": {
+    "total_windows": 45,
+    "total_nonfinite": 0,
+    "total_borderline": 8,
+    "borderline_rate": 0.17777777777777778,
+    "total_class_swaps_in_borderline": 0,
+    "finite_stable_total": 37
+  }
+}

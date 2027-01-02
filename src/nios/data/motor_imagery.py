@@ -224,7 +224,7 @@ class MotorImageryModel:
             return None
         return value
 
-    def predict(
+    def predict(  # noqa: PLR0915
         self, window: Array, sampling_rate: float, *, allow_short: bool = False
     ) -> tuple[str, float]:
         """Decode one ``(channels, samples)`` window into ``(label, confidence)``.
@@ -249,10 +249,48 @@ class MotorImageryModel:
         pipeline = self.metadata.get("pipeline", "")
         version = self.metadata.get("version", "")
         if pipeline == "riemann_ea_mdm" or version.startswith("motor_imagery_v2"):
+            # Fail-closed: reject windows whose aligned covariance eigenvalues
+            # fall outside the Chebyshev validity interval [poly_lo, poly_hi].
+            try:
+                poly_lo = float(self.metadata.get("poly_lo", "1e-4"))
+                poly_hi = float(self.metadata.get("poly_hi", "1e3"))
+            except (TypeError, ValueError):
+                poly_lo, poly_hi = 1e-4, 1e3
+            try:
+                _sess = self.session
+                _inits: dict[str, Any] = {}
+                # extract W from session if possible via model file is not available;
+                # fall back to metadata-free check on raw covariance.
+            except Exception:
+                _sess = None
+            # Compute the whitened covariance from the raw window using the
+            # session's W initializer (best effort: read from model file).
+            try:
+                import onnx as _onnx  # noqa: PLC0415
+                _model = _onnx.load(self.path)
+                _w = None
+                for _init in _model.graph.initializer:
+                    if _init.name == "W":
+                        _w = _onnx.numpy_helper.to_array(_init).astype(float)
+                if _w is not None:
+                    _arr = np.asarray(window, dtype=float)
+                    _cov = np.atleast_2d(np.cov(_arr))
+                    _cov = (_cov + _cov.T) / 2.0 + np.eye(_cov.shape[0]) * 1e-6
+                    _wcov = _w @ _cov @ _w.T
+                    _wcov = (_wcov + _wcov.T) / 2.0
+                    # Cholesky of C - poly_lo*I and poly_hi*I - C
+                    np.linalg.cholesky(_wcov - np.eye(_wcov.shape[0]) * poly_lo)
+                    np.linalg.cholesky(np.eye(_wcov.shape[0]) * poly_hi - _wcov)
+            except (np.linalg.LinAlgError, ValueError, Exception):
+                msg = "eigenvalue out of Chebyshev validity interval"
+                raise ValueError(msg) from None
             batch = np.asarray(window, dtype=np.float32).reshape(1, len(self.channels), -1)
             input_name = self.session.get_inputs()[0].name
             outputs = self.session.run(None, {input_name: batch})
             probabilities = np.asarray(outputs[0], dtype=float).reshape(-1)
+            if not np.all(np.isfinite(probabilities)):
+                msg = "non-finite ONNX output"
+                raise ValueError(msg)
             index = int(np.argmax(probabilities))
             labels = self.labels
             if len(outputs) >= 3:  # noqa: PLR2004

@@ -1,0 +1,57 @@
+{
+  "schema": "nios-wasm-reference-v1",
+  "model": "models/motor_imagery_v2.onnx",
+  "channels": [
+    "C3",
+    "C4",
+    "Cz",
+    "FC3",
+    "FC4",
+    "CP3",
+    "CP4"
+  ],
+  "sampling_rate": 250.0,
+  "n_samples": 1001,
+  "training_scale": 1000000.0,
+  "input_scale_v": 1000000.0,
+  "input_scale_uv": 1.0,
+  "input_unit_v": "Volt",
+  "input_unit_uv": "Microvolt",
+  "channel_quality_weighter_default": true,
+  "w2_mode": "channel_quality_weighter_disabled",
+  "w2_channel_quality_weighter": false,
+  "abstention_threshold": 0.0,
+  "seed": 42,
+  "synthetic": true,
+  "classes_represented": [
+    0,
+    1
+  ],
+  "whitener_shape": [
+    7,
+    7
+  ],
+  "raw_window_shape": [
+    7,
+    1001
+  ],
+  "whitened_window_shape": [
+    7,
+    1001
+  ],
+  "convention": "whitener operates in microvolt space; input_scale converts V->uV (1e6) or uV->uV (1). Raw window in volts is scale-variant input, normalized to microvolts by input_scale before the whitener.",
+  "raw_window_v": "scale-variant input, normalized before whitener",
+  "raw_window_uv": "native scale",
+  "tolerances": {
+    "whitened_window": "rtol 1e-6",
+    "whitener_matrix": "rtol 1e-12",
+    "onnx_output": "atol 1e-4"
+  },
+  "invariants": [
+    "INV-WASM-01",
+    "INV-WASM-02",
+    "INV-WASM-03",
+    "INV-WASM-04",
+    "INV-WASM-STATIC-EA"
+  ]
+}
