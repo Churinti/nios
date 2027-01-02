@@ -69,7 +69,7 @@ CANONICAL_REPORTS = (
 PHASE1_NODEIDS = ("tests/test_v3_transport.py::", "tests/test_v3_hyperscanning.py::")
 N_P3 = 35
 N_P4 = 35
-BASELINE_TOTAL = 1585  # updated (F-1: +1 hypothesis fuzz test)
+BASELINE_TOTAL = 1586  # updated (F-2: +1 corpus replay test)
 SESSION_NONCE = 0x9E3779B97F4A7C15
 UINT64_MAX = (1 << 64) - 1
 

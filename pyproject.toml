@@ -254,7 +254,7 @@ filterwarnings = [
 "nios.marketplace.builtin_apps.intent_commander" = ["manifest.json", "checksum.txt"]
 
 [tool.coverage.run]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py", "src/nios/marketplace/isolation/linux_enforcer.py"]
 
 [tool.coverage.report]
-omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py"]
+omit = ["src/nios/kernel/meta_scheduler.py", "src/nios/security/keyring.py", "src/nios/labs/*", "src/nios/foundation/cbramod_backend.py", "src/nios/marketplace/isolation/linux_enforcer.py"]

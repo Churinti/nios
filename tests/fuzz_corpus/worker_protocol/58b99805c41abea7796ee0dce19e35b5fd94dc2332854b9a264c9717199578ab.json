@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "payload_b64": "eyJyZXN0cmljdGVkIjogdHJ1ZSwgImlzb2xhdGlvbiI6ICJhdXRvIiwgIm1vZHVsZV9maWxlIjogImNwdV9idXJuLnB5IiwgIm1vZHVsZV9uYW1lIjogImNwdV9idXJuIiwgImZ1bmN0aW9uIjogImhhbmRsZSIsICJwYWNrZXQiOiB7ImludGVudCI6ICJidXJuIn0sICJ1c2VyX2lkIjogInUiLCAibGltaXRzIjogeyJjcHVfc2Vjb25kcyI6IDEsICJtZW1vcnlfbWIiOiA2NCwgIm1heF9mZHMiOiAzMn19",
+  "hypothesis_seed": null,
+  "found_in_commit": "10593d1",
+  "found_by": "manual",
+  "expected": "sigxcpu_or_sigkill",
+  "notes": "restricted=true + cpu_seconds=1"
+}

@@ -49,14 +49,23 @@ jobs:
           PYTHONPATH: src
         run: |
           printf '[run]\nomit =\n[report]\nomit =\n' > /tmp/coveragerc
-          python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=85 -o addopts="" --junitxml=$RUNNER_TEMP/escape.xml
+          python -m pytest tests/test_sandbox_passo1.py tests/test_sandbox_worker.py tests/test_sandbox_escape_matrix.py tests/test_marketplace.py -q -p no:cacheprovider --cov=nios.marketplace.isolation.linux_enforcer --cov-config=/tmp/coveragerc --cov-report=term-missing --cov-report=json:$RUNNER_TEMP/linux_enforcer_coverage.json --cov-fail-under=95 -o addopts="" --junitxml=$RUNNER_TEMP/escape.xml
 
       - name: Fuzz worker protocol (F-1)
         env:
           PYTHONPATH: src
           NIOS_FUZZ_MAX_EXAMPLES: "500"
         run: |
-          timeout 90 python -m pytest tests/test_fuzz_worker_protocol_hypothesis.py -q -p no:cacheprovider -o addopts="" --junitxml=$RUNNER_TEMP/fuzz.xml
+          timeout 90 python -m pytest tests/test_fuzz_worker_protocol_hypothesis.py -q -p no:cacheprovider -o addopts="" --hypothesis-show-statistics --junitxml=$RUNNER_TEMP/fuzz.xml
+
+      - name: Upload fuzz repros
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-repros
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Finalize evidence
         run: |

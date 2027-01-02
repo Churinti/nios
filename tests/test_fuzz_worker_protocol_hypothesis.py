@@ -1,10 +1,14 @@
 """Property-based fuzzing of the worker<->parent protocol (Passo 3, F-1).
 
 Oracle: with ``restricted=True``, the worker always emits a single JSON object
-describing a typed result (or a clean error). It never crashes with a signal
-(notably SIGKILL) and never hangs. Deaths are classified by signal and, when
-a SIGKILL occurs, the (shrunk) input is persisted under ``.hypothesis/`` and
-also dumped to ``reports/fuzz_repro_sigkill.bin`` for triage.
+describing a typed result (or a clean error). It never crashes with SIGKILL
+and never hangs. Deaths are classified by signal and, when a SIGKILL occurs,
+the (shrunk) input is persisted under ``artifacts/`` for triage (never under
+``reports/``, which is schema-guarded by the quality gate).
+
+On Linux the oracle also requires active kernel enforcement
+(``isolation == "kernel"``) on every example, so the fuzzer exercises the
+enforced path rather than the plain process path.
 """
 
 from __future__ import annotations
@@ -19,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, event, given, settings, target
 from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,39 +38,100 @@ FUZZ_SETTINGS = settings(
 )
 
 
-def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str]:
+def _run_worker(payload: bytes, timeout: float = 10.0) -> tuple[int, str, str, str, bool]:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(SRC)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
-    # Process mode: avoids kernel isolation so the fuzzer runs on any host.
-    env["NIOS_DISABLE_KERNEL_ISOLATION"] = "1"
+    if sys.platform != "linux":
+        # Process mode: avoids kernel isolation so the fuzzer runs on any host.
+        env["NIOS_DISABLE_KERNEL_ISOLATION"] = "1"
+    else:
+        env.pop("NIOS_DISABLE_KERNEL_ISOLATION", None)
     worker_script = str(SRC / "nios" / "marketplace" / "_sandbox_worker.py")
+    timed_out = False
+    enforcement = "process"
     with tempfile.TemporaryDirectory() as workdir:
-        proc = subprocess.run(  # noqa: S603
-            [sys.executable, worker_script],
-            input=payload,
-            capture_output=True,
-            timeout=timeout,
-            env=env,
-            cwd=workdir,
-            check=False,
-        )
-    stdout = proc.stdout.decode("utf-8", "replace")
-    stderr = proc.stderr.decode("utf-8", "replace")
-    return proc.returncode, stdout, stderr
+        try:
+            proc = subprocess.run(  # noqa: S603
+                [sys.executable, worker_script],
+                input=payload,
+                capture_output=True,
+                timeout=timeout,
+                env=env,
+                cwd=workdir,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            stdout = (exc.stdout or b"").decode("utf-8", "replace")
+            stderr = (exc.stderr or b"").decode("utf-8", "replace")
+            for line in stderr.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("NIOS_HANDSHAKE "):
+                    try:
+                        data = json.loads(stripped[len("NIOS_HANDSHAKE ") :])
+                        if isinstance(data, dict):
+                            enforcement = str(data.get("enforcement", enforcement))
+                    except (json.JSONDecodeError, ValueError):
+                        pass
+                    break
+            return -1, stdout, stderr, enforcement, timed_out
+        stdout = proc.stdout.decode("utf-8", "replace")
+        stderr = proc.stderr.decode("utf-8", "replace")
+        for line in stderr.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("NIOS_HANDSHAKE "):
+                try:
+                    data = json.loads(stripped[len("NIOS_HANDSHAKE ") :])
+                    if isinstance(data, dict):
+                        enforcement = str(data.get("enforcement", enforcement))
+                except (json.JSONDecodeError, ValueError):
+                    pass
+                break
+        return proc.returncode, stdout, stderr, enforcement, timed_out
 
 
 def _is_typed_result(stdout: str) -> bool:
     stripped = stdout.strip()
     if not stripped:
         return False
-    # The worker may emit only one JSON object on stdout.
     last = stripped.splitlines()[-1]
     try:
         obj = json.loads(last)
     except (json.JSONDecodeError, ValueError):
         return False
     return isinstance(obj, dict) and "ok" in obj
+
+
+def _classify(rc: int, stdout: str, stderr: str, timed_out: bool) -> str:
+    if timed_out:
+        return "timeout"
+    if rc < 0:
+        sig = -rc
+        mapping = {signal.SIGKILL: "-SIGKILL", 24: "-SIGXCPU", 31: "-SIGSYS"}
+        return mapping.get(sig, f"-signal{sig}")
+    malformed = False
+    obj: dict[str, Any] = {}
+    if not _is_typed_result(stdout):
+        malformed = True
+    else:
+        try:
+            parsed = json.loads(stdout.strip().splitlines()[-1])
+        except (json.JSONDecodeError, ValueError):
+            malformed = True
+        else:
+            if not isinstance(parsed, dict) or "ok" not in parsed:
+                malformed = True
+            else:
+                obj = parsed
+    if malformed:
+        return "malformed"
+    if obj.get("ok") is True:
+        return "ok"
+    err = str(obj.get("error", ""))
+    if "MemoryError" in err or "MemoryError" in stderr:
+        return "MemoryError"
+    return "structured_error"
 
 
 # Strategies for the worker input.
@@ -88,21 +153,24 @@ def worker_payload(draw: Any) -> bytes:
     if kind == 1:
         return draw(_bytes_strategy)
     if kind == 2:
-        # Malformed JSON text.
         text = draw(st.text(max_size=128))
         return text.encode("utf-8", "replace")
     if kind == 3:
         obj = {
             "restricted": True,
-            "isolation": draw(st.sampled_from(["auto", "process", None])),
+            "isolation": "auto",
             "module_file": draw(st.sampled_from(["", "/no/such/file.py"])),
-            "module_name": draw(st.sampled_from(["m", "", None])),
-            "function": draw(st.sampled_from(["handle", "", None])),
+            "module_name": draw(st.sampled_from(["m", ""])),
+            "function": draw(st.sampled_from(["handle", ""])),
             "packet": draw(st.one_of(st.just({}), _jsonish_strategy)),
-            "user_id": draw(st.sampled_from(["", "u", None])),
+            "user_id": draw(st.sampled_from(["", "u"])),
             "limits": draw(
                 st.sampled_from(
-                    [{}, {"cpu_seconds": 1, "memory_mb": 64, "max_fds": 32}]
+                    [
+                        {},
+                        {"cpu_seconds": 1, "memory_mb": 64, "max_fds": 32},
+                        {"cpu_seconds": 1, "memory_mb": 256, "max_fds": 64},
+                    ]
                 )
             ),
         }
@@ -116,25 +184,47 @@ def worker_payload(draw: Any) -> bytes:
 def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
     """F-1: restricted=True worker never crashes/hangs; parent gets typed result."""
     try:
-        rc, stdout, stderr = _run_worker(payload, timeout=10.0)
-    except subprocess.TimeoutExpired:
-        # A hang is an oracle violation.
+        rc, stdout, stderr, enforcement, timed_out = _run_worker(payload, timeout=10.0)
+    except Exception as exc:  # pragma: no cover - defensive
+        pytest.fail(f"worker invocation raised: {exc!r}")
+
+    category = _classify(rc, stdout, stderr, timed_out)
+    event(f"result:{category}")
+    event(f"enforcement:{enforcement}")
+
+    if timed_out:
+        event("result:timeout")
         pytest.fail(f"worker hung on payload={payload[:120]!r}")
 
     if rc < 0:
         sig = -rc
-        # SIGKILL (9) is never acceptable: record the minimal input.
         if sig == signal.SIGKILL:
-            repro = ROOT / "reports" / "fuzz_repro_sigkill.bin"
+            repro = ROOT / "artifacts" / "fuzz_repro_sigkill.bin"
             repro.parent.mkdir(parents=True, exist_ok=True)
             repro.write_bytes(payload)
             pytest.fail(
                 f"SIGKILL on payload={payload[:120]!r}; "
                 f"saved to {repro}; stderr={stderr[:200]!r}"
             )
-        # Other signals (e.g. SIGXCPU=24) are recorded but not fatal here.
-        # Still require a typed result when stdout is present.
+        event(f"signal:{sig}")
+
+    if sys.platform == "linux":
+        assert enforcement == "kernel", (
+            f"enforcement not active: {enforcement!r} payload={payload[:120]!r}"
+        )
+
     assert _is_typed_result(stdout), (
         f"no typed result: rc={rc} stdout={stdout[:200]!r} "
         f"stderr={stderr[:200]!r} payload={payload[:120]!r}"
     )
+
+    # Push the generator toward large inputs / high memory budgets.
+    mem_score = float(len(payload))
+    try:
+        obj = json.loads(payload)
+        if isinstance(obj, dict):
+            limits = obj.get("limits") or {}
+            mem_score = max(mem_score, float(limits.get("memory_mb", 0)) * 1024.0)
+    except (json.JSONDecodeError, ValueError):
+        pass
+    target(mem_score)

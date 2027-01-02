@@ -77,7 +77,7 @@ SRC = ROOT / "src"
 REPORTS_DIR = ROOT / "reports"
 SESSION_NONCE = 0x9E3779B97F4A7C15
 N_P4 = 35
-TOTAL_TESTS = 1655  # updated (F-1: +1 hypothesis fuzz test)
+TOTAL_TESTS = 1656  # updated (F-2: +1 corpus replay test)
 KEY_SEED = bytes(range(32))
 
 

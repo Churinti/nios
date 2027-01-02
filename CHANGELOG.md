@@ -18,6 +18,10 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - DOI da versão: `10.5281/zenodo.25883904` (Zenodo, release `v3.3.1`).
 - DOI conceitual: `10.5281/zenodo.25667126`.
+- Versões `v3.2.1` a `v3.2.3` foram publicadas sem version DOI (apenas o
+  concept DOI). Ver `RELEASING.md`.
+- Sequência de publicação documentada em `RELEASING.md` (tag -> release -> DOI
+  -> commit do CITATION).
 
 ### Corrigido
 
