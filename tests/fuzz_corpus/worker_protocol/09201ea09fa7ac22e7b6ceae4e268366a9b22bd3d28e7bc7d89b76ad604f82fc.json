@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "payload_b64": "eyJyZXN0cmljdGVkIjogdHJ1ZSwgImlzb2xhdGlvbiI6ICJhdXRvIiwgIm1vZHVsZV9maWxlIjogIm1pc3NpbmdfbW9kdWxlX3h5ei5weSIsICJtb2R1bGVfbmFtZSI6ICJtaXNzaW5nX21vZHVsZV94eXoiLCAiZnVuY3Rpb24iOiAiaGFuZGxlIiwgInBhY2tldCI6IHsiaW50ZW50IjogIngifSwgInVzZXJfaWQiOiAidSIsICJsaW1pdHMiOiB7ImNwdV9zZWNvbmRzIjogMSwgIm1lbW9yeV9tYiI6IDY0LCAibWF4X2ZkcyI6IDMyfX0=",
+  "hypothesis_seed": null,
+  "found_in_commit": "c69f419",
+  "found_by": "manual",
+  "expected": {
+    "outcome": "structured_error",
+    "enforcement": "kernel",
+    "module_executed": false,
+    "reason_code": "module_error"
+  },
+  "notes": "restricted=true + module inexistente + checksum valido sintetico"
+}

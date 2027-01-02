@@ -4,6 +4,11 @@
   "hypothesis_seed": null,
   "found_in_commit": "10593d1",
   "found_by": "manual",
-  "expected": "sigxcpu_or_sigkill",
+  "expected": {
+    "outcome": "sigxcpu_or_sigkill",
+    "enforcement": "kernel",
+    "module_executed": true,
+    "reason_code": "cpu_limit"
+  },
   "notes": "restricted=true + cpu_seconds=1"
 }

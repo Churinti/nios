@@ -58,6 +58,12 @@ jobs:
         run: |
           timeout 90 python -m pytest tests/test_fuzz_worker_protocol_hypothesis.py -q -p no:cacheprovider -o addopts="" --hypothesis-show-statistics --junitxml=$RUNNER_TEMP/fuzz.xml
 
+      - name: Replay fuzz corpus (deterministic)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest tests/test_fuzz_corpus_replay.py -q -p no:cacheprovider -o addopts=""
+
       - name: Upload fuzz repros
         if: always()
         uses: actions/upload-artifact@v4

@@ -45,6 +45,14 @@ jobs:
       - name: Run quality gate
         run: PYTHONPATH=src python scripts/quality_gate.py
 
+      - name: Run fuzz regression (fast profile)
+        env:
+          PYTHONPATH: src
+          NIOS_FUZZ_MAX_EXAMPLES: "25"
+        run: |
+          python -m pytest tests/test_fuzz_worker_protocol_hypothesis.py tests/test_fuzz_corpus_replay.py \
+            -q -p no:cacheprovider -o addopts=""
+
       - name: Ensure CI did not write to reports/
         run: |
           if [ -n "$(git status --porcelain -- reports/)" ]; then

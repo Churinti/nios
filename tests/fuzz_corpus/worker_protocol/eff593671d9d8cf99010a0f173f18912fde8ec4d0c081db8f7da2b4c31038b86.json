@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "payload_b64": "eyJyZXN0cmljdGVkIjogdHJ1ZSwgImlzb2xhdGlvbiI6ICJhdXRvIiwgIm1vZHVsZV9maWxlIjogImNwdV9idXJuLnB5IiwgIm1vZHVsZV9uYW1lIjogImNwdV9idXJuIiwgImZ1bmN0aW9uIjogImhhbmRsZSIsICJwYWNrZXQiOiB7ImludGVudCI6ICJ4IiwgImNvbnNlbnRfbGV2ZWwiOiAiYm9ndXMifSwgInVzZXJfaWQiOiAidSIsICJsaW1pdHMiOiB7ImNwdV9zZWNvbmRzIjogMSwgIm1lbW9yeV9tYiI6IDY0LCAibWF4X2ZkcyI6IDMyfX0=",
+  "hypothesis_seed": null,
+  "found_in_commit": "c69f419",
+  "found_by": "manual",
+  "expected": {
+    "outcome": "structured_error",
+    "enforcement": "kernel",
+    "module_executed": false,
+    "reason_code": "permission_error"
+  },
+  "notes": "consent_level invalido + restricted=true"
+}

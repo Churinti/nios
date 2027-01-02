@@ -134,6 +134,60 @@ def _classify(rc: int, stdout: str, stderr: str, timed_out: bool) -> str:
     return "structured_error"
 
 
+def _signal_name(rc: int, timed_out: bool) -> str:
+    if timed_out:
+        return "timeout"
+    if rc < 0:
+        sig = -rc
+        mapping = {signal.SIGKILL: "SIGKILL", 24: "SIGXCPU", 31: "SIGSYS"}
+        return mapping.get(sig, f"signal{sig}")
+    return "none"
+
+
+def _reason_code(category: str, stdout: str, stderr: str) -> str:  # noqa: PLR0911
+    """Derive a coarse reason code from a classified outcome."""
+    if category == "ok":
+        return "ok"
+    if category == "timeout":
+        return "timeout"
+    if category.startswith("-") or category in ("SIGKILL", "SIGXCPU", "SIGSYS"):
+        return "cpu_limit" if "XCPU" in category or "KILL" in category else "signal"
+    if category == "MemoryError":
+        return "memory_error"
+    if category == "malformed":
+        return "validation_error"
+    if category == "structured_error":
+        err = ""
+        try:
+            parsed = json.loads(stdout.strip().splitlines()[-1])
+            err = str(parsed.get("error", ""))
+        except (json.JSONDecodeError, ValueError, IndexError):
+            err = stderr
+        low = (err + " " + stderr).lower()
+        if "enforcement failed" in low or "kernel isolation" in low:
+            return "sandbox_error"
+        if "consent" in low or "permission" in low or "permissionerror" in low:
+            return "permission_error"
+        if (
+            "could not load module" in low
+            or "module file not found" in low
+            or "importerror" in low
+            or "filenotfound" in low
+            or "no such file" in low
+            or "checksum" in low
+            or "tree verification" in low
+            or "not found" in low
+        ):
+            return "module_error"
+        if "non-finite" in low or "json" in low or "valueerror" in low:
+            # ValueError from consent is already caught above; remaining ValueErrors
+            # are treated as validation errors.
+            if "consentlevel" not in low and "consent" not in low:
+                return "validation_error"
+        return "unknown"
+    return "unknown"
+
+
 # Strategies for the worker input.
 _bytes_strategy = st.binary(min_size=0, max_size=256)
 _jsonish_strategy = st.one_of(
@@ -159,10 +213,24 @@ def worker_payload(draw: Any) -> bytes:
         obj = {
             "restricted": True,
             "isolation": "auto",
-            "module_file": draw(st.sampled_from(["", "/no/such/file.py"])),
+            "module_file": draw(st.sampled_from(["", "/no/such/file.py", "/no/such/file.py"])),
             "module_name": draw(st.sampled_from(["m", ""])),
             "function": draw(st.sampled_from(["handle", ""])),
-            "packet": draw(st.one_of(st.just({}), _jsonish_strategy)),
+            "packet": draw(
+                st.one_of(
+                    st.just({}),
+                    st.fixed_dictionaries(
+                        {},
+                        optional={
+                            "consent_level": st.sampled_from(
+                                ["full", "none", "bogus", "super_admin"]
+                            ),
+                            "intent": st.text(max_size=8),
+                        },
+                    ),
+                    _jsonish_strategy,
+                )
+            ),
             "user_id": draw(st.sampled_from(["", "u"])),
             "limits": draw(
                 st.sampled_from(
@@ -189,8 +257,12 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
         pytest.fail(f"worker invocation raised: {exc!r}")
 
     category = _classify(rc, stdout, stderr, timed_out)
+    reason = _reason_code(category, stdout, stderr)
+    sig_name = _signal_name(rc, timed_out)
     event(f"result:{category}")
     event(f"enforcement:{enforcement}")
+    event(f"signal:{sig_name}")
+    event(f"reason:{reason}")
 
     if timed_out:
         event("result:timeout")
@@ -209,6 +281,8 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
         event(f"signal:{sig}")
 
     if sys.platform == "linux":
+        # On Linux restricted=True must take the kernel-enforced path.
+        # Pre-spawn rejections still exercise the kernel gate first.
         assert enforcement == "kernel", (
             f"enforcement not active: {enforcement!r} payload={payload[:120]!r}"
         )
@@ -218,13 +292,16 @@ def test_worker_protocol_always_returns_typed_result(payload: bytes) -> None:
         f"stderr={stderr[:200]!r} payload={payload[:120]!r}"
     )
 
-    # Push the generator toward large inputs / high memory budgets.
-    mem_score = float(len(payload))
-    try:
-        obj = json.loads(payload)
-        if isinstance(obj, dict):
-            limits = obj.get("limits") or {}
-            mem_score = max(mem_score, float(limits.get("memory_mb", 0)) * 1024.0)
-    except (json.JSONDecodeError, ValueError):
-        pass
-    target(mem_score)
+    # Push the generator toward large inputs / high memory budgets only in the
+    # aggressive (discovery) profile. Regression runs stay cheap.
+    aggressive = int(os.environ.get("NIOS_FUZZ_MAX_EXAMPLES", "12")) >= 100
+    if aggressive:
+        mem_score = float(len(payload))
+        try:
+            obj = json.loads(payload)
+            if isinstance(obj, dict):
+                limits = obj.get("limits") or {}
+                mem_score = max(mem_score, float(limits.get("memory_mb", 0)) * 1024.0)
+        except (json.JSONDecodeError, ValueError):
+            pass
+        target(mem_score)
