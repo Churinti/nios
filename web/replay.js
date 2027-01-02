@@ -51,7 +51,7 @@ async function runSet(sess, dsp, channels, nSamples, rate, abstThreshold, window
       const flat = toFloat32Array2D(raw);
       aligned = dsp.process_window(flat, rate);
     } catch (e) {
-      results.push({ id: w.id, error: String(e), aligned: null });
+      results.push({ id: w.id, error: String(e), aligned: null, probabilities: null, label: "idle_observe", final_label: "idle_observe", confidence: 0.0, abstained: false, prob_margin: 0.0, margin_raw: null, non_finite: true });
       continue;
     }
     const aligned2D = [];

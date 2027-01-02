@@ -26,8 +26,14 @@ def _combined_max(a, b):
 
 
 def _prob_diff(p, b):
-    pp = np.asarray(p["probabilities"], dtype=float)
-    bb = np.asarray(b["probabilities"], dtype=float)
+    pp_raw = p.get("probabilities")
+    bb_raw = b.get("probabilities")
+    if pp_raw is None or bb_raw is None:
+        if pp_raw is None and bb_raw is None:
+            return 0.0
+        return float("inf")
+    pp = np.asarray(pp_raw, dtype=float)
+    bb = np.asarray(bb_raw, dtype=float)
     if not (np.all(np.isfinite(pp)) and np.all(np.isfinite(bb))):
         if not np.all(np.isfinite(pp)) and not np.all(np.isfinite(bb)):
             return 0.0
