@@ -253,6 +253,9 @@ class MotorImageryModel:
             input_name = self.session.get_inputs()[0].name
             outputs = self.session.run(None, {input_name: batch})
             probabilities = np.asarray(outputs[0], dtype=float).reshape(-1)
+            if not np.all(np.isfinite(probabilities)):
+                msg = "non-finite ONNX output"
+                raise ValueError(msg)
             index = int(np.argmax(probabilities))
             labels = self.labels
             if len(outputs) >= 3:  # noqa: PLR2004

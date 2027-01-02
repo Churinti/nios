@@ -1565,7 +1565,10 @@ class NeuralAPI:
                 prediction = model.predict(window, rate)
             self.profiler.record("onnx_inference", (time.perf_counter() - started) * 1000.0)
             return prediction  # noqa: TRY300
-        except ValueError:
+        except ValueError as exc:
+            if "non-finite" in str(exc).lower():
+                self._quality_rejected = True
+                self._last_quality_reason = "non_finite_output"
             return None
 
     def _model_frame(

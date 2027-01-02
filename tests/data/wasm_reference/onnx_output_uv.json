@@ -1,0 +1,12 @@
+{
+  "probabilities": [
+    0.4596923887729645,
+    0.5403075814247131
+  ],
+  "label": "right_hand",
+  "labels": [
+    "left_hand",
+    "right_hand"
+  ],
+  "confidence": 0.5403075814247131
+}
