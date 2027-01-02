@@ -144,8 +144,7 @@ impl NeuralDsp {
             for c1 in 0..EA_CHANNELS.len() {
                 for c2 in 0..EA_CHANNELS.len() {
                     cov[c1 * EA_CHANNELS.len() + c2] =
-                        (cov[c1 * EA_CHANNELS.len() + c2] + cov[c2 * EA_CHANNELS.len() + c1])
-                            / 2.0;
+                        (cov[c1 * EA_CHANNELS.len() + c2] + cov[c2 * EA_CHANNELS.len() + c1]) / 2.0;
                 }
             }
             if !ea::eigenvalues_in_range(&cov, self.poly_lo, self.poly_hi) {

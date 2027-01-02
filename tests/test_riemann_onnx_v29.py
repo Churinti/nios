@@ -328,7 +328,9 @@ def test_v2_model_predict_success() -> None:
     if not os.path.exists(path):
         pytest.skip("v2 missing")
     m = MotorImageryModel.load(path)
-    label, conf = m.predict(np.zeros((7, 1000), dtype=float), 250.0)
+    rng = np.random.default_rng(0)
+    window = rng.standard_normal((7, 1000))
+    label, conf = m.predict(window, 250.0)
     assert label in m.labels
     assert 0.0 <= conf <= 1.0
 
